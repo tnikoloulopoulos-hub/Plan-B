@@ -41,13 +41,13 @@ async function completeSharedDeviceGroup(user: ReturnType<typeof userEvent.setup
   expect(screen.getByText(/PERSON 1 OF 2/i)).toBeTruthy();
   await user.type(screen.getByLabelText(/^your name$/i), 'Alex');
   await user.click(screen.getByRole('button', { name: /start my preferences/i }));
-  await submitPreferences(user, ['€10–20', '1 hour', 'Chill', 'Coffee', 'Walkable']);
+  await submitPreferences(user, ['€10–20', '1 hour', 'Chill', 'Cafés', 'Walkable']);
 
   expect(screen.getByText(/PERSON 2 OF 2/i)).toBeTruthy();
   expect(screen.getByRole('status').textContent).toContain("Alex's preferences are saved");
   await user.type(screen.getByLabelText(/^your name$/i), 'Riley');
   await user.click(screen.getByRole('button', { name: /start my preferences/i }));
-  await submitPreferences(user, ['Free', '30 minutes', 'Adventurous', 'Food', 'Up to 5 km']);
+  await submitPreferences(user, ['Free', '30 minutes', 'Adventurous', 'Restaurants', 'Up to 5 km']);
 }
 
 describe('Plan B shared-device group journey', () => {
@@ -92,6 +92,7 @@ describe('Plan B shared-device group journey', () => {
           lon: 23.749,
           categories: ['catering.restaurant'],
           formatted: 'Example Street 2, Athens, Greece',
+          datasource: { raw: { rating: 4.7, review_count: 63 } },
         } },
       ] }), { status: 200, headers: { 'content-type': 'application/json' } }));
     });
@@ -113,19 +114,20 @@ describe('Plan B shared-device group journey', () => {
     await user.click(screen.getByRole('button', { name: /^next$/i }));
     await user.click(screen.getByRole('button', { name: 'Chill' }));
     await user.click(screen.getByRole('button', { name: /^next$/i }));
-    await user.click(screen.getByRole('button', { name: 'Food' }));
-    await user.click(screen.getByRole('button', { name: 'Coffee' }));
+    await user.click(screen.getByRole('button', { name: 'Restaurants' }));
+    await user.click(screen.getByRole('button', { name: 'Cafés' }));
     await user.click(screen.getByRole('button', { name: /^next$/i }));
     await user.click(screen.getByRole('button', { name: /save changes/i }));
 
     expect(screen.getByRole('status').textContent).toContain("Riley's answers have been updated");
-    expect(within(screen.getAllByRole('article')[1]).getByText(/Coffee/)).toBeTruthy();
+    expect(within(screen.getAllByRole('article')[1]).getByText(/Cafés/)).toBeTruthy();
     await user.click(screen.getByRole('button', { name: /find our perfect plan/i }));
 
     expect(await screen.findByRole('heading', { name: 'Test Geoapify Cafe' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Test Geoapify Restaurant' })).toBeTruthy();
     expect(screen.getByText(/Matches selected place interests for 2 of 2 participants/)).toBeTruthy();
-    expect(screen.getAllByText(/Reliable price information and exact activity duration are unavailable/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Budget fit is unavailable because no reliable price is listed/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/4\.7\/5 \(63 reviews\)/)).toBeTruthy();
     const map = screen.getByRole('region', { name: /interactive map of real Geoapify places/i });
     expect(map.querySelectorAll('.leaflet-marker-icon')).toHaveLength(2);
     expect(map.textContent).toContain('OpenStreetMap contributors');
@@ -150,7 +152,105 @@ describe('Plan B shared-device group journey', () => {
     const saveButton = screen.getByRole('button', { name: /add test geoapify restaurant to shortlist/i });
     await user.click(saveButton);
     expect(screen.getByRole('status').textContent).toContain('Test Geoapify Restaurant added to your shortlist');
+    expect(JSON.parse(window.localStorage.getItem('planb-shortlist-v1') ?? '[]')).toHaveLength(1);
+    await user.click(screen.getByRole('button', { name: /shortlist \(1\)/i }));
+    expect(screen.getByRole('heading', { name: 'Test Geoapify Restaurant' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /remove test geoapify restaurant from shortlist/i }));
+    expect(JSON.parse(window.localStorage.getItem('planb-shortlist-v1') ?? '[]')).toHaveLength(0);
+    expect(screen.getByText(/No saved places yet/i)).toBeTruthy();
   }, 15000);
+
+  it('switches the shared-device journey into Greek', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Language' }), 'el');
+    expect(screen.getByRole('button', { name: 'Φτιάξτε ένα σχέδιο' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Φτιάξτε ένα σχέδιο' }));
+    expect(screen.getByLabelText('ΠΩΣ ΘΑ ΟΝΟΜΑΣΟΥΜΕ ΤΗΝ ΠΑΡΕΑ;')).toBeTruthy();
+    await user.clear(screen.getByLabelText('ΠΩΣ ΘΑ ΟΝΟΜΑΣΟΥΜΕ ΤΗΝ ΠΑΡΕΑ;'));
+    await user.type(screen.getByLabelText('ΠΩΣ ΘΑ ΟΝΟΜΑΣΟΥΜΕ ΤΗΝ ΠΑΡΕΑ;'), 'Παρέα');
+    await user.selectOptions(screen.getByLabelText('ΠΟΣΑ ΑΤΟΜΑ ΘΑ ΣΧΕΔΙΑΣΟΥΝ;'), '2');
+    await user.click(screen.getByRole('button', { name: 'Δημιουργία παρέας' }));
+    expect(screen.getByRole('heading', { name: 'Είναι η σειρά σου!' })).toBeTruthy();
+    expect(document.documentElement.lang).toBe('el');
+    await user.type(screen.getByLabelText('ΤΟ ΟΝΟΜΑ ΣΟΥ'), 'Νίκη');
+    await user.click(screen.getByRole('button', { name: 'Έναρξη προτιμήσεων' }));
+    expect(screen.getByRole('heading', { name: 'Πόσα θέλουμε να ξοδέψουμε;' })).toBeTruthy();
+    await user.type(screen.getByLabelText('Προσαρμοσμένο ποσό σε ευρώ'), '27');
+    await user.click(screen.getByRole('button', { name: 'Επόμενο' }));
+    expect(screen.getByRole('heading', { name: 'Πόσο χρόνο έχετε;' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: '30 λεπτά' }));
+    await user.click(screen.getByRole('button', { name: 'Επόμενο' }));
+    expect(screen.getByRole('heading', { name: 'Ποια είναι η διάθεση;' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Χαλαρά' }));
+    await user.click(screen.getByRole('button', { name: 'Επόμενο' }));
+    expect(screen.getByRole('button', { name: 'Καφέ' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Εστιατόρια' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Μπαρ και νυχτερινή ζωή' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Μουσεία και πολιτισμός' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Αξιοθέατα' })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Καφέ' }));
+    await user.click(screen.getByRole('button', { name: 'Επόμενο' }));
+    await user.click(screen.getByRole('button', { name: 'Σε κοντινή απόσταση' }));
+    await user.click(screen.getByRole('button', { name: 'Ολοκλήρωση' }));
+
+    await user.type(screen.getByLabelText('ΤΟ ΟΝΟΜΑ ΣΟΥ'), 'Γιώργος');
+    await user.click(screen.getByRole('button', { name: 'Έναρξη προτιμήσεων' }));
+    await user.click(screen.getByRole('button', { name: '€20+' }));
+    await user.click(screen.getByRole('button', { name: 'Επόμενο' }));
+    await user.click(screen.getByRole('button', { name: '2 ώρες' }));
+    await user.click(screen.getByRole('button', { name: 'Επόμενο' }));
+    await user.click(screen.getByRole('button', { name: 'Κοινωνικά' }));
+    await user.click(screen.getByRole('button', { name: 'Επόμενο' }));
+    await user.click(screen.getByRole('button', { name: 'Μπαρ και νυχτερινή ζωή' }));
+    await user.click(screen.getByRole('button', { name: 'Επόμενο' }));
+    await user.click(screen.getByRole('button', { name: 'Έως 5 χλμ.' }));
+    await user.click(screen.getByRole('button', { name: 'Ολοκλήρωση' }));
+
+    vi.stubEnv('VITE_GEOAPIFY_API_KEY', 'test-geoapify-key');
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+      const requestUrl = new URL(String(input));
+      if (requestUrl.pathname === '/v1/geocode/search') {
+        return Promise.resolve(new Response(JSON.stringify({ results: [{
+          place_id: 'athens-neighbourhood-el',
+          formatted: 'Pangrati, Athens, Greece',
+          lat: 37.969,
+          lon: 23.747,
+          country_code: 'gr',
+          state: 'Attica',
+        }] }), { status: 200, headers: { 'content-type': 'application/json' } }));
+      }
+      return Promise.resolve(new Response(JSON.stringify({ features: [{
+        properties: {
+          place_id: 'greek-test-cafe',
+          name: 'Greek test cafe',
+          lat: 37.97,
+          lon: 23.748,
+          categories: ['catering.cafe'],
+          formatted: 'Example Street 1, Athens, Greece',
+          price: '€12',
+          datasource: { raw: { rating: 4.7, review_count: 20 } },
+        },
+      }] }), { status: 200, headers: { 'content-type': 'application/json' } }));
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    await user.click(screen.getByRole('button', { name: 'Pangrati' }));
+    expect(await screen.findByText('Κεντρικό σημείο επαληθευμένο από το Geoapify στην Αθήνα, Ελλάδα')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'Έλεγχος παρέας' }));
+    await user.click(screen.getByRole('button', { name: 'Βρείτε την ιδανική πρόταση' }));
+
+    expect(await screen.findByRole('heading', { name: 'Greek test cafe' })).toBeTruthy();
+    expect(screen.getByText('Αξιολόγηση:')).toBeTruthy();
+    expect(screen.getByText(/4\.7\/5 \(20 αξιολογήσεις\)/)).toBeTruthy();
+    expect(screen.getByText(/Η αναφερόμενη τιμή ταιριάζει στον προϋπολογισμό 2 από 2 ατόμων/)).toBeTruthy();
+    const saveButton = screen.getByRole('button', { name: /Προσθήκη Greek test cafe/ });
+    await user.click(saveButton);
+    expect(screen.getByRole('status').textContent).toContain('Το Greek test cafe προστέθηκε στη λίστα σας');
+    await user.click(screen.getByRole('button', { name: /Αποθηκευμένα \(1\)/ }));
+    await user.click(screen.getByRole('button', { name: /Αφαίρεση Greek test cafe/ }));
+    expect(screen.getByText('Δεν υπάρχουν αποθηκευμένα μέρη. Αποθηκεύστε μια πρόταση για να εμφανιστεί εδώ.')).toBeTruthy();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  }, 30000);
 
   it('requires a manual Athens-area selection and does not offer browser GPS', async () => {
     const user = userEvent.setup();

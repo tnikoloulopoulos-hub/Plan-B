@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  Activity,
   Coffee,
   Compass,
   MapPin,
@@ -23,13 +24,28 @@ export type PreferenceGroup = {
   choices: Choice[];
 };
 
-export type PlaceCategory = 'cafe' | 'restaurant' | 'bar' | 'activity';
+export type PlaceCategory =
+  | 'cafe'
+  | 'restaurant'
+  | 'bar'
+  | 'museum'
+  | 'attraction'
+  | 'shopping'
+  | 'sport'
+  | 'entertainment'
+  | 'park'
+  | 'activity';
 
 export const placeCategories: { id: PlaceCategory; label: string }[] = [
-  { id: 'cafe', label: 'Cafes' },
+  { id: 'cafe', label: 'Cafés' },
   { id: 'restaurant', label: 'Restaurants' },
-  { id: 'bar', label: 'Bars & pubs' },
-  { id: 'activity', label: 'Activities' },
+  { id: 'bar', label: 'Bars & nightlife' },
+  { id: 'museum', label: 'Museums & culture' },
+  { id: 'attraction', label: 'Sightseeing' },
+  { id: 'shopping', label: 'Shopping' },
+  { id: 'sport', label: 'Sports' },
+  { id: 'entertainment', label: 'Entertainment' },
+  { id: 'park', label: 'Parks & outdoors' },
 ];
 
 export const preferenceGroups: PreferenceGroup[] = [
@@ -71,11 +87,15 @@ export const preferenceGroups: PreferenceGroup[] = [
     title: 'What are we in the mood for?',
     subtitle: 'Pick one or mix a few. We’re not judging.',
     choices: [
-      { label: 'Food', icon: Utensils, color: 'peach' },
-      { label: 'Coffee', icon: Coffee, color: 'lime' },
-      { label: 'Drinks', icon: Wine, color: 'pink' },
-      { label: 'Outdoors', icon: MapPin, color: 'purple' },
+      { label: 'Museums & culture', icon: Sparkles, color: 'purple' },
+      { label: 'Bars & nightlife', icon: Wine, color: 'pink' },
+      { label: 'Cafés', icon: Coffee, color: 'lime' },
+      { label: 'Restaurants', icon: Utensils, color: 'peach' },
+      { label: 'Sightseeing', icon: Compass, color: 'lime' },
+      { label: 'Shopping', icon: Wallet, color: 'pink' },
+      { label: 'Sports', icon: Activity, color: 'peach' },
       { label: 'Entertainment', icon: Music2, color: 'peach' },
+      { label: 'Parks & outdoors', icon: MapPin, color: 'purple' },
     ],
   },
   {

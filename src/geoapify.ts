@@ -23,12 +23,21 @@ export type GeoapifyPlace = {
   lon: number;
   address: string;
   website: string;
+  description?: string;
+  openingHours?: string;
+  price?: string;
+  rating?: number;
+  ratingCount?: number;
+  photoUrl?: string;
   mapUrl: string;
   distanceKm: number;
   interestMatchCount: number;
   interestParticipantCount: number;
   preferenceMatchCount: number;
   preferenceParticipantCount: number;
+  budgetMatchCount?: number;
+  budgetParticipantCount?: number;
+  budgetPreferenceParticipantCount?: number;
 };
 
 type GeocodeProperties = {
@@ -50,6 +59,14 @@ type PlaceProperties = {
   address_line2?: unknown;
   website?: unknown;
   categories?: unknown;
+  description?: unknown;
+  opening_hours?: unknown;
+  price?: unknown;
+  price_level?: unknown;
+  rating?: unknown;
+  review_count?: unknown;
+  image?: unknown;
+  datasource?: unknown;
 };
 
 type MemberPreferences = {
@@ -68,6 +85,7 @@ export const maxRecommendations = 7;
 const requestTimeoutMs = 12000;
 const geocodeCache = new Map<string, LocationSearchResult[]>();
 const placesCache = new Map<string, GeoapifyPlace[]>();
+export type GeoapifyLanguage = 'en' | 'el';
 const suggestedAthensAreas = [
   'Pangrati',
   'Syntagma',
@@ -162,8 +180,8 @@ function geocodeResult(value: unknown): LocationSearchResult | null {
   };
 }
 
-async function geocodeLocations(normalized: string, limit: number): Promise<LocationSearchResult[]> {
-  const cacheKey = `${normalized.toLocaleLowerCase()}|${limit}`;
+async function geocodeLocations(normalized: string, limit: number, language: GeoapifyLanguage): Promise<LocationSearchResult[]> {
+  const cacheKey = `${normalized.toLocaleLowerCase()}|${limit}|${language}`;
   const cached = geocodeCache.get(cacheKey);
   if (cached) return cached;
 
@@ -172,7 +190,7 @@ async function geocodeLocations(normalized: string, limit: number): Promise<Loca
     text: `${normalized}, Athens, Greece`,
     filter: athensFilter,
     limit: String(limit),
-    lang: 'en',
+    lang: language,
     format: 'json',
     apiKey: getApiKey(),
   }).toString();
@@ -187,19 +205,19 @@ async function geocodeLocations(normalized: string, limit: number): Promise<Loca
   return results;
 }
 
-export async function searchLocations(query: string): Promise<LocationSearchResult[]> {
+export async function searchLocations(query: string, language: GeoapifyLanguage = 'en'): Promise<LocationSearchResult[]> {
   const normalized = query.trim().replace(/\s+/g, ' ');
   if (!normalized) throw new Error('Enter an Athens neighbourhood or area to search.');
-  return geocodeLocations(normalized, 5);
+  return geocodeLocations(normalized, 5, language);
 }
 
-export async function resolveSuggestedArea(area: string): Promise<LocationSearchResult> {
+export async function resolveSuggestedArea(area: string, language: GeoapifyLanguage = 'en'): Promise<LocationSearchResult> {
   const normalizedArea = suggestedAthensAreas.find((suggestion) =>
     suggestion.toLocaleLowerCase() === area.trim().toLocaleLowerCase(),
   );
   if (!normalizedArea) throw new Error('Choose a neighbourhood from the suggested Athens areas.');
 
-  const [result] = await geocodeLocations(normalizedArea, 1);
+  const [result] = await geocodeLocations(normalizedArea, 1, language);
   if (!result) {
     throw new Error(`Geoapify could not verify ${normalizedArea} as a location in Athens, Greece.`);
   }
@@ -221,11 +239,37 @@ function placeCategory(categories: string[]): PlaceCategory | null {
     category.startsWith('catering.taproom'),
   )) return 'bar';
   if (categories.some((category) =>
-    category.startsWith('entertainment') ||
-    category.startsWith('activity') ||
-    category.startsWith('leisure') ||
+    category.startsWith('entertainment.museum') ||
+    category.startsWith('entertainment.culture') ||
+    category.startsWith('tourism.museum') ||
+    category.startsWith('tourism.gallery'),
+  )) return 'museum';
+  if (categories.some((category) =>
+    category.startsWith('tourism.attraction') ||
+    category.startsWith('tourism.viewpoint') ||
+    category.startsWith('tourism.sights') ||
+    category.startsWith('historic'),
+  )) return 'attraction';
+  if (categories.some((category) => category.startsWith('commercial'))) return 'shopping';
+  if (categories.some((category) =>
     category.startsWith('sport') ||
-    category.startsWith('tourism'),
+    category.startsWith('leisure.sports_centre') ||
+    category.startsWith('leisure.fitness_centre') ||
+    category.startsWith('leisure.swimming_pool'),
+  )) return 'sport';
+  if (categories.some((category) =>
+    category.startsWith('leisure.park') ||
+    category.startsWith('leisure.garden') ||
+    category.startsWith('natural'),
+  )) return 'park';
+  if (categories.some((category) =>
+    category.startsWith('entertainment') ||
+    category.startsWith('leisure.bowling_alley') ||
+    category.startsWith('leisure.escape_game'),
+  )) return 'entertainment';
+  if (categories.some((category) =>
+    category.startsWith('activity') ||
+    category.startsWith('leisure'),
   )) return 'activity';
   return null;
 }
@@ -238,6 +282,44 @@ function validWebsite(value: unknown): string {
   } catch {
     return '';
   }
+}
+
+function validHttpUrl(value: unknown): string {
+  if (typeof value !== 'string') return '';
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.toString() : '';
+  } catch {
+    return '';
+  }
+}
+
+function rawSourceProperties(value: unknown): Record<string, unknown> {
+  if (typeof value !== 'object' || value === null || !('raw' in value)) return {};
+  const raw = value.raw;
+  return typeof raw === 'object' && raw !== null ? raw as Record<string, unknown> : {};
+}
+
+function sourceText(...values: unknown[]): string {
+  return values.find((value): value is string => typeof value === 'string' && Boolean(value.trim()))?.trim() ?? '';
+}
+
+function validRating(value: unknown): number | undefined {
+  const rating = typeof value === 'number'
+    ? value
+    : typeof value === 'string' && value.trim()
+      ? Number(value)
+      : NaN;
+  return Number.isFinite(rating) && rating >= 0 && rating <= 5 ? rating : undefined;
+}
+
+function validRatingCount(value: unknown): number | undefined {
+  const count = typeof value === 'number'
+    ? value
+    : typeof value === 'string' && value.trim()
+      ? Number(value)
+      : NaN;
+  return Number.isSafeInteger(count) && count > 0 ? count : undefined;
 }
 
 function placeFromFeature(value: unknown, origin: Pick<LocationSelection, 'lat' | 'lon'>): GeoapifyPlace | null {
@@ -257,6 +339,7 @@ function placeFromFeature(value: unknown, origin: Pick<LocationSelection, 'lat' 
     : [];
   const category = placeCategory(categories);
   if (!name || !category || !Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  const raw = rawSourceProperties(properties.datasource);
 
   const address = typeof properties.formatted === 'string' && properties.formatted.trim()
     ? properties.formatted
@@ -277,21 +360,37 @@ function placeFromFeature(value: unknown, origin: Pick<LocationSelection, 'lat' 
     lon,
     address,
     website: validWebsite(properties.website),
+    description: sourceText(properties.description, raw.description),
+    openingHours: sourceText(properties.opening_hours, raw.opening_hours),
+    price: sourceText(properties.price, raw.charge, raw.price, raw.fee === 'no' ? 'Free' : ''),
+    rating: validRating(properties.rating) ?? validRating(raw.rating),
+    ratingCount: validRatingCount(properties.review_count) ?? validRatingCount(raw.review_count),
+    photoUrl: validHttpUrl(properties.image ?? raw.image),
     mapUrl: mapUrl.toString(),
     distanceKm: distanceBetweenKm(origin.lat, origin.lon, lat, lon),
     interestMatchCount: 0,
     interestParticipantCount: 0,
     preferenceMatchCount: 0,
     preferenceParticipantCount: 0,
+    budgetMatchCount: 0,
+    budgetParticipantCount: 0,
   };
 }
 
 const interestCategories: Record<string, string[]> = {
   Coffee: ['catering.cafe'],
+  Cafés: ['catering.cafe'],
   Food: ['catering.restaurant', 'catering.fast_food', 'catering.food_court', 'catering.ice_cream'],
+  Restaurants: ['catering.restaurant', 'catering.fast_food', 'catering.food_court', 'catering.ice_cream'],
   Drinks: ['catering.bar', 'catering.pub', 'catering.biergarten', 'catering.taproom'],
+  'Bars & nightlife': ['catering.bar', 'catering.pub', 'catering.biergarten', 'catering.taproom', 'entertainment.nightclub'],
   Outdoors: ['leisure', 'sport', 'natural', 'national_park'],
+  'Parks & outdoors': ['leisure.park', 'leisure.garden', 'natural'],
   Entertainment: ['entertainment', 'activity', 'tourism'],
+  'Museums & culture': ['entertainment.museum', 'entertainment.culture', 'tourism.museum', 'tourism.gallery'],
+  Sightseeing: ['tourism.attraction', 'tourism.viewpoint', 'tourism.sights', 'historic'],
+  Shopping: ['commercial'],
+  Sports: ['sport', 'leisure.sports_centre', 'leisure.fitness_centre', 'leisure.swimming_pool'],
 };
 
 function hasCategory(place: GeoapifyPlace, prefixes: string[]): boolean {
@@ -312,12 +411,29 @@ function moodCategoryFit(place: GeoapifyPlace, moods: string[]): boolean {
 
 function timeCategoryFit(place: GeoapifyPlace, times: string[]): boolean {
   return times.some((time) => {
-    if (time === '30 minutes') return place.category === 'cafe' || hasCategory(place, ['catering.fast_food', 'leisure.park']);
-    if (time === '1 hour') return place.category === 'cafe' || place.category === 'restaurant' || hasCategory(place, ['leisure.park']);
-    if (time === '2 hours') return place.category === 'restaurant' || place.category === 'activity' || place.category === 'bar';
-    if (time === '4+ hours') return hasCategory(place, ['leisure', 'sport', 'entertainment', 'activity']);
+    if (time === '30 minutes') return ['cafe', 'park'].includes(place.category) || hasCategory(place, ['catering.fast_food']);
+    if (time === '1 hour') return ['cafe', 'restaurant', 'park', 'shopping'].includes(place.category);
+    if (time === '2 hours') return ['restaurant', 'bar', 'museum', 'attraction', 'sport', 'entertainment', 'activity'].includes(place.category);
+    if (time === '4+ hours') return ['attraction', 'sport', 'park', 'entertainment', 'activity'].includes(place.category);
     return false;
   });
+}
+
+function budgetMaximum(preference: string): number | null {
+  if (preference === 'Free') return 0;
+  if (preference === '€20+') return Number.POSITIVE_INFINITY;
+  const custom = preference.match(/€\s*(\d+(?:[.,]\d{1,2})?)/);
+  if (!custom) return null;
+  const amounts = [...preference.matchAll(/\d+(?:[.,]\d{1,2})?/g)]
+    .map((match) => Number(match[0].replace(',', '.')));
+  return amounts.length ? Math.max(...amounts) : Number(custom[1].replace(',', '.'));
+}
+
+function knownPrice(price = ''): number | null {
+  if (/^(free|no fee)$/i.test(price.trim())) return 0;
+  const amounts = [...price.matchAll(/\d+(?:[.,]\d{1,2})?/g)]
+    .map((match) => Number(match[0].replace(',', '.')));
+  return amounts.length ? Math.max(...amounts) : null;
 }
 
 export function rankPlaces(
@@ -336,6 +452,13 @@ export function rankPlaces(
     const preferenceMatchCount = preferenceMembers.filter((member) =>
       moodCategoryFit(place, member.mood ?? []) || timeCategoryFit(place, member.time ?? []),
     ).length;
+    const budgetMatches = members.map((member) => {
+      if (!member.budget?.length) return null;
+      const price = knownPrice(place.price);
+      if (price === null) return null;
+      const maximums = member.budget.map(budgetMaximum).filter((value): value is number => value !== null);
+      return maximums.length ? price <= Math.max(...maximums) : null;
+    }).filter((match): match is boolean => match !== null);
     return {
       ...place,
       distanceKm: distanceBetweenKm(origin.lat, origin.lon, place.lat, place.lon),
@@ -343,11 +466,18 @@ export function rankPlaces(
       interestParticipantCount: interestedMembers.length,
       preferenceMatchCount,
       preferenceParticipantCount: preferenceMembers.length,
+      budgetMatchCount: budgetMatches.filter(Boolean).length,
+      budgetParticipantCount: budgetMatches.length,
+      budgetPreferenceParticipantCount: members.filter((member) => (member.budget?.length ?? 0) > 0).length,
     };
   }).sort((a, b) =>
-    b.interestMatchCount - a.interestMatchCount ||
+    (b.interestMatchCount / Math.max(1, b.interestParticipantCount)) -
+      (a.interestMatchCount / Math.max(1, a.interestParticipantCount)) ||
+    ((b.budgetMatchCount ?? 0) / Math.max(1, b.budgetParticipantCount ?? 0)) -
+      ((a.budgetMatchCount ?? 0) / Math.max(1, a.budgetParticipantCount ?? 0)) ||
+    (b.preferenceMatchCount / Math.max(1, b.preferenceParticipantCount)) -
+      (a.preferenceMatchCount / Math.max(1, a.preferenceParticipantCount)) ||
     a.distanceKm - b.distanceKm ||
-    b.preferenceMatchCount - a.preferenceMatchCount ||
     a.name.localeCompare(b.name),
   ).slice(0, maxRecommendations);
 }
@@ -388,11 +518,11 @@ function deduplicatePlaces(places: GeoapifyPlace[]): GeoapifyPlace[] {
   return uniquePlaces;
 }
 
-export async function fetchNearbyPlaces(lat: number, lon: number): Promise<GeoapifyPlace[]> {
+export async function fetchNearbyPlaces(lat: number, lon: number, language: GeoapifyLanguage = 'en'): Promise<GeoapifyPlace[]> {
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || !isAthensCoordinate(lat, lon)) {
     throw new Error('Choose a valid meeting area in Athens, Greece before searching for places.');
   }
-  const cacheKey = `${lat.toFixed(5)},${lon.toFixed(5)}`;
+  const cacheKey = `${lat.toFixed(5)},${lon.toFixed(5)}|${language}`;
   const cached = placesCache.get(cacheKey);
   if (cached) return cached;
 
@@ -409,13 +539,17 @@ export async function fetchNearbyPlaces(lat: number, lon: number): Promise<Geoap
       'entertainment',
       'activity',
       'leisure',
+      'commercial',
+      'tourism',
+      'historic',
+      'natural',
       'sport.sports_centre',
       'sport.fitness',
       'sport.swimming_pool',
     ].join(','),
     filter: `circle:${lon},${lat},${searchRadiusMeters}`,
     limit: String(placesLimit),
-    lang: 'en',
+    lang: language,
     apiKey: getApiKey(),
   }).toString();
   const payload = await requestJson(url);

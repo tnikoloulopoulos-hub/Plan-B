@@ -106,6 +106,14 @@ describe('Geoapify location and nearby-place services', () => {
         categories: ['catering.cafe', 'catering.cafe.coffee_shop'],
         formatted: 'Example Street 1, Athens, Greece',
         website: 'https://example.test/',
+        datasource: { raw: {
+          description: 'A real source description',
+          opening_hours: 'Mo-Fr 09:00-17:00',
+          charge: '€8',
+          image: 'https://example.test/cafe.jpg',
+          rating: 4.6,
+          review_count: 142,
+        } },
       } },
       { properties: {
         place_id: 'unnamed-place',
@@ -115,15 +123,17 @@ describe('Geoapify location and nearby-place services', () => {
       } },
       { properties: {
         place_id: 'unrelated-category',
-        name: 'Unrelated place',
+        name: 'Test clothing shop',
         lat: 37.971,
         lon: 23.749,
         categories: ['commercial.clothing'],
+        rating: 8,
+        review_count: -1,
       } },
     ] }), { status: 200, headers: { 'content-type': 'application/json' } }));
 
     const places = await fetchNearbyPlaces(37.969, 23.747);
-    expect(places).toHaveLength(1);
+    expect(places).toHaveLength(2);
     expect(places[0]).toMatchObject({
       name: 'Test fixture cafe',
       category: 'cafe',
@@ -131,7 +141,19 @@ describe('Geoapify location and nearby-place services', () => {
       lon: 23.748,
       address: 'Example Street 1, Athens, Greece',
       website: 'https://example.test/',
+      description: 'A real source description',
+      openingHours: 'Mo-Fr 09:00-17:00',
+      price: '€8',
+      rating: 4.6,
+      ratingCount: 142,
+      photoUrl: 'https://example.test/cafe.jpg',
     });
+    expect(places[1]).toMatchObject({
+      name: 'Test clothing shop',
+      category: 'shopping',
+    });
+    expect(places[1].rating).toBeUndefined();
+    expect(places[1].ratingCount).toBeUndefined();
     expect(places[0].mapUrl).toContain('mlat=37.97');
     await fetchNearbyPlaces(37.969, 23.747);
     expect(fetchMock).toHaveBeenCalledOnce();
@@ -167,6 +189,37 @@ describe('Geoapify location and nearby-place services', () => {
     expect(places.map((place) => place.id)).toEqual(['cafe-1', 'cafe-branch']);
   });
 
+  it('classifies culture, sightseeing, shopping, sport, entertainment, and parks separately', async () => {
+    const categories = [
+      ['entertainment.museum'],
+      ['tourism.attraction'],
+      ['commercial.shopping_mall'],
+      ['sport.sports_centre'],
+      ['entertainment.cinema'],
+      ['leisure.park'],
+    ];
+    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({ features: categories.map((sourceCategories, index) => ({
+      properties: {
+        place_id: `category-${index}`,
+        name: `Category place ${index}`,
+        lat: 37.97,
+        lon: 23.748 + index * 0.0001,
+        categories: sourceCategories,
+        formatted: 'Athens, Greece',
+      },
+    })) }), { status: 200, headers: { 'content-type': 'application/json' } }));
+
+    const places = await fetchNearbyPlaces(37.972, 23.75);
+    expect(places.map((place) => place.category)).toEqual([
+      'museum',
+      'attraction',
+      'shopping',
+      'sport',
+      'entertainment',
+      'park',
+    ]);
+  });
+
   it('builds the official Geoapify OSM Carto tile URL from the configured key', () => {
     expect(geoapifyMapTileUrl()).toBe(
       'https://maps.geoapify.com/v1/tile/osm-carto/{z}/{x}/{y}.png?apiKey=test-geoapify-key',
@@ -192,7 +245,7 @@ describe('Geoapify location and nearby-place services', () => {
     await expect(searchLocations('Marousi')).rejects.toThrow(/could not be reached/i);
   });
 
-  it('ranks interest matches first, then proximity, then mood and time category fit', () => {
+  it('ranks interest and preference matches before proximity', () => {
     const places: GeoapifyPlace[] = [
       {
         id: 'near-cafe',
@@ -245,7 +298,7 @@ describe('Geoapify location and nearby-place services', () => {
     ];
 
     const ranked = rankPlaces(places, [{
-      categories: ['Coffee'],
+      categories: ['Cafés'],
       mood: ['Chill'],
       time: ['30 minutes'],
       budget: ['Free'],
@@ -262,7 +315,65 @@ describe('Geoapify location and nearby-place services', () => {
       lon: 23.747 + index * 0.0001,
     }));
     expect(maxRecommendations).toBe(7);
-    expect(rankPlaces(manyPlaces, [{ categories: ['Coffee'] }], { lat: 37.969, lon: 23.747 })
+    expect(rankPlaces(manyPlaces, [{ categories: ['Cafés'] }], { lat: 37.969, lon: 23.747 })
       .map((place) => place.id)).toEqual(Array.from({ length: 7 }, (_, index) => `place-${index}`));
+  });
+
+  it('uses explicit listing price and time suitability to change recommendation ranking', () => {
+    const places: GeoapifyPlace[] = [
+      {
+        id: 'museum',
+        name: 'Museum',
+        category: 'museum',
+        sourceCategories: ['entertainment.museum'],
+        lat: 37.97,
+        lon: 23.748,
+        address: 'Athens',
+        website: '',
+        description: '',
+        openingHours: '',
+        price: '€18',
+        photoUrl: '',
+        mapUrl: '',
+        distanceKm: 0,
+        interestMatchCount: 0,
+        interestParticipantCount: 0,
+        preferenceMatchCount: 0,
+        preferenceParticipantCount: 0,
+      },
+      {
+        id: 'cafe',
+        name: 'Cafe',
+        category: 'cafe',
+        sourceCategories: ['catering.cafe'],
+        lat: 37.972,
+        lon: 23.748,
+        address: 'Athens',
+        website: '',
+        description: '',
+        openingHours: '',
+        price: '€5',
+        photoUrl: '',
+        mapUrl: '',
+        distanceKm: 0,
+        interestMatchCount: 0,
+        interestParticipantCount: 0,
+        preferenceMatchCount: 0,
+        preferenceParticipantCount: 0,
+      },
+    ];
+
+    expect(rankPlaces(places, [{ budget: ['Free'], time: ['30 minutes'] }], { lat: 37.969, lon: 23.747 })[0].id)
+      .toBe('cafe');
+    expect(rankPlaces(places, [{ budget: ['€20+'], time: ['2 hours'] }], { lat: 37.969, lon: 23.747 })[0].id)
+      .toBe('museum');
+    expect(rankPlaces(places, [{ budget: ['Custom €10'] }], { lat: 37.969, lon: 23.747 })[0].id)
+      .toBe('cafe');
+    expect(rankPlaces(places, [{ budget: ['Custom €25'] }], { lat: 37.969, lon: 23.747 })[0].id)
+      .toBe('museum');
+    expect(rankPlaces(places, [{ time: ['30 minutes'] }], { lat: 37.969, lon: 23.747 })[0].id)
+      .toBe('cafe');
+    expect(rankPlaces(places, [{ time: ['2 hours'] }], { lat: 37.969, lon: 23.747 })[0].id)
+      .toBe('museum');
   });
 });
