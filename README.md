@@ -31,7 +31,7 @@ The app is a static Vite site. Build it with `npm run build` and publish `dist/`
 ### Location and nearby places
 
 - **Geographic scope:** Athens, Greece and its nearby urban neighbourhoods only. Location must be searched and explicitly selected; browser GPS is not used.
-- **Geocoding:** Geoapify Geocoding searches are restricted to Greece and an Athens-area boundary. Results must include Greece/Attica and coordinates inside the configured Athens search extent.
+- **Geocoding:** Geoapify Geocoding searches are restricted to Greece and an Athens-area boundary. Results are checked against the supported Athens coordinates and available Greek/English administrative labels, then ranked to prefer neighbourhood- and locality-level features over individual buildings or businesses.
 - **Nearby places:** after group review, Geoapify Places searches a 2 km radius around the selected Geoapify coordinates, requests up to 25 real place features, and uses catering, culture, tourism, commercial, leisure, and sport categories. Names, categories, coordinates and available addresses come from the API response; unnamed or irrelevant features are omitted.
 - **Map:** Leaflet displays OpenStreetMap tiles, actual returned markers, popups and OpenStreetMap attribution. A popup links to the business website when the API provides one, otherwise to its mapped coordinates.
 - **Recommendations:** each participant's category interests, broad category suitability for mood/time, and proximity contribute to ranking. A budget match changes ranking only when the listing includes an explicit price/fee; time suitability is estimated from category and an exact activity duration is not inferred. Geoapify/its source data may include descriptions, opening hours, prices, ratings, review counts, and an explicitly tagged image URL. The app displays only supplied values and does not fabricate ratings, prices, opening hours, descriptions, or photos; ratings and photos are shown only when the listing supplies them.
@@ -43,7 +43,7 @@ The app is a static Vite site. Build it with `npm run build` and publish `dist/`
 2. Create a group and enter each participant's preferences on the same device.
 3. Search or choose a suggested Athens area (Pangrati, Syntagma, Kolonaki, Koukaki, Exarchia, Gazi, Monastiraki, Galatsi, Marousi or Nea Smyrni), then select a returned Geoapify location.
 4. Review the group and select **Find our perfect plan**. Confirm that real Geoapify results are shown on the Leaflet map with OpenStreetMap tiles and attribution.
-5. To build for production, run `npm run build`; automated tests run with `npm test`. Automated API tests use mock responses; live business-data verification requires a valid Geoapify API key.
+5. To build for production, run `npm run build`; automated tests run with `npm test`. Automated API tests cover all ten suggested areas, Greek and English manual searches, locality ranking, selection coordinates, and the downstream recommendation request. Live business-data verification requires a valid Geoapify API key.
 
 ### Project structure
 

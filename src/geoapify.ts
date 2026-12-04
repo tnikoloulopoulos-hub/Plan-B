@@ -42,11 +42,21 @@ export type GeoapifyPlace = {
 
 type GeocodeProperties = {
   place_id?: unknown;
+  name?: unknown;
   formatted?: unknown;
   lat?: unknown;
   lon?: unknown;
   country_code?: unknown;
   state?: unknown;
+  city?: unknown;
+  municipality?: unknown;
+  county?: unknown;
+  district?: unknown;
+  suburb?: unknown;
+  neighbourhood?: unknown;
+  quarter?: unknown;
+  result_type?: unknown;
+  other_names?: unknown;
 };
 
 type PlaceProperties = {
@@ -81,6 +91,7 @@ const placesUrl = 'https://api.geoapify.com/v2/places';
 const athensFilter = 'rect:23.55,37.85,24.05,38.15';
 const searchRadiusMeters = 2000;
 const placesLimit = 25;
+const locationResultsLimit = 10;
 export const maxRecommendations = 7;
 const requestTimeoutMs = 12000;
 const geocodeCache = new Map<string, LocationSearchResult[]>();
@@ -162,22 +173,87 @@ function geocodeResult(value: unknown): LocationSearchResult | null {
   const properties = value as GeocodeProperties;
   const lat = Number(properties.lat);
   const lon = Number(properties.lon);
-  const state = typeof properties.state === 'string' ? properties.state : '';
+  const formatted = typeof properties.formatted === 'string' ? properties.formatted.trim() : '';
+  const name = typeof properties.name === 'string' ? properties.name.trim() : '';
+  const state = normalizeLocationText(typeof properties.state === 'string' ? properties.state : '');
+  const administrativeNames = [
+    properties.name,
+    properties.city,
+    properties.municipality,
+    properties.county,
+    properties.district,
+    properties.suburb,
+    properties.neighbourhood,
+    properties.quarter,
+    properties.other_names,
+  ].flatMap(locationStrings).map(normalizeLocationText);
+  const hasAthensAreaContext = administrativeNames.some((label) =>
+    /\b(attica|athens|athina|athinon)\b/.test(label) ||
+    /αττικ|αθην/.test(label),
+  );
+  const hasSupportedLocationDetails = Boolean(formatted || name || administrativeNames.length);
   if (
-    typeof properties.formatted !== 'string' ||
-    !properties.formatted.trim() ||
     properties.country_code !== 'gr' ||
-    !/^(attica|αττικ)/i.test(state.trim()) ||
+    !hasSupportedLocationDetails ||
+    (state !== '' && !state.includes('attica') && !state.includes('attik') && !/αττικ/.test(state) && !hasAthensAreaContext) ||
     !Number.isFinite(lat) ||
     !Number.isFinite(lon) ||
     !isAthensCoordinate(lat, lon)
   ) return null;
   return {
     id: typeof properties.place_id === 'string' ? properties.place_id : `${lat},${lon}`,
-    name: properties.formatted,
+    name: formatted || name,
     lat,
     lon,
   };
+}
+
+function locationStrings(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(locationStrings);
+  if (typeof value === 'object' && value !== null) return Object.values(value).flatMap(locationStrings);
+  return [];
+}
+
+function normalizeLocationText(value: string): string {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+}
+
+function resultTypePriority(value: unknown): number {
+  if (typeof value !== 'string') return 0;
+  const type = value.toLocaleLowerCase();
+  if (type === 'neighbourhood' || type === 'neighborhood') return 700;
+  if (type === 'suburb') return 650;
+  if (type === 'quarter') return 600;
+  if (type === 'district') return 550;
+  if (type === 'city' || type === 'municipality') return 500;
+  if (type === 'locality' || type === 'village' || type === 'town') return 450;
+  if (type === 'county') return 300;
+  if (type === 'street') return 150;
+  if (type === 'address' || type === 'building' || type === 'amenity') return 0;
+  return 100;
+}
+
+function rankLocationResult(value: unknown, query: string): number {
+  if (typeof value !== 'object' || value === null) return 0;
+  const properties = value as GeocodeProperties;
+  const queryText = normalizeLocationText(query);
+  const resultType = resultTypePriority(properties.result_type);
+  const queryFields = [
+    properties.name,
+    properties.formatted,
+    properties.suburb,
+    properties.neighbourhood,
+    properties.quarter,
+    properties.district,
+    properties.city,
+    properties.municipality,
+    properties.county,
+    properties.other_names,
+  ].flatMap(locationStrings).map(normalizeLocationText);
+  const exactMatch = queryFields.some((field) => field === queryText);
+  const containsMatch = queryFields.some((field) => field.includes(queryText) || queryText.includes(field));
+  return resultType + (exactMatch ? 200 : containsMatch ? 100 : 0);
 }
 
 async function geocodeLocations(normalized: string, limit: number, language: GeoapifyLanguage): Promise<LocationSearchResult[]> {
@@ -199,8 +275,13 @@ async function geocodeLocations(normalized: string, limit: number, language: Geo
     throw new Error('Geoapify returned an invalid location response. Please try again.');
   }
   const results = payload.results
-    .map(geocodeResult)
-    .filter((result): result is LocationSearchResult => result !== null);
+    .map((value, index) => ({ value, index, result: geocodeResult(value) }))
+    .filter((item): item is { value: unknown; index: number; result: LocationSearchResult } => item.result !== null)
+    .sort((left, right) =>
+      rankLocationResult(right.value, normalized) - rankLocationResult(left.value, normalized) ||
+      left.index - right.index,
+    )
+    .map((item) => item.result);
   geocodeCache.set(cacheKey, results);
   return results;
 }
@@ -208,7 +289,7 @@ async function geocodeLocations(normalized: string, limit: number, language: Geo
 export async function searchLocations(query: string, language: GeoapifyLanguage = 'en'): Promise<LocationSearchResult[]> {
   const normalized = query.trim().replace(/\s+/g, ' ');
   if (!normalized) throw new Error('Enter an Athens neighbourhood or area to search.');
-  return geocodeLocations(normalized, 5, language);
+  return geocodeLocations(normalized, locationResultsLimit, language);
 }
 
 export async function resolveSuggestedArea(area: string, language: GeoapifyLanguage = 'en'): Promise<LocationSearchResult> {
@@ -217,7 +298,7 @@ export async function resolveSuggestedArea(area: string, language: GeoapifyLangu
   );
   if (!normalizedArea) throw new Error('Choose a neighbourhood from the suggested Athens areas.');
 
-  const [result] = await geocodeLocations(normalizedArea, 1, language);
+  const [result] = await geocodeLocations(normalizedArea, locationResultsLimit, language);
   if (!result) {
     throw new Error(`Geoapify could not verify ${normalizedArea} as a location in Athens, Greece.`);
   }

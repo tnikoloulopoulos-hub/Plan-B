@@ -50,7 +50,7 @@ describe('Geoapify location and nearby-place services', () => {
       },
     ] }), { status: 200, headers: { 'content-type': 'application/json' } }));
 
-    await expect(searchLocations('Pangrati')).resolves.toEqual([{
+    await expect(searchLocations('Pangrati manual test')).resolves.toEqual([{
       id: 'pagrati-place',
       name: 'Pangrati, Athens, Greece',
       lat: 37.969,
@@ -59,7 +59,7 @@ describe('Geoapify location and nearby-place services', () => {
     const requestUrl = new URL(String(fetchMock.mock.calls[0][0]));
     expect(requestUrl.origin).toBe('https://api.geoapify.com');
     expect(requestUrl.searchParams.get('filter')).toBe('rect:23.55,37.85,24.05,38.15');
-    expect(requestUrl.searchParams.get('text')).toBe('Pangrati, Athens, Greece');
+    expect(requestUrl.searchParams.get('text')).toBe('Pangrati manual test, Athens, Greece');
     expect(requestUrl.searchParams.get('apiKey')).toBe('test-geoapify-key');
   });
 
@@ -91,8 +91,106 @@ describe('Geoapify location and nearby-place services', () => {
       lon: 23.73567,
     });
     const requestUrl = new URL(String(fetchMock.mock.calls[0][0]));
-    expect(requestUrl.searchParams.get('limit')).toBe('1');
+    expect(requestUrl.searchParams.get('limit')).toBe('10');
     expect(requestUrl.searchParams.get('text')).toBe('Syntagma, Athens, Greece');
+  });
+
+  it('resolves every predefined Athens area from the best locality result', async () => {
+    const fetchMock = vi.mocked(fetch);
+    const areas = [
+      { name: 'Pangrati', lat: 37.969, lon: 23.747 },
+      { name: 'Syntagma', lat: 37.9755, lon: 23.73567 },
+      { name: 'Kolonaki', lat: 37.979, lon: 23.741 },
+      { name: 'Koukaki', lat: 37.964, lon: 23.727 },
+      { name: 'Exarchia', lat: 37.986, lon: 23.735 },
+      { name: 'Gazi', lat: 37.978, lon: 23.711 },
+      { name: 'Monastiraki', lat: 37.976, lon: 23.725 },
+      { name: 'Galatsi', lat: 38.016, lon: 23.75 },
+      { name: 'Marousi', lat: 38.05, lon: 23.8 },
+      { name: 'Nea Smyrni', lat: 37.945, lon: 23.714 },
+    ];
+    fetchMock.mockImplementation(async (input) => {
+      const requestUrl = new URL(String(input));
+      const index = areas.findIndex((candidate) => requestUrl.searchParams.get('text') === `${candidate.name}, Athens, Greece`);
+      const area = areas[index];
+      if (!area) throw new Error('Unexpected suggested Athens area query.');
+      return new Response(JSON.stringify({ results: [
+        {
+          place_id: `${index}-business`,
+          name: `${area.name} cafe`,
+          formatted: `${area.name} cafe, Athens, Greece`,
+          lat: 37.97,
+          lon: 23.74,
+          country_code: 'gr',
+          state: 'Attica',
+          result_type: 'building',
+        },
+        {
+          place_id: `${index}-neighbourhood`,
+          name: `Συνοικία ${area.name}`,
+          other_names: { _place_name: area.name === 'Pangrati' ? 'Παγκράτι' : area.name },
+          suburb: `Συνοικία ${area.name}`,
+          city: ['Galatsi', 'Marousi', 'Nea Smyrni'].includes(area.name) ? `Δήμος ${area.name}` : 'Δήμος Αθηναίων',
+          district: ['Galatsi', 'Marousi', 'Nea Smyrni'].includes(area.name) ? undefined : '2η Κοινότητα Αθηνών',
+          formatted: `${area.name}, Athens, Greece`,
+          lat: area.lat,
+          lon: area.lon,
+          country_code: 'gr',
+          state: 'Αττική',
+          result_type: 'suburb',
+        },
+      ] }), { status: 200, headers: { 'content-type': 'application/json' } });
+    });
+
+    for (const [index, area] of areas.entries()) {
+      await expect(resolveSuggestedArea(area.name, 'el')).resolves.toEqual({
+        id: `${index}-neighbourhood`,
+        name: `${area.name}, Athens, Greece`,
+        lat: area.lat,
+        lon: area.lon,
+      });
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(areas.length);
+  });
+
+  it('supports English and Greek manual searches and prioritizes neighbourhoods over businesses', async () => {
+    const fetchMock = vi.mocked(fetch);
+    fetchMock.mockImplementation(async () => new Response(JSON.stringify({ results: [
+      {
+        place_id: 'pagrati-business',
+        name: 'Pangrati Cafe',
+        formatted: 'Pangrati Cafe, Athens, Greece',
+        lat: 37.968,
+        lon: 23.746,
+        country_code: 'gr',
+        state: 'Attica',
+        result_type: 'building',
+      },
+      {
+        place_id: 'pagrati-suburb',
+        name: 'Συνοικία Παγκρατίου',
+        other_names: { _place_name: 'Παγκράτι' },
+        suburb: 'Συνοικία Παγκρατίου',
+        city: 'Δήμος Αθηναίων',
+        district: '2η Κοινότητα Αθηνών',
+        formatted: 'Συνοικία Παγκρατίου, Αθήνα, Ελλάδα',
+        lat: 37.969,
+        lon: 23.747,
+        country_code: 'gr',
+        result_type: 'suburb',
+      },
+    ] }), { status: 200, headers: { 'content-type': 'application/json' } }));
+
+    await expect(searchLocations('Pangrati manual English')).resolves.toMatchObject([
+      { id: 'pagrati-suburb', lat: 37.969, lon: 23.747 },
+      { id: 'pagrati-business' },
+    ]);
+    await expect(searchLocations('Παγκράτι χειροκίνητη αναζήτηση', 'el')).resolves.toMatchObject([
+      { id: 'pagrati-suburb', name: 'Συνοικία Παγκρατίου, Αθήνα, Ελλάδα' },
+      { id: 'pagrati-business' },
+    ]);
+    expect(new URL(String(fetchMock.mock.calls[0][0])).searchParams.get('text')).toBe('Pangrati manual English, Athens, Greece');
+    expect(new URL(String(fetchMock.mock.calls[1][0])).searchParams.get('text')).toBe('Παγκράτι χειροκίνητη αναζήτηση, Athens, Greece');
   });
 
   it('requests actual Geoapify place features within a 2 km radius and caches success', async () => {
@@ -236,13 +334,13 @@ describe('Geoapify location and nearby-place services', () => {
 
     vi.stubEnv('VITE_GEOAPIFY_API_KEY', 'test-geoapify-key');
     fetchMock.mockResolvedValueOnce(new Response('{}', { status: 401 }));
-    await expect(searchLocations('Syntagma')).rejects.toThrow(/rejected the API key/i);
+    await expect(searchLocations('Syntagma API key test')).rejects.toThrow(/rejected the API key/i);
 
     fetchMock.mockResolvedValueOnce(new Response('{}', { status: 429 }));
-    await expect(searchLocations('Galatsi')).rejects.toThrow(/rate limit reached/i);
+    await expect(searchLocations('Galatsi rate limit test')).rejects.toThrow(/rate limit reached/i);
 
     fetchMock.mockRejectedValueOnce(new TypeError('network unavailable'));
-    await expect(searchLocations('Marousi')).rejects.toThrow(/could not be reached/i);
+    await expect(searchLocations('Marousi network test')).rejects.toThrow(/could not be reached/i);
   });
 
   it('ranks interest and preference matches before proximity', () => {

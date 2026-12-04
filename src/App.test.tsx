@@ -66,14 +66,31 @@ describe('Plan B shared-device group journey', () => {
     const fetchMock = vi.fn((input: RequestInfo | URL) => {
       const requestUrl = new URL(String(input));
       if (requestUrl.pathname === '/v1/geocode/search') {
-        return Promise.resolve(new Response(JSON.stringify({ results: [{
-          place_id: 'athens-neighbourhood-1',
-          formatted: 'Pangrati, Athens, Greece',
-          lat: 37.969,
-          lon: 23.747,
-          country_code: 'gr',
-          state: 'Attica',
-        }] }), { status: 200, headers: { 'content-type': 'application/json' } }));
+        return Promise.resolve(new Response(JSON.stringify({ results: [
+          {
+            place_id: 'pangrati-business',
+            name: 'Pangrati Cafe',
+            formatted: 'Pangrati Cafe, Athens, Greece',
+            lat: 37.968,
+            lon: 23.746,
+            country_code: 'gr',
+            state: 'Attica',
+            result_type: 'building',
+          },
+          {
+            place_id: 'athens-neighbourhood-1',
+            name: 'Συνοικία Παγκρατίου',
+            other_names: { _place_name: 'Παγκράτι' },
+            suburb: 'Συνοικία Παγκρατίου',
+            city: 'Δήμος Αθηναίων',
+            district: '2η Κοινότητα Αθηνών',
+            formatted: 'Pangrati, Athens, Greece',
+            lat: 37.969,
+            lon: 23.747,
+            country_code: 'gr',
+            result_type: 'suburb',
+          },
+        ] }), { status: 200, headers: { 'content-type': 'application/json' } }));
       }
 
       return Promise.resolve(new Response(JSON.stringify({ features: [
@@ -296,7 +313,7 @@ describe('Plan B shared-device group journey', () => {
     expect(document.querySelector('.location-result-list')).toBeNull();
     expect(screen.getByText('Central point verified by Geoapify in Athens, Greece')).toBeTruthy();
     const requestUrl = new URL(String(fetchMock.mock.calls[0][0]));
-    expect(requestUrl.searchParams.get('limit')).toBe('1');
+    expect(requestUrl.searchParams.get('limit')).toBe('10');
     expect(requestUrl.searchParams.get('text')).toBe('Syntagma, Athens, Greece');
   }, 15000);
 
