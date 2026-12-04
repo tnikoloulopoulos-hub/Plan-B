@@ -230,11 +230,14 @@ describe('Plan B shared-device group journey', () => {
       if (requestUrl.pathname === '/v1/geocode/search') {
         return Promise.resolve(new Response(JSON.stringify({ results: [{
           place_id: 'athens-neighbourhood-el',
+          name: 'Παγκράτι',
+          suburb: 'Παγκράτι',
           formatted: 'Pangrati, Athens, Greece',
           lat: 37.969,
           lon: 23.747,
           country_code: 'gr',
           state: 'Attica',
+          result_type: 'suburb',
         }] }), { status: 200, headers: { 'content-type': 'application/json' } }));
       }
       return Promise.resolve(new Response(JSON.stringify({ features: [{
@@ -291,11 +294,14 @@ describe('Plan B shared-device group journey', () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ results: [
       {
         place_id: 'syntagma-central',
+        name: 'Syntagma',
+        suburb: 'Syntagma',
         formatted: 'Syntagma, Vasilissis Amalias, Athens, Greece',
         lat: 37.9755,
         lon: 23.73567,
         country_code: 'gr',
         state: 'Attica',
+        result_type: 'suburb',
       },
       {
         place_id: 'syntagma-street',
