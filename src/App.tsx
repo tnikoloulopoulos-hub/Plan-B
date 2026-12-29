@@ -1,6 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import L from 'leaflet';
-import { MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import {
   Activity,
   ArrowDownLeft,
@@ -15,12 +13,9 @@ import {
   Dumbbell,
   Heart,
   Landmark,
-  LoaderCircle,
   MapPin,
-  Navigation,
   Plus,
   ShoppingBag,
-  Search,
   Sparkles,
   Ticket,
   Trees,
@@ -35,21 +30,10 @@ import {
   type PreferenceGroup,
   type PlaceCategory,
 } from './data';
-import {
-  fetchNearbyPlaces,
-  geoapifyMapTileUrl,
-  isAthensCoordinate,
-  rankPlaces,
-  resolveSuggestedArea,
-  searchLocations,
-  suggestedAthensAreas,
-  type GeoapifyPlace,
-  type LocationSearchResult,
-  type LocationSelection,
-} from './geoapify';
+import { generateRecommendations, type ActivitySuggestion } from './recommendations';
 import { translate, type Language } from './i18n';
 
-type Screen = 'welcome' | 'group' | 'turn' | 'preferences' | 'location' | 'overview' | 'recommendations';
+type Screen = 'welcome' | 'group' | 'turn' | 'preferences' | 'area' | 'overview' | 'recommendations';
 type PreferenceKey = PreferenceGroup['key'];
 type Picks = Record<PreferenceKey, string[]>;
 type GroupMember = {
@@ -65,29 +49,23 @@ const LanguageContext = createContext<LanguageContextValue>({
   language: 'en',
   setLanguage: () => undefined,
 });
-const shortlistStorageKey = 'planb-shortlist-v1';
+const shortlistStorageKey = 'planb-shortlist-v2';
 const languageStorageKey = 'planb-language-v1';
 type GroupSession = {
   name: string;
   participantCount: number;
   occasion: string;
-  selectedLocation: LocationSelection | null;
+  selectedArea: string;
   members: GroupMember[];
 };
 
 const sessionStorageKey = 'planb-session-v2';
 const memberColors = ['purple', 'pink', 'lime', 'peach'];
-const emptyPicks: Picks = { budget: [], time: [], mood: [], categories: [], distance: [] };
-const placeMarkerIcon = L.divIcon({
-  className: 'place-map-marker',
-  html: '<span></span>',
-  iconSize: [24, 24],
-  iconAnchor: [12, 12],
-});
+const emptyPicks: Picks = { budget: [], time: [], mood: [], categories: [] };
 const steps: { id: Screen; label: string; number: string }[] = [
   { id: 'group', label: 'Your group', number: '01' },
   { id: 'preferences', label: 'The vibe', number: '02' },
-  { id: 'location', label: 'Location', number: '03' },
+  { id: 'area', label: 'Your area', number: '03' },
   { id: 'overview', label: 'Review', number: '04' },
   { id: 'recommendations', label: 'The plan', number: '05' },
 ];
@@ -97,29 +75,21 @@ function useT() {
   return (text: string) => translate(language, text);
 }
 
-function readSavedPlaces(): GeoapifyPlace[] {
+function readSavedSuggestions(): ActivitySuggestion[] {
   try {
     const stored = window.localStorage.getItem(shortlistStorageKey);
     if (!stored) return [];
     const parsed: unknown = JSON.parse(stored);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((place): place is GeoapifyPlace => {
-      if (typeof place !== 'object' || place === null) return false;
-      return 'id' in place && typeof place.id === 'string' &&
-        'name' in place && typeof place.name === 'string' &&
-        'category' in place && placeCategories.some((category: { id: PlaceCategory }) => category.id === place.category) &&
-        'sourceCategories' in place && Array.isArray(place.sourceCategories) &&
-        place.sourceCategories.every((category: unknown) => typeof category === 'string') &&
-        'lat' in place && typeof place.lat === 'number' &&
-        'lon' in place && typeof place.lon === 'number' &&
-        'address' in place && typeof place.address === 'string' &&
-        'website' in place && typeof place.website === 'string' &&
-        'mapUrl' in place && typeof place.mapUrl === 'string' &&
-        'distanceKm' in place && typeof place.distanceKm === 'number' &&
-        'interestMatchCount' in place && typeof place.interestMatchCount === 'number' &&
-        'interestParticipantCount' in place && typeof place.interestParticipantCount === 'number' &&
-        'preferenceMatchCount' in place && typeof place.preferenceMatchCount === 'number' &&
-        'preferenceParticipantCount' in place && typeof place.preferenceParticipantCount === 'number';
+    return parsed.filter((suggestion): suggestion is ActivitySuggestion => {
+      if (typeof suggestion !== 'object' || suggestion === null) return false;
+      return 'id' in suggestion && typeof suggestion.id === 'string' &&
+        'title' in suggestion && typeof suggestion.title === 'string' &&
+        'description' in suggestion && typeof suggestion.description === 'string' &&
+        'area' in suggestion && typeof suggestion.area === 'string' &&
+        'category' in suggestion && placeCategories.some((category) => category.id === suggestion.category) &&
+        'matchedParticipants' in suggestion && typeof suggestion.matchedParticipants === 'number' &&
+        'participantCount' in suggestion && typeof suggestion.participantCount === 'number';
     });
   } catch (error) {
     console.error('Could not read the Plan B shortlist.', error);
@@ -147,20 +117,33 @@ function readSavedSession(): GroupSession | null {
       'participantCount' in parsed && typeof parsed.participantCount === 'number' &&
       'members' in parsed && Array.isArray(parsed.members)
     ) {
-      const session = parsed as Omit<GroupSession, 'selectedLocation'> & { selectedLocation: unknown };
-      const location = session.selectedLocation;
-      if (location === null || location === '') return { ...session, selectedLocation: null };
-      if (
-        typeof location !== 'object' || location === null ||
-        !('name' in location) || typeof location.name !== 'string' ||
-        !('lat' in location) || typeof location.lat !== 'number' ||
-        !('lon' in location) || typeof location.lon !== 'number' ||
-        !('source' in location) || location.source !== 'manual' ||
-        !isAthensCoordinate(location.lat, location.lon)
-      ) {
-        return { ...session, selectedLocation: null };
-      }
-      return { ...session, selectedLocation: location as LocationSelection };
+      const saved = parsed as {
+        name: string;
+        participantCount: number;
+        occasion?: unknown;
+        members: GroupMember[];
+        selectedArea?: unknown;
+        selectedLocation?: unknown;
+      };
+      const legacyArea = typeof saved.selectedLocation === 'object' && saved.selectedLocation !== null &&
+        'name' in saved.selectedLocation && typeof saved.selectedLocation.name === 'string'
+        ? saved.selectedLocation.name
+        : '';
+      return {
+        name: saved.name,
+        participantCount: saved.participantCount,
+        occasion: typeof saved.occasion === 'string' ? saved.occasion : '',
+        selectedArea: typeof saved.selectedArea === 'string' ? saved.selectedArea : legacyArea,
+        members: saved.members.map((member) => ({
+          ...member,
+          picks: {
+            budget: member.picks?.budget ?? [],
+            time: member.picks?.time ?? [],
+            mood: member.picks?.mood ?? [],
+            categories: member.picks?.categories ?? [],
+          },
+        })),
+      };
     }
     console.error('Saved Plan B session has an unexpected format.');
     return null;
@@ -173,7 +156,7 @@ function readSavedSession(): GroupSession | null {
 function getInitialScreen(session: GroupSession | null): Screen {
   if (!session) return 'welcome';
   if (session.members.some((member) => !member.preferencesSubmitted)) return 'preferences';
-  if (session.members.length >= session.participantCount) return session.selectedLocation ? 'overview' : 'location';
+  if (session.members.length >= session.participantCount) return session.selectedArea.trim() ? 'overview' : 'area';
   if (session.members.length) return 'turn';
   return 'group';
 }
@@ -224,21 +207,12 @@ function AppContent() {
   const [picks, setPicks] = useState<Picks>(() => {
     return initialSession?.members.find((member) => !member.preferencesSubmitted)?.picks ?? { ...emptyPicks };
   });
-  const [selectedLocation, setSelectedLocation] = useState<LocationSelection | null>(() => initialSession?.selectedLocation ?? null);
-  const [locationQuery, setLocationQuery] = useState(() => initialSession?.selectedLocation?.source === 'manual' ? initialSession.selectedLocation.name : '');
-  const [locationSearchState, setLocationSearchState] = useState<'idle' | 'loading' | 'error' | 'empty'>('idle');
-  const [locationSearchMessage, setLocationSearchMessage] = useState('');
-  const [locationResults, setLocationResults] = useState<LocationSearchResult[]>([]);
-  const locationRequestId = useRef(0);
-  const [places, setPlaces] = useState<GeoapifyPlace[]>([]);
-  const [placesLoading, setPlacesLoading] = useState(false);
-  const [placesError, setPlacesError] = useState('');
+  const [selectedArea, setSelectedArea] = useState(() => initialSession?.selectedArea ?? '');
+  const [areaQuery, setAreaQuery] = useState(() => initialSession?.selectedArea ?? '');
   const [placeCategoryFilter, setPlaceCategoryFilter] = useState<PlaceCategory | 'all'>('all');
-  const [savedPlaces, setSavedPlaces] = useState<GeoapifyPlace[]>(readSavedPlaces);
+  const [savedSuggestions, setSavedSuggestions] = useState<ActivitySuggestion[]>(readSavedSuggestions);
   const [shortlistMode, setShortlistMode] = useState(false);
   const [toast, setToast] = useState('');
-  const [activePlaceId, setActivePlaceId] = useState('');
-  const recommendationRequestId = useRef(0);
 
   useEffect(() => {
     try {
@@ -252,30 +226,28 @@ function AppContent() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(shortlistStorageKey, JSON.stringify(savedPlaces));
+      window.localStorage.setItem(shortlistStorageKey, JSON.stringify(savedSuggestions));
     } catch (error) {
       console.error('Could not save the Plan B shortlist.', error);
       setToast('Your shortlist could not be saved in this browser.');
     }
-  }, [savedPlaces]);
+  }, [savedSuggestions]);
 
   const activeMember = session?.members.find((member) => member.id === activeMemberId);
   const currentPreference = preferenceGroups[preferenceIndex];
-  const rankedPlaces = selectedLocation
-    ? rankPlaces(
-      places,
-      session?.members.filter((member) => member.preferencesSubmitted).map((member) => member.picks) ?? [],
-      selectedLocation,
+  const groupRecommendations = session && selectedArea.trim()
+    ? generateRecommendations(
+      session.members.filter((member) => member.preferencesSubmitted).map((member) => member.picks),
+      selectedArea,
     )
-    : places;
-  const visiblePlaces = shortlistMode ? savedPlaces : rankedPlaces;
-  const filteredPlaces = placeCategoryFilter === 'all'
-    ? visiblePlaces
-    : visiblePlaces.filter((place) => place.category === placeCategoryFilter);
+    : [];
+  const visibleRecommendations = shortlistMode ? savedSuggestions : groupRecommendations;
+  const filteredRecommendations = placeCategoryFilter === 'all'
+    ? visibleRecommendations
+    : visibleRecommendations.filter((suggestion) => suggestion.category === placeCategoryFilter);
   const currentStep = steps.findIndex((step) => step.id === (screen === 'turn' ? 'preferences' : screen));
 
   function changeScreen(next: Screen) {
-    if (screen === 'location' && next !== 'location') locationRequestId.current += 1;
     setToast('');
     setScreen(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -286,21 +258,15 @@ function AppContent() {
     setParticipantName('');
     setActiveMemberId('');
     setEditingMemberId('');
-    setSelectedLocation(null);
-    setLocationQuery('');
-    setLocationResults([]);
-    setLocationSearchState('idle');
-    setLocationSearchMessage('');
-    setPlaces([]);
-    setPlacesError('');
-    setPlacesLoading(false);
+    setSelectedArea('');
+    setAreaQuery('');
     setPlaceCategoryFilter('all');
     setScreenNotice('');
     changeScreen('group');
   }
 
   function createGroup(name: string, participantCount: number, occasion: string) {
-    setSession({ name: name.trim(), participantCount, occasion, selectedLocation: null, members: [] });
+    setSession({ name: name.trim(), participantCount, occasion, selectedArea: '', members: [] });
     setParticipantName('');
     changeScreen('turn');
   }
@@ -370,148 +336,39 @@ function AppContent() {
       changeScreen('turn');
       return;
     }
-    setScreenNotice('Everyone’s preferences are in. Choose a meet-up area, then review the group before finding your plan.');
-    changeScreen('location');
+    setScreenNotice('Everyone’s preferences are in. Choose an area, then review the group before finding your plan.');
+    changeScreen('area');
   }
 
-  function saveLocation(location: LocationSelection) {
-    if (!location.name.trim() || !isAthensCoordinate(location.lat, location.lon)) {
-      setLocationSearchState('error');
-      setLocationSearchMessage('Select a valid Geoapify result within Athens, Greece.');
-      return;
-    }
-    locationRequestId.current += 1;
-    setSelectedLocation(location);
-    setSession((current) => current ? { ...current, selectedLocation: location } : current);
-    setLocationQuery(location.name);
-    setLocationResults([]);
-    setLocationSearchState('idle');
-    setLocationSearchMessage('');
+  function chooseArea(area: string) {
+    const cleanArea = area.trim();
+    if (!cleanArea) return;
+    setSelectedArea(cleanArea);
+    setAreaQuery(cleanArea);
+    setSession((current) => current ? { ...current, selectedArea: cleanArea } : current);
   }
 
-  function updateLocationQuery(query: string) {
-    locationRequestId.current += 1;
-    setLocationQuery(query);
-    setSelectedLocation(null);
-    setSession((current) => current ? { ...current, selectedLocation: null } : current);
-    setLocationResults([]);
-    setLocationSearchState('idle');
-    setLocationSearchMessage('');
+  function updateAreaQuery(query: string) {
+    setAreaQuery(query);
+    setSelectedArea('');
+    setSession((current) => current ? { ...current, selectedArea: '' } : current);
   }
 
-  async function searchForLocation(searchText = locationQuery) {
-    const query = searchText.trim();
-    if (!query) {
-      setLocationSearchState('error');
-      setLocationSearchMessage('Enter an Athens neighbourhood or area to search.');
-      return;
-    }
-    const requestId = ++locationRequestId.current;
-    setLocationQuery(query);
-    setSelectedLocation(null);
-    setSession((current) => current ? { ...current, selectedLocation: null } : current);
-    setLocationSearchState('loading');
-    setLocationSearchMessage('');
-    setLocationResults([]);
-    try {
-      const results = await searchLocations(query, language);
-      if (requestId !== locationRequestId.current) return;
-      setLocationResults(results);
-      setLocationSearchState(results.length ? 'idle' : 'empty');
-      setLocationSearchMessage(results.length ? '' : 'No matching area found in Athens, Greece. Try another Athens neighbourhood.');
-    } catch (error) {
-      if (requestId !== locationRequestId.current) return;
-      console.error('Could not search for a location.', error);
-      setLocationSearchState('error');
-      setLocationSearchMessage(error instanceof Error && !error.message.includes('Failed to fetch')
-        ? error.message
-        : 'Location search could not connect. Check your connection or try again later.');
-    }
-  }
-
-  async function selectSuggestedArea(area: string) {
-    const requestId = ++locationRequestId.current;
-    setLocationQuery(area);
-    setSelectedLocation(null);
-    setSession((current) => current ? { ...current, selectedLocation: null } : current);
-    setLocationResults([]);
-    setLocationSearchState('loading');
-    setLocationSearchMessage('');
-    try {
-      const result = await resolveSuggestedArea(area, language);
-      if (requestId !== locationRequestId.current) return;
-      saveLocation({ ...result, source: 'manual' });
-    } catch (error) {
-      if (requestId !== locationRequestId.current) return;
-      console.error('Could not resolve a suggested Athens neighbourhood.', error);
-      setLocationSearchState('error');
-      setLocationSearchMessage(error instanceof Error
-        ? error.message
-        : 'The selected neighbourhood could not be verified. Try searching for it instead.');
-    }
-  }
-
-  function toggleSaved(place: GeoapifyPlace) {
-    const isSaved = savedPlaces.some((saved) => saved.id === place.id);
-    setSavedPlaces((current) => isSaved
-      ? current.filter((saved) => saved.id !== place.id)
-      : [...current, place]);
-    setToast(isSaved ? `${place.name} removed from your shortlist` : `${place.name} added to your shortlist`);
+  function toggleSaved(suggestion: ActivitySuggestion) {
+    const isSaved = savedSuggestions.some((saved) => saved.id === suggestion.id);
+    setSavedSuggestions((current) => isSaved
+      ? current.filter((saved) => saved.id !== suggestion.id)
+      : [...current, suggestion]);
+    setToast(isSaved ? `${suggestion.title} removed from your shortlist` : `${suggestion.title} added to your shortlist`);
     window.setTimeout(() => setToast(''), 2400);
   }
 
-  async function findOurPlan() {
-    if (!selectedLocation) return;
-    const requestId = ++recommendationRequestId.current;
-    setPlaces([]);
-    setPlacesLoading(true);
-    setPlacesError('');
-    setActivePlaceId('');
+  function findOurPlan() {
+    if (!selectedArea.trim()) return;
     setPlaceCategoryFilter('all');
     setShortlistMode(false);
     changeScreen('recommendations');
-    try {
-      const results = await fetchNearbyPlaces(selectedLocation.lat, selectedLocation.lon, language);
-      if (requestId !== recommendationRequestId.current) return;
-      setPlaces(results);
-      setActivePlaceId(results[0]?.id ?? '');
-    } catch (error) {
-      if (requestId !== recommendationRequestId.current) return;
-      console.error('Could not retrieve nearby Geoapify places.', error);
-      setPlacesError(error instanceof Error && !error.message.includes('Failed to fetch')
-        ? error.message
-        : 'Nearby places could not be loaded. Check your connection and try again.');
-    } finally {
-      if (requestId === recommendationRequestId.current) setPlacesLoading(false);
-    }
   }
-
-  function retryPlaceSearch() {
-    if (selectedLocation) void findOurPlan();
-  }
-
-  const previousLanguage = useRef(language);
-  useEffect(() => {
-    if (previousLanguage.current === language) return;
-    previousLanguage.current = language;
-    if (screen !== 'recommendations' || !selectedLocation) return;
-
-    const requestId = ++recommendationRequestId.current;
-    setPlacesLoading(true);
-    setPlacesError('');
-    void fetchNearbyPlaces(selectedLocation.lat, selectedLocation.lon, language)
-      .then((results) => {
-        if (requestId === recommendationRequestId.current) setPlaces(results);
-      })
-      .catch((error: unknown) => {
-        if (requestId !== recommendationRequestId.current) return;
-        console.error('Could not reload nearby Geoapify places in the selected language.', error);
-        setPlacesError(error instanceof Error ? error.message : 'Nearby places could not be loaded. Check your connection and try again.');
-      })
-      .finally(() => {
-        if (requestId === recommendationRequestId.current) setPlacesLoading(false);
-      });
-  }, [language]);
 
   function goBack() {
     if (screen === 'preferences' && preferenceIndex > 0) {
@@ -524,7 +381,7 @@ function AppContent() {
       changeScreen('turn');
       return;
     }
-    if (screen === 'location' && session) {
+    if (screen === 'area' && session) {
       const lastMember = [...session.members].reverse().find((member) => member.preferencesSubmitted);
       if (lastMember) {
         editMember(lastMember);
@@ -535,8 +392,8 @@ function AppContent() {
       group: 'welcome',
       turn: 'group',
       preferences: editingMemberId ? 'overview' : session?.members.length === 1 ? 'turn' : 'turn',
-      location: 'preferences',
-      overview: 'location',
+      area: 'preferences',
+      overview: 'area',
       recommendations: 'overview',
     };
     if (previous[screen]) changeScreen(previous[screen]!);
@@ -604,50 +461,39 @@ function AppContent() {
             onNext={advancePreference}
           />
         )}
-        {screen === 'location' && (
-          <LocationScreen
-            selectedLocation={selectedLocation}
-            locationQuery={locationQuery}
-            locationResults={locationResults}
-            locationSearchState={locationSearchState}
-            locationSearchMessage={locationSearchMessage}
+        {screen === 'area' && (
+          <AreaSelectionScreen
+            selectedArea={selectedArea}
+            areaQuery={areaQuery}
             notice={screenNotice}
-            onQueryChange={updateLocationQuery}
-            onSearch={() => void searchForLocation()}
-            onSuggestedArea={(area) => void selectSuggestedArea(area)}
-            onSelectLocation={(result) => saveLocation({ ...result, source: 'manual' })}
+            onQueryChange={updateAreaQuery}
+            onSelectArea={chooseArea}
             onContinue={() => changeScreen('overview')}
           />
         )}
         {screen === 'overview' && session && (
           <OverviewScreen
             group={session}
-            location={selectedLocation?.name ?? ''}
+            area={selectedArea}
             notice={screenNotice}
             onEdit={editMember}
             onContinue={findOurPlan}
           />
         )}
-        {screen === 'recommendations' && selectedLocation && (
+        {screen === 'recommendations' && selectedArea && (
           <RecommendationsScreen
-            location={selectedLocation}
-            places={filteredPlaces}
-            allPlaceCount={visiblePlaces.length}
+            area={selectedArea}
+            suggestions={filteredRecommendations}
+            allSuggestionCount={visibleRecommendations.length}
             categoryFilter={placeCategoryFilter}
-            loading={placesLoading}
-            error={placesError}
-            saved={savedPlaces.map((place) => place.id)}
+            saved={savedSuggestions.map((suggestion) => suggestion.id)}
             shortlistMode={shortlistMode}
-            activePlaceId={activePlaceId}
             onCategoryFilterChange={setPlaceCategoryFilter}
-            onSelectPlace={setActivePlaceId}
             onToggleSaved={toggleSaved}
             onShortlistModeChange={(mode) => {
               setShortlistMode(mode);
-              setActivePlaceId((mode ? savedPlaces[0] : rankedPlaces[0])?.id ?? '');
               setPlaceCategoryFilter('all');
             }}
-            onRetry={retryPlaceSearch}
           />
         )}
       </main>
@@ -673,7 +519,7 @@ function WelcomeScreen({ onCreate }: { onCreate: () => void }) {
       <div className="welcome-copy">
         <div className="welcome-kicker"><span className="kicker-star">✳</span> {t('ATHENS, GREECE · GOOD PLANS, ZERO GROUP CHAT SPIRALS')}</div>
         <h1>{t('Plan B – Find your next plan in Athens.')}</h1>
-        <p className="welcome-description">{t("Discover places and activities in Athens that match your group's interests, budget and mood.")}</p>
+        <p className="welcome-description">{t("Discover outing ideas in Athens that match your group's interests, budget and mood.")}</p>
         <div className="welcome-actions"><button className="button button-primary" onClick={onCreate}>{t('Make a plan')} <ArrowRight size={18} /></button></div>
         <div className="welcome-proof"><UsersRound size={20} /><span>{t('One shared device, with a private turn for everyone.')}</span></div>
       </div>
@@ -776,148 +622,93 @@ function PreferencesScreen({ preference, index, picks, participantName, particip
   );
 }
 
-function LocationScreen({ selectedLocation, locationQuery, locationResults, locationSearchState, locationSearchMessage, notice, onQueryChange, onSearch, onSuggestedArea, onSelectLocation, onContinue }: {
-  selectedLocation: LocationSelection | null; locationQuery: string;
-  locationResults: LocationSearchResult[]; locationSearchState: 'idle' | 'loading' | 'error' | 'empty'; locationSearchMessage: string;
+function AreaSelectionScreen({ selectedArea, areaQuery, notice, onQueryChange, onSelectArea, onContinue }: {
+  selectedArea: string;
+  areaQuery: string;
   notice: string;
-  onQueryChange: (query: string) => void; onSearch: () => void; onSuggestedArea: (area: string) => void;
-  onSelectLocation: (location: LocationSearchResult) => void; onContinue: () => void;
+  onQueryChange: (query: string) => void;
+  onSelectArea: (area: string) => void;
+  onContinue: () => void;
 }) {
   const t = useT();
+  const suggestedAreas = ['Pangrati', 'Syntagma', 'Kolonaki', 'Koukaki', 'Exarchia', 'Gazi', 'Monastiraki', 'Marousi', 'Nea Smyrni'];
   return (
-    <section className="content-page location-page">
-      <ScreenHeading eyebrow="ATHENS, GREECE" accent="purple" title={<>{t('Where’s the')} <span className="purple-text">{t('meet-up?')}</span></>} description="Search for an Athens neighbourhood, then select a real Geoapify result to set your meeting point." />
+    <section className="content-page area-page">
+      <ScreenHeading eyebrow="ATHENS, GREECE" accent="purple" title={<>{t('Which area of Athens')} <span className="purple-text">{t('would you prefer?')}</span></>} description={t('Choose or type the Athens area where your group would like to go out.')} />
       {notice && <div className="flow-notice" role="status"><CheckCircle2 size={17} />{t(notice)}</div>}
-      <div className="one-device-note location-device-note"><UsersRound size={15} /> {t('All participants use this device. No invites or cross-device syncing.')}</div>
-      <div className="location-options athens-location-options">
-        <article className={`location-option ${selectedLocation ? 'is-selected' : ''}`}>
-          <div className="location-option-heading"><span className="location-option-icon icon-search"><Search size={19} /></span><div><h2>{t('Choose an Athens area')}</h2><p>{t('Search any neighbourhood in Athens, Greece.')}</p></div></div>
-          <label className="location-search"><Search size={16} /><input value={locationQuery} onChange={(event) => onQueryChange(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && onSearch()} placeholder={t('e.g. Pangrati')} aria-label={t('Search an Athens neighbourhood')} maxLength={100} /></label>
-          <p className="location-manual-help">{t('Choose a suggested neighbourhood for its central point, or search for a custom Athens area and select a result.')}</p>
+      <div className="one-device-note area-device-note"><UsersRound size={15} /> {t('All participants use this device. No invites or cross-device syncing.')}</div>
+      <div className="area-options">
+        <article className={`area-option ${selectedArea ? 'is-selected' : ''}`}>
+          <div className="area-option-heading"><span className="area-option-icon icon-search"><MapPin size={19} /></span><div><h2>{t('Choose an Athens area')}</h2><p>{t('Which area of Athens would you prefer for your outing?')}</p></div></div>
+          <label className="area-search"><MapPin size={16} /><input value={areaQuery} onChange={(event) => onQueryChange(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && onSelectArea(areaQuery)} placeholder={t('e.g. Pangrati')} aria-label={t('Type an Athens area')} maxLength={100} /></label>
+          <p className="area-manual-help">{t('Choose a suggestion or enter any other area of your choice.')}</p>
           <div className="athens-suggestions" aria-label={t('Suggested Athens neighbourhoods')}>
-            {suggestedAthensAreas.map((area) => <button key={area} type="button" onClick={() => onSuggestedArea(area)} disabled={locationSearchState === 'loading'}>{area}</button>)}
+            {suggestedAreas.map((area) => <button key={area} type="button" className={selectedArea === area ? 'is-selected' : ''} onClick={() => onSelectArea(area)} aria-pressed={selectedArea === area}>{t(area)}</button>)}
           </div>
-          <button className="button button-secondary manual-location-button" onClick={onSearch} disabled={!locationQuery.trim() || locationSearchState === 'loading'}>{locationSearchState === 'loading' ? <LoaderCircle className="location-spinner" size={15} /> : <Search size={15} />}{locationSearchState === 'loading' ? t('Searching…') : t('Search Athens areas')}</button>
-          {locationSearchMessage && <div className={`location-feedback ${locationSearchState === 'error' ? 'gps-error' : ''}`} role={locationSearchState === 'error' ? 'alert' : 'status'}>{locationSearchState === 'loading' && <LoaderCircle className="location-spinner" size={16} />}{t(locationSearchMessage)}</div>}
-          {locationResults.length > 0 && <div className="location-result-list" aria-label={t('Athens location results')}>{locationResults.map((result) => <button key={result.id} className="location-result" onClick={() => onSelectLocation(result)}><MapPin size={15} /><span>{result.name}</span><ChevronRight size={15} /></button>)}</div>}
+          <button className="button button-secondary manual-area-button" onClick={() => onSelectArea(areaQuery)} disabled={!areaQuery.trim()}>{t('Use this area')} <ArrowRight size={15} /></button>
         </article>
       </div>
-      {selectedLocation && <div className="selected-location-banner"><MapPin size={17} /><span><small>{t('Selected meet-up area')}</small><strong>{selectedLocation.name}</strong><em>{t('Central point verified by Geoapify in Athens, Greece')}</em></span><CheckCircle2 size={19} /></div>}
-      <div className="location-bottom"><span><MapPin size={15} />{selectedLocation ? `${t('Selected')}: ${selectedLocation.name}` : t('Choose a location to continue.')}</span><button className="button button-primary" onClick={onContinue} disabled={!selectedLocation}>{t('Review your group')} <ArrowRight size={18} /></button></div>
-      <div className="geocoding-attribution">{t('Location results provided by')} <a href="https://www.geoapify.com/" target="_blank" rel="noreferrer">Geoapify</a></div>
+      {selectedArea && <div className="selected-area-banner"><MapPin size={17} /><span><small>{t('Selected outing area')}</small><strong>{selectedArea}</strong></span><CheckCircle2 size={19} /></div>}
+      <div className="area-bottom"><span><MapPin size={15} />{selectedArea ? `${t('Selected')}: ${selectedArea}` : t('Choose or type an area to continue.')}</span><button className="button button-primary" onClick={onContinue} disabled={!selectedArea.trim()}>{t('Review your group')} <ArrowRight size={18} /></button></div>
     </section>
   );
 }
 
-function OverviewScreen({ group, location, notice, onEdit, onContinue }: { group: GroupSession; location: string; notice: string; onEdit: (member: GroupMember) => void; onContinue: () => void }) {
+function OverviewScreen({ group, area, notice, onEdit, onContinue }: { group: GroupSession; area: string; notice: string; onEdit: (member: GroupMember) => void; onContinue: () => void }) {
   const t = useT();
   return (
     <section className="content-page overview-page">
       <div className="overview-heading-row"><ScreenHeading eyebrow="SAME CREW, DIFFERENT VIBES" accent="peach" title={<><span className="peach-text">{group.name}</span> {t('lineup.')}</>} description="Everyone can review their answers before you find the group’s plan." /></div>
       {notice && <div className="flow-notice" role="status"><CheckCircle2 size={17} />{t(notice)}</div>}
-      <div className="one-device-note"><UsersRound size={15} /> A shared-device group of {group.participantCount} · Meet-up area: {location}</div>
+      <div className="one-device-note"><UsersRound size={15} /> {t('A shared-device group of')} {group.participantCount} · {t('Preferred outing area')}: {area}</div>
       <div className="member-grid">
         {group.members.map((member, index) => <article className={`member-card member-${member.color}`} key={member.id} style={{ animationDelay: `${index * 100}ms` }}>
           <div className="member-card-top"><div className={`member-avatar avatar-${member.color}`}>{member.initials}</div><span className="member-number">PERSON {index + 1} / {String(group.participantCount).padStart(2, '0')}</span></div>
           <h2>{member.name}</h2><p className="member-quote">{t('Preferences shared with the group.')}</p>
-          <div className="member-tags"><span><Wallet size={13} />{member.picks.budget.map(t).join(', ') || t('Any budget')}</span><span><Clock3 size={13} />{member.picks.time.map(t).join(', ') || t('Any time')}</span><span><Sparkles size={13} />{member.picks.mood.map(t).join(', ') || t('Any mood')}</span><span><Heart size={13} />{member.picks.categories.map(t).join(', ') || t('Any activity')}</span><span><Navigation size={13} />{member.picks.distance.map(t).join(', ') || t('Any distance')}</span></div>
+          <div className="member-tags"><span><Wallet size={13} />{member.picks.budget.map(t).join(', ') || t('Any budget')}</span><span><Clock3 size={13} />{member.picks.time.map(t).join(', ') || t('Any time')}</span><span><Sparkles size={13} />{member.picks.mood.map(t).join(', ') || t('Any mood')}</span><span><Heart size={13} />{member.picks.categories.map(t).join(', ') || t('Any activity')}</span></div>
           <div className="member-card-bottom"><span>{t('HAS A POINT')}</span><button className="member-edit-button" onClick={() => onEdit(member)}>{t('Edit answers')} <ChevronRight size={14} /></button></div>
         </article>)}
       </div>
-      <div className="group-insight"><div className="insight-icon"><UsersRound size={21} /></div><div><strong>{t('Different plans. One good choice.')}</strong><span>{t('Recommendations use real Geoapify places and coordinates. Budget, opening hours and exact activity duration are never guessed when a listing does not provide them.')}</span></div><span className="insight-spark">✳</span></div>
+      <div className="group-insight"><div className="insight-icon"><UsersRound size={21} /></div><div><strong>{t('Different plans. One good choice.')}</strong><span>{t('Your group’s interests, mood, budget, available time, and preferred area shape the activity ideas.')}</span></div><span className="insight-spark">✳</span></div>
       <div className="overview-actions"><span>{t('READY WHEN YOUR WHOLE CREW IS.')}</span><button className="button button-primary" onClick={onContinue}>{t('Find our perfect plan')} <Sparkles size={17} /></button></div>
     </section>
   );
 }
 
-function RecommendationsScreen({ location, places, allPlaceCount, categoryFilter, loading, error, saved, shortlistMode, activePlaceId, onCategoryFilterChange, onSelectPlace, onToggleSaved, onShortlistModeChange, onRetry }: {
-  location: LocationSelection;
-  places: GeoapifyPlace[];
-  allPlaceCount: number;
+function RecommendationsScreen({ area, suggestions, allSuggestionCount, categoryFilter, saved, shortlistMode, onCategoryFilterChange, onToggleSaved, onShortlistModeChange }: {
+  area: string;
+  suggestions: ActivitySuggestion[];
+  allSuggestionCount: number;
   categoryFilter: PlaceCategory | 'all';
-  loading: boolean;
-  error: string;
   saved: string[];
   shortlistMode: boolean;
-  activePlaceId: string;
   onCategoryFilterChange: (category: PlaceCategory | 'all') => void;
-  onSelectPlace: (placeId: string) => void;
-  onToggleSaved: (place: GeoapifyPlace) => void;
+  onToggleSaved: (suggestion: ActivitySuggestion) => void;
   onShortlistModeChange: (shortlistMode: boolean) => void;
-  onRetry: () => void;
 }) {
   const t = useT();
   const categoryLabel = (label: string) => t(label);
   return (
     <section className="content-page recommendations-page">
-      <div className="recommendation-heading-row"><ScreenHeading eyebrow="DRUMROLL, PLEASE" accent="lime" title={<>{t('Your kind of')} <span className="lime-text">{t('place.')}</span></>} description={`${t('Real Geoapify places and activities near')} ${location.name}. ${t('Place details depend on what is available in the listing.')}`} /><div className="match-stamp"><MapPin size={16} /><span>{t('REAL')}<br />{t('PLACES')}</span></div></div>
-      <div className="real-data-note"><span className="best-match-star">✳</span><div><strong>{t('How these recommendations work')}</strong><span>{t('Recommendations are ranked by group interests, activity-category fit for mood and time, and distance. Budget affects ranking only when a reliable listing price is available. Exact activity duration is not inferred; missing prices, ratings, hours and photos are not invented.')}</span></div></div>
+      <div className="recommendation-heading-row"><ScreenHeading eyebrow="DRUMROLL, PLEASE" accent="lime" title={<>{t('Your kind of')} <span className="lime-text">{t('outing.')}</span></>} description={`${t('Activity ideas for')} ${area}.`} /><div className="match-stamp"><MapPin size={16} /><span>{t('YOUR')}<br />{t('AREA')}</span></div></div>
+      <div className="idea-note"><span className="best-match-star">✳</span><div><strong>{t('How these recommendations work')}</strong><span>{t('Ideas are ranked using the group’s activity interests, mood, budget, and available time. They are suggestions for the selected area, not live venue listings.')}</span></div></div>
       <div className="recommendation-tabs" role="group" aria-label={t('Recommendation views')}>
-      <button className={!shortlistMode ? 'is-active' : ''} onClick={() => onShortlistModeChange(false)} aria-pressed={!shortlistMode}>{t('Recommendations')}</button>
-        <button className={shortlistMode ? 'is-active' : ''} onClick={() => onShortlistModeChange(true)} aria-pressed={shortlistMode}><Bookmark size={14} />{t('Shortlist')} ({shortlistMode ? allPlaceCount : saved.length})</button>
+        <button className={!shortlistMode ? 'is-active' : ''} onClick={() => onShortlistModeChange(false)} aria-pressed={!shortlistMode}>{t('Recommendations')}</button>
+        <button className={shortlistMode ? 'is-active' : ''} onClick={() => onShortlistModeChange(true)} aria-pressed={shortlistMode}><Bookmark size={14} />{t('Shortlist')} ({shortlistMode ? allSuggestionCount : saved.length})</button>
       </div>
-      <div className="category-filters" aria-label={t('Filter places by category')}>
-        <button className={categoryFilter === 'all' ? 'is-active' : ''} onClick={() => onCategoryFilterChange('all')} aria-pressed={categoryFilter === 'all'}>{t('All places')}</button>
+      <div className="category-filters" aria-label={t('Filter activity ideas by category')}>
+        <button className={categoryFilter === 'all' ? 'is-active' : ''} onClick={() => onCategoryFilterChange('all')} aria-pressed={categoryFilter === 'all'}>{t('All ideas')}</button>
         {placeCategories.map(({ id, label }) => <button key={id} className={categoryFilter === id ? 'is-active' : ''} onClick={() => onCategoryFilterChange(id)} aria-pressed={categoryFilter === id}>{categoryLabel(label)}</button>)}
       </div>
-      {loading && <div className="places-feedback" role="status"><LoaderCircle className="location-spinner" size={20} />{t('Searching Geoapify for real places in Athens…')}</div>}
-      {error && <div className="places-feedback places-error" role="alert"><span>{t(error)}</span><button className="button button-secondary" onClick={onRetry}>{t('Try again')}</button></div>}
-      {!loading && !error && allPlaceCount === 0 && <div className="places-feedback" role="status"><MapPin size={20} />{t(shortlistMode ? 'No saved places yet. Save a recommendation to see it here.' : 'No businesses or activities were found within 2 km of this location. Try another Athens area.')}</div>}
-      {!loading && !error && allPlaceCount > 0 && places.length === 0 && <div className="places-feedback" role="status">{t('No nearby places match this category filter. Choose another category to see more results.')}</div>}
-      {allPlaceCount > 0 && <RealPlacesMap location={location} places={places} activePlaceId={activePlaceId} onSelectPlace={onSelectPlace} />}
-      <div className="recommendation-list">{places.map((place, index) => <PlaceCard key={place.id} place={place} rank={index + 1} active={activePlaceId === place.id} saved={saved.includes(place.id)} onActivate={() => onSelectPlace(place.id)} onToggleSaved={onToggleSaved} />)}</div>
-      <div className="recommendation-footer"><span><span className="tiny-live-dot" /> {t('REAL PLACE DATA · GEOAPIFY')}</span><button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{t('Back to top')} <ArrowRight size={14} /></button></div>
+      {allSuggestionCount > 0 && suggestions.length === 0 && <div className="idea-feedback" role="status">{t('No activity ideas match this category. Choose another category to see more.')}</div>}
+      {allSuggestionCount === 0 && <div className="idea-feedback" role="status">{t(shortlistMode ? 'No saved ideas yet. Save a recommendation to see it here.' : 'No activity ideas are available for this group yet.')}</div>}
+      <div className="recommendation-list">{suggestions.map((suggestion, index) => <SuggestionCard key={suggestion.id} suggestion={suggestion} rank={index + 1} saved={saved.includes(suggestion.id)} onToggleSaved={onToggleSaved} />)}</div>
+      <div className="recommendation-footer"><span><span className="tiny-live-dot" /> {t('IDEAS FOR')} {area.toUpperCase()}</span><button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{t('Back to top')} <ArrowRight size={14} /></button></div>
     </section>
   );
 }
 
-function RealPlacesMap({ location, places, activePlaceId, onSelectPlace }: {
-  location: LocationSelection; places: GeoapifyPlace[]; activePlaceId: string; onSelectPlace: (placeId: string) => void;
-}) {
-  const t = useT();
-  const [tileError, setTileError] = useState(false);
-  return (
-    <section className="real-map-section" aria-label={`${t('Interactive map of real Geoapify places near')} ${location.name}`}>
-      <div className="real-map-heading"><div><MapPin size={16} /><span>{t('REAL PLACES NEAR')}</span></div><span>{location.name}</span></div>
-      <MapContainer key={`${location.lat},${location.lon}`} center={[location.lat, location.lon]} zoom={14} scrollWheelZoom={false} className="real-map">
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · &copy; <a href="https://www.geoapify.com/">Geoapify</a>'
-          url={geoapifyMapTileUrl()}
-          eventHandlers={{ tileerror: () => setTileError(true) }}
-        />
-        <MapFocus places={places} activePlaceId={activePlaceId} />
-        {places.map((place) => <Marker
-          key={place.id}
-          position={[place.lat, place.lon]}
-          icon={placeMarkerIcon}
-          eventHandlers={{ click: () => onSelectPlace(place.id) }}
-        >
-          <Popup>
-            <strong>{place.name}</strong><br />
-            {placeCategoryLabel(place.category, t)} · {place.address}
-            <br /><a href={place.website || place.mapUrl} target="_blank" rel="noreferrer">{place.website ? t('Visit business website') : t('View on OpenStreetMap')}</a>
-          </Popup>
-        </Marker>)}
-      </MapContainer>
-      {tileError && <p className="map-tile-error" role="status">{t('Map tiles could not be loaded. The nearby listings are still available below.')}</p>}
-    </section>
-  );
-}
-
-function MapFocus({ places, activePlaceId }: { places: GeoapifyPlace[]; activePlaceId: string }) {
-  const map = useMap();
-  useEffect(() => {
-    const activePlace = places.find((place) => place.id === activePlaceId);
-    if (activePlace) map.panTo([activePlace.lat, activePlace.lon]);
-  }, [activePlaceId, map, places]);
-  return null;
-}
-
-function placeCategoryLabel(category: PlaceCategory, t: (text: string) => string) {
-  return t(placeCategories.find((item) => item.id === category)?.label ?? 'Place');
-}
-
-function placeCategoryIcon(category: PlaceCategory) {
+function activityCategoryIcon(category: PlaceCategory) {
   if (category === 'cafe') return <Coffee size={16} />;
   if (category === 'restaurant') return <Utensils size={16} />;
   if (category === 'bar') return <Wine size={16} />;
@@ -930,53 +721,26 @@ function placeCategoryIcon(category: PlaceCategory) {
   return <Activity size={16} />;
 }
 
-function PlaceCard({ place, rank, active, saved, onActivate, onToggleSaved }: {
-  place: GeoapifyPlace; rank: number; active: boolean; saved: boolean; onActivate: () => void; onToggleSaved: (place: GeoapifyPlace) => void;
+function SuggestionCard({ suggestion, rank, saved, onToggleSaved }: {
+  suggestion: ActivitySuggestion; rank: number; saved: boolean; onToggleSaved: (suggestion: ActivitySuggestion) => void;
 }) {
   const t = useT();
-  const [photoFailed, setPhotoFailed] = useState(false);
-  const interestReason = place.interestParticipantCount
-    ? place.interestMatchCount
-      ? t(`Matches selected place interests for ${place.interestMatchCount} of ${place.interestParticipantCount} participants.`)
-      : t('No selected place interests match this category.')
-    : t('No place interests were selected.');
-  const preferenceReason = place.preferenceParticipantCount
-    ? place.preferenceMatchCount
-      ? t(`Category fit for the mood or time preferences of ${place.preferenceMatchCount} of ${place.preferenceParticipantCount} participants.`)
-      : t('No selected mood or time preferences match this category.')
-    : t('No mood or time preference was selected.');
-  const budgetReason = place.budgetPreferenceParticipantCount
-    ? place.budgetParticipantCount
-      ? t(`Budget fit based on the listed price for ${place.budgetMatchCount ?? 0} of ${place.budgetParticipantCount} participants.`)
-      : t('Budget fit is unavailable because no reliable price is listed.')
-    : t('No group budget was selected.');
-  const categoryLabel = placeCategoryLabel(place.category, t);
+  const categoryLabel = t(placeCategories.find((item) => item.id === suggestion.category)?.label ?? 'Activity');
   return (
-    <article className={`activity-card real-place-card ${active ? 'venue-active' : ''}`}>
-      <div
-        className={`activity-image-wrap place-art place-art-${place.category}`}
-      >
-        {place.photoUrl && !photoFailed
-          ? <img className="activity-image" src={place.photoUrl} alt={`${t('Photo of')} ${place.name}`} loading="lazy" referrerPolicy="no-referrer" onError={() => setPhotoFailed(true)} />
-          : <div className="place-photo-fallback" role="img" aria-label={`${categoryLabel} ${t('placeholder')}; ${t('No verified photo for this business is available')}`}><span className="place-art-icon" aria-hidden="true">{placeCategoryIcon(place.category)}</span><span className="place-photo-placeholder">{t('No verified venue photo')}</span></div>}
+    <article className="activity-card idea-card">
+      <div className={`idea-art-wrap idea-art idea-art-${suggestion.category}`}>
+        <span className="idea-art-icon" aria-hidden="true">{activityCategoryIcon(suggestion.category)}</span>
         <span className="activity-rank">0{rank}</span>
       </div>
       <div className="activity-content">
-        <div className="activity-category">{placeCategoryIcon(place.category)}{categoryLabel} · GEOAPIFY</div>
-        <div className="activity-title-row"><h2>{place.name}</h2><button className={`save-button ${saved ? 'is-saved' : ''}`} onClick={() => onToggleSaved(place)} aria-label={saved ? `${t('Remove')} ${place.name} ${t('from shortlist')}` : `${t('Add')} ${place.name} ${t('to shortlist')}`} aria-pressed={saved}>{saved ? <Check size={17} /> : <Plus size={18} />}</button></div>
-        <p className="activity-description">{place.description || t('No description supplied by the listing.')}</p>
+        <div className="activity-category">{activityCategoryIcon(suggestion.category)}{categoryLabel}</div>
+        <div className="activity-title-row"><h2>{t(suggestion.title)}</h2><button className={`save-button ${saved ? 'is-saved' : ''}`} onClick={() => onToggleSaved(suggestion)} aria-label={saved ? `${t('Remove')} ${t(suggestion.title)} ${t('from shortlist')}` : `${t('Add')} ${t(suggestion.title)} ${t('to shortlist')}`} aria-pressed={saved}>{saved ? <Check size={17} /> : <Plus size={18} />}</button></div>
+        <p className="activity-description">{t(suggestion.description)}</p>
         <div className="activity-meta">
-          <span><MapPin size={15} />{place.address}<small> {t('address')}</small></span>
-          <span>{Math.round(place.distanceKm * 100) / 100} km<small> {t('straight-line distance')}</small></span>
+          <span><MapPin size={15} />{t('Try this in')} {suggestion.area}</span>
         </div>
-        <div className="place-extra-details">
-          <span><strong>{t('Price')}:</strong> {place.price || t('Price not listed')}</span>
-          <span><strong>{t('Opening hours')}:</strong> {place.openingHours || t('Opening hours not listed')}</span>
-          {place.rating !== undefined && <span><strong>{t('Rating')}:</strong> {place.rating.toFixed(1)}/5{place.ratingCount ? ` (${place.ratingCount} ${t('reviews')})` : ''}</span>}
-        </div>
-        <div className="activity-reason"><span className="reason-spark">✳</span><p><strong>{t('Group match')}</strong>{interestReason} {budgetReason} {preferenceReason}</p></div>
-        <div className="place-card-actions"><button className="activity-cta" onClick={onActivate}>{t('Show on map')} <MapPin size={15} /></button><a className="osm-place-link" href={place.website || place.mapUrl} target="_blank" rel="noreferrer">{place.website ? t('Visit business website') : t('View on OpenStreetMap')} <ArrowRight size={14} /></a></div>
-        <button className={`shortlist-action ${saved ? 'is-saved' : ''}`} onClick={() => onToggleSaved(place)} aria-pressed={saved}>{saved ? <Check size={16} /> : <Bookmark size={16} />}{saved ? t('Saved to shortlist') : t('Add to shortlist')}</button>
+        <div className="activity-reason"><span className="reason-spark">✳</span><p><strong>{t('Group match')}</strong>{t(`${suggestion.matchedParticipants} of ${suggestion.participantCount} participants have matching preferences.`)}</p></div>
+        <button className={`shortlist-action ${saved ? 'is-saved' : ''}`} onClick={() => onToggleSaved(suggestion)} aria-pressed={saved}>{saved ? <Check size={16} /> : <Bookmark size={16} />}{saved ? t('Saved to shortlist') : t('Add to shortlist')}</button>
       </div>
     </article>
   );

@@ -3,7 +3,6 @@ import {
   Activity,
   Coffee,
   Compass,
-  MapPin,
   Music2,
   Sparkles,
   Utensils,
@@ -18,7 +17,7 @@ export type Choice = {
 };
 
 export type PreferenceGroup = {
-  key: 'budget' | 'time' | 'mood' | 'categories' | 'distance';
+  key: 'budget' | 'time' | 'mood' | 'categories';
   title: string;
   subtitle: string;
   choices: Choice[];
@@ -95,17 +94,7 @@ export const preferenceGroups: PreferenceGroup[] = [
       { label: 'Shopping', icon: Wallet, color: 'pink' },
       { label: 'Sports', icon: Activity, color: 'peach' },
       { label: 'Entertainment', icon: Music2, color: 'peach' },
-      { label: 'Parks & outdoors', icon: MapPin, color: 'purple' },
-    ],
-  },
-  {
-    key: 'distance',
-    title: 'How far should we wander?',
-    subtitle: 'A quick stroll or a little city adventure?',
-    choices: [
-      { label: 'Walkable', icon: MapPin, color: 'lime' },
-      { label: 'Up to 5 km', icon: Compass, color: 'pink' },
-      { label: 'Anywhere', icon: Sparkles, color: 'peach' },
+      { label: 'Parks & outdoors', icon: Compass, color: 'purple' },
     ],
   },
 ];
