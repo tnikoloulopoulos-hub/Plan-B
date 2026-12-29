@@ -1,0 +1,4186 @@
+[
+  {
+    "id": "listing-0001",
+    "area": "Παγκράτι",
+    "sourceCategory": "Καφέ",
+    "name": "OHH BOY",
+    "details": "Καφέ / all-day",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0002",
+    "area": "Παγκράτι",
+    "sourceCategory": "Καφέ",
+    "name": "Ombrela Cafe Brunch Bar",
+    "details": "Eratosthenous 21 · café, breakfast, brunch, wine bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Ombrela+Cafe+Brunch+Bar+Pangrati"
+  },
+  {
+    "id": "listing-0003",
+    "area": "Παγκράτι",
+    "sourceCategory": "Καφέ",
+    "name": "Hippy3",
+    "details": "Spyrou Merkouri 22A · all-day café",
+    "source": "https://www.thisisathens.org/cafes-bakeries/brunch-breakfast"
+  },
+  {
+    "id": "listing-0004",
+    "area": "Παγκράτι",
+    "sourceCategory": "Καφέ",
+    "name": "Blind Spot",
+    "details": "Παγκράτι · specialty coffee / brunch",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0005",
+    "area": "Παγκράτι",
+    "sourceCategory": "Καφέ",
+    "name": "Foyer Espresso Bar",
+    "details": "Παγκράτι · espresso / bakery",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0006",
+    "area": "Παγκράτι",
+    "sourceCategory": "Καφέ",
+    "name": "Coterie & Bro",
+    "details": "Παγκράτι · café / workspace",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0007",
+    "area": "Παγκράτι",
+    "sourceCategory": "Καφέ",
+    "name": "Motiv",
+    "details": "Φορμίωνος · café / specialty coffee",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0008",
+    "area": "Παγκράτι",
+    "sourceCategory": "Brunch",
+    "name": "Akra",
+    "details": "Αμύντα 12 · πρωινό και brunch",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0009",
+    "area": "Παγκράτι",
+    "sourceCategory": "Brunch",
+    "name": "Ombrela Cafe Brunch Bar",
+    "details": "Eratosthenous 21 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Ombrela+Cafe+Brunch+Bar+Pangrati"
+  },
+  {
+    "id": "listing-0010",
+    "area": "Παγκράτι",
+    "sourceCategory": "Brunch",
+    "name": "Hippy3",
+    "details": "Spyrou Merkouri 22A · brunch",
+    "source": "https://www.thisisathens.org/cafes-bakeries/brunch-breakfast"
+  },
+  {
+    "id": "listing-0011",
+    "area": "Παγκράτι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Magdalena Aperitivo",
+    "details": "Εριφύλης 1 · aperitivo / spritz bar",
+    "source": "https://www.travel.gr/en/best-of-en/athens-10-coolest-new-bars-dont-tell-anyone/"
+  },
+  {
+    "id": "listing-0012",
+    "area": "Παγκράτι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Ofis",
+    "details": "Σπύρου Μερκούρη 22 · cocktail bar / restaurant",
+    "source": "https://www.heartathens.com/food/bars/"
+  },
+  {
+    "id": "listing-0013",
+    "area": "Παγκράτι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Traka",
+    "details": "Εφράνορος 2 · cocktail / party bar",
+    "source": "https://www.heartathens.com/food/bars/"
+  },
+  {
+    "id": "listing-0014",
+    "area": "Παγκράτι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Shakers Athens",
+    "details": "Παγκράτι · cocktail bar",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0015",
+    "area": "Παγκράτι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "ZIGGY Cocktail Bar",
+    "details": "Ιβύκου · cocktail bar",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0016",
+    "area": "Παγκράτι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Berlin by 5 Drunk Men",
+    "details": "Παγκράτι · craft beer bar",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0017",
+    "area": "Παγκράτι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "See You",
+    "details": "Φρύννης · music / café bar",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0018",
+    "area": "Παγκράτι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Papia",
+    "details": "Παγκράτι · bar",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0019",
+    "area": "Παγκράτι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Bríki",
+    "details": "Παγκράτι · bar / café",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0020",
+    "area": "Παγκράτι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Aperitif",
+    "details": "Παγκράτι · aperitivo bar",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0021",
+    "area": "Παγκράτι",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Μουσείο Γουλανδρή",
+    "details": "Ερατοσθένους 13",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0022",
+    "area": "Παγκράτι",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Παναθηναϊκό Στάδιο",
+    "details": "Καλλιμάρμαρο",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0023",
+    "area": "Παγκράτι",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Άλσος Παγκρατίου",
+    "details": "Δημόσιος χώρος πρασίνου",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0024",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Καφέ",
+    "name": "Wild Souls",
+    "details": "All-day café",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0025",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Καφέ",
+    "name": "Public Café Restaurant",
+    "details": "Karagiorgi Servias 1 · rooftop café",
+    "source": "https://www.google.com/maps/search/?api=1&query=Public+Cafe+Restaurant+Syntagma"
+  },
+  {
+    "id": "listing-0026",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Brunch",
+    "name": "Athénée",
+    "details": "Βουκουρεστίου 9",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0027",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Brunch",
+    "name": "Galerie Cafe",
+    "details": "New Hotel, Σύνταγμα · brunch / café",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0028",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Brunch",
+    "name": "Winter Garden",
+    "details": "Μεγάλη Βρεταννία, Σύνταγμα · brunch",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0029",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Athénée",
+    "details": "All-day εστιατόριο",
+    "source": "https://www.bestofathens.gr/article/taste-athens-1"
+  },
+  {
+    "id": "listing-0030",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Πλατεία Συντάγματος",
+    "details": "Κεντρική ιστορική πλατεία",
+    "source": "https://www.stasy.gr/en/stations/syntagma/"
+  },
+  {
+    "id": "listing-0031",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Ελληνικό Κοινοβούλιο / Παλαιά Ανάκτορα",
+    "details": "Πλατεία Συντάγματος",
+    "source": "https://www.stasy.gr/en/stations/syntagma/"
+  },
+  {
+    "id": "listing-0032",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Μνημείο Αγνώστου Στρατιώτη",
+    "details": "Μπροστά από τη Βουλή",
+    "source": "https://www.stasy.gr/en/stations/syntagma/"
+  },
+  {
+    "id": "listing-0033",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Εθνικός Κήπος",
+    "details": "Είσοδοι από Λεωφ. Αμαλίας και Ηρώδου Αττικού",
+    "source": "https://www.stasy.gr/en/stations/syntagma/"
+  },
+  {
+    "id": "listing-0034",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Ζάππειο Μέγαρο",
+    "details": "Κήπος Ζαππείου",
+    "source": "https://www.stasy.gr/en/stations/syntagma/"
+  },
+  {
+    "id": "listing-0035",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Προεδρικό Μέγαρο",
+    "details": "Ηρώδου Αττικού",
+    "source": "https://www.stasy.gr/en/stations/syntagma/"
+  },
+  {
+    "id": "listing-0036",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Αγορές",
+    "name": "Οδός Ερμού",
+    "details": "Εμπορικός δρόμος",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0037",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Εθνικός Κήπος",
+    "details": "Δημόσιος κήπος",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens"
+  },
+  {
+    "id": "listing-0038",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Καφέ",
+    "name": "Queen Bee",
+    "details": "Καφέ / bakery",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0039",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Καφέ",
+    "name": "Me Kolonaki",
+    "details": "Kapsali 10 · all-day café",
+    "source": "https://www.thisisathens.org/cafes-bakeries/brunch-breakfast"
+  },
+  {
+    "id": "listing-0040",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Καφέ",
+    "name": "IT Restaurant",
+    "details": "Skoufa 29 · café / brunch",
+    "source": "https://www.thisisathens.org/cafes-bakeries/brunch-breakfast"
+  },
+  {
+    "id": "listing-0041",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Brunch",
+    "name": "Philos",
+    "details": "Σόλωνος 32",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0042",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Brunch",
+    "name": "Me Kolonaki",
+    "details": "Kapsali 10 · brunch",
+    "source": "https://www.thisisathens.org/cafes-bakeries/brunch-breakfast"
+  },
+  {
+    "id": "listing-0043",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "42 Bar",
+    "details": "Καρνεάδου 25",
+    "source": "https://en.athinorama.gr/clubbing/guide"
+  },
+  {
+    "id": "listing-0044",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Philos",
+    "details": "Solonos 32 · bar / cocktails",
+    "source": "https://www.google.com/maps/search/?api=1&query=Philos+Athens+Solonos+32"
+  },
+  {
+    "id": "listing-0045",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Μουσείο Μπενάκη",
+    "details": "Κουμπάρη 1",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0046",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Μουσείο Κυκλαδικής Τέχνης",
+    "details": "Νεοφύτου Δούκα 4",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0047",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Αγορές",
+    "name": "Βουκουρεστίου / Σκουφά",
+    "details": "Boutiques και καταστήματα",
+    "source": "https://www.visit-greece.info/en/athens/athens-neighborhoods/"
+  },
+  {
+    "id": "listing-0048",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Λόφος Λυκαβηττού",
+    "details": "Περίπατος και θέα",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0049",
+    "area": "Κουκάκι",
+    "sourceCategory": "Καφέ",
+    "name": "Morning Bar",
+    "details": "Οδυσσέα Ανδρούτσου 36",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0050",
+    "area": "Κουκάκι",
+    "sourceCategory": "Καφέ",
+    "name": "Bel Ray",
+    "details": "Falirou 88 · café / brunch",
+    "source": "https://www.thisisathens.org/cafes-bakeries/brunch-breakfast"
+  },
+  {
+    "id": "listing-0051",
+    "area": "Κουκάκι",
+    "sourceCategory": "Καφέ",
+    "name": "This is Loco",
+    "details": "Κουκάκι · café / brunch",
+    "source": "https://www.travel.gr/en/food-and-drink-en/restaurants-en/best-brunch-spots-athens-2026/"
+  },
+  {
+    "id": "listing-0052",
+    "area": "Κουκάκι",
+    "sourceCategory": "Brunch",
+    "name": "Feelings",
+    "details": "Αναστασίου Ζίννη 34",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0053",
+    "area": "Κουκάκι",
+    "sourceCategory": "Brunch",
+    "name": "Bel Ray",
+    "details": "Falirou 88 · brunch",
+    "source": "https://www.thisisathens.org/cafes-bakeries/brunch-breakfast"
+  },
+  {
+    "id": "listing-0054",
+    "area": "Κουκάκι",
+    "sourceCategory": "Brunch",
+    "name": "This is Loco",
+    "details": "Κουκάκι · brunch",
+    "source": "https://www.travel.gr/en/food-and-drink-en/restaurants-en/best-brunch-spots-athens-2026/"
+  },
+  {
+    "id": "listing-0055",
+    "area": "Κουκάκι",
+    "sourceCategory": "Brunch",
+    "name": "Neratzia",
+    "details": "Κουκάκι · brunch",
+    "source": "https://www.travel.gr/en/food-and-drink-en/restaurants-en/best-brunch-spots-athens-2026/"
+  },
+  {
+    "id": "listing-0056",
+    "area": "Κουκάκι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Drupes Spritzeria",
+    "details": "Ζίτρου 20",
+    "source": "https://en.athinorama.gr/clubbing/guide"
+  },
+  {
+    "id": "listing-0057",
+    "area": "Κουκάκι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Tiki Bar Athens",
+    "details": "Φαλήρου 15",
+    "source": "https://en.athinorama.gr/clubbing/guide"
+  },
+  {
+    "id": "listing-0058",
+    "area": "Κουκάκι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Laluk Cafe-Bar",
+    "details": "Georgiou Olympiou 15 · wine bar / café-bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Laluk+Cafe+Bar+Athens"
+  },
+  {
+    "id": "listing-0059",
+    "area": "Κουκάκι",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Μουσείο Ακρόπολης",
+    "details": "Μακρυγιάννη",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0060",
+    "area": "Κουκάκι",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Ακρόπολη",
+    "details": "Αρχαιολογικός χώρος",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0061",
+    "area": "Κουκάκι",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Λόφος Φιλοπάππου",
+    "details": "Περίπατος",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0062",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Καφέ",
+    "name": "Χάρτες (Chartes)",
+    "details": "Βαλτετσίου 35 · all-day café-bar",
+    "source": "https://www.bestofathens.gr/article/taste-athens-1"
+  },
+  {
+    "id": "listing-0063",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Καφέ",
+    "name": "Cafe Bar 67",
+    "details": "Emmanouil Benaki 67 · café / brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Cafe+Bar+67+Athens"
+  },
+  {
+    "id": "listing-0064",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Brunch",
+    "name": "Kobra",
+    "details": "Brunch spot",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0065",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Brunch",
+    "name": "Cafe Bar 67",
+    "details": "Emmanouil Benaki 67 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Cafe+Bar+67+Athens"
+  },
+  {
+    "id": "listing-0066",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Anasa Spritzeria",
+    "details": "Bar / spritzeria",
+    "source": "https://locationvaries.com/2026/11/08/athens-best-cafes-restaurants-bars/"
+  },
+  {
+    "id": "listing-0067",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Cafe Bar 67",
+    "details": "Emmanouil Benaki 67 · cocktails / wine / beer",
+    "source": "https://www.google.com/maps/search/?api=1&query=Cafe+Bar+67+Athens"
+  },
+  {
+    "id": "listing-0068",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Εθνικό Αρχαιολογικό Μουσείο",
+    "details": "Πατησίων 44",
+    "source": "https://locationvaries.com/2026/11/08/athens-best-cafes-restaurants-bars/"
+  },
+  {
+    "id": "listing-0069",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Αγορές",
+    "name": "Βιβλιοπωλεία και vintage shops",
+    "details": "Εμπορική δραστηριότητα περιοχής",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0070",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Λόφος Στρέφη",
+    "details": "Χώρος περιπάτου",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0071",
+    "area": "Γκάζι / Κεραμεικός",
+    "sourceCategory": "Καφέ",
+    "name": "Gaziview",
+    "details": "Ιάκχου 22 · rooftop café-bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Gaziview+Athens"
+  },
+  {
+    "id": "listing-0072",
+    "area": "Γκάζι / Κεραμεικός",
+    "sourceCategory": "Καφέ",
+    "name": "The Place by COCO-MAT.bike",
+    "details": "Triptolemou 26 · café / vegetarian food",
+    "source": "https://www.google.com/maps/search/?api=1&query=The+Place+by+Coco+Mat+Bike+Athens"
+  },
+  {
+    "id": "listing-0073",
+    "area": "Γκάζι / Κεραμεικός",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Gaziview",
+    "details": "Ιάκχου 22 · rooftop bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Gaziview+Athens"
+  },
+  {
+    "id": "listing-0074",
+    "area": "Γκάζι / Κεραμεικός",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "The Place by COCO-MAT.bike",
+    "details": "Triptolemou 26 · cocktails / bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=The+Place+by+Coco+Mat+Bike+Athens"
+  },
+  {
+    "id": "listing-0075",
+    "area": "Γκάζι / Κεραμεικός",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Τεχνόπολη Δήμου Αθηναίων",
+    "details": "Πειραιώς 100 · πολιτιστικός χώρος",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0076",
+    "area": "Γκάζι / Κεραμεικός",
+    "sourceCategory": "Ψυχαγωγία",
+    "name": "Τεχνόπολη Δήμου Αθηναίων",
+    "details": "Συναυλίες, φεστιβάλ, εκδηλώσεις",
+    "source": "https://www.visit-greece.info/en/athens/athens-neighborhoods/"
+  },
+  {
+    "id": "listing-0077",
+    "area": "Γκάζι / Κεραμεικός",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Αρχαιολογικός χώρος Κεραμεικού",
+    "details": "Ερμού 148",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0078",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Καφέ",
+    "name": "Minu",
+    "details": "Σαρρή 50 · all-day café / concept store",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0079",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Καφέ",
+    "name": "Picky Brunch & Specialty Coffee",
+    "details": "Christokopidou 14 · café / specialty coffee",
+    "source": "https://www.travel.gr/en/food-and-drink-en/restaurants-en/best-brunch-spots-athens-2026/"
+  },
+  {
+    "id": "listing-0080",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Καφέ",
+    "name": "iFeel",
+    "details": "Karaiskaki 33 · café / brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=iFeel+Athens+Karaiskaki+33"
+  },
+  {
+    "id": "listing-0081",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Καφέ",
+    "name": "Kalimeres Bistro",
+    "details": "Ψυρρή · all-day bistro",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0082",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Καφέ",
+    "name": "Wanna Flirt",
+    "details": "Mikonos 15 · café / brunch",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0083",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Brunch",
+    "name": "The Brunchers",
+    "details": "Αγίας Θέκλας 5",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0084",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Brunch",
+    "name": "Picky Brunch & Specialty Coffee",
+    "details": "Christokopidou 14 · brunch",
+    "source": "https://www.travel.gr/en/food-and-drink-en/restaurants-en/best-brunch-spots-athens-2026/"
+  },
+  {
+    "id": "listing-0085",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Brunch",
+    "name": "iFeel",
+    "details": "Karaiskaki 33 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=iFeel+Athens+Karaiskaki+33"
+  },
+  {
+    "id": "listing-0086",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Usurum Brunch & Cocktails",
+    "details": "Λεπενιώτου 19",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0087",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "iFeel",
+    "details": "Karaiskaki 33 · wine / cocktail bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=iFeel+Athens+Karaiskaki+33"
+  },
+  {
+    "id": "listing-0088",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Wanna Flirt",
+    "details": "Mikonos 15 · cocktails",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0089",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Linou, Soumpasis & Sia",
+    "details": "Μελανθίου 2",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0090",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Αγορές",
+    "name": "Υπαίθρια αγορά Μοναστηρακίου",
+    "details": "Vintage, αντίκες και αναμνηστικά",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0091",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Πλατεία Μοναστηρακίου",
+    "details": "Ιστορική πλατεία",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0092",
+    "area": "Θησείο",
+    "sourceCategory": "Καφέ",
+    "name": "The Underdog",
+    "details": "Ηρακλειδών 8 · specialty coffee",
+    "source": "https://www.cafeography.com/greece/athens/brunch"
+  },
+  {
+    "id": "listing-0093",
+    "area": "Θησείο",
+    "sourceCategory": "Καφέ",
+    "name": "Sin Athina",
+    "details": "Iraklidon 2 · café / breakfast",
+    "source": "https://www.google.com/maps/search/?api=1&query=Sin+Athina+Iraklidon+2"
+  },
+  {
+    "id": "listing-0094",
+    "area": "Θησείο",
+    "sourceCategory": "Brunch",
+    "name": "The Underdog",
+    "details": "Brunch",
+    "source": "https://www.cafeography.com/greece/athens/brunch"
+  },
+  {
+    "id": "listing-0095",
+    "area": "Θησείο",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Εθνικό Αστεροσκοπείο Αθηνών",
+    "details": "Λόφος Νυμφών",
+    "source": "https://locationvaries.com/2026/11/08/athens-best-cafes-restaurants-bars/"
+  },
+  {
+    "id": "listing-0096",
+    "area": "Θησείο",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Αρχαία Αγορά Αθηνών",
+    "details": "Αρχαιολογικός χώρος",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0097",
+    "area": "Θησείο",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Πεζόδρομος Αποστόλου Παύλου",
+    "details": "Περίπατος με θέα",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0098",
+    "area": "Πετράλωνα",
+    "sourceCategory": "Brunch",
+    "name": "Spook",
+    "details": "Άνω Πετράλωνα",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0099",
+    "area": "Πετράλωνα",
+    "sourceCategory": "Brunch",
+    "name": "Upupa Epops",
+    "details": "Alkminis 7 · breakfast / brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Upupa+Epops+Athens"
+  },
+  {
+    "id": "listing-0100",
+    "area": "Πετράλωνα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Ταβέρνα Οικονόμου",
+    "details": "Τρώων 32",
+    "source": "https://locationvaries.com/2026/11/08/athens-best-cafes-restaurants-bars/"
+  },
+  {
+    "id": "listing-0101",
+    "area": "Πετράλωνα",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Λόφος Φιλοπάππου",
+    "details": "Περίπατος κοντά στα Πετράλωνα",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0102",
+    "area": "Κυψέλη",
+    "sourceCategory": "Καφέ",
+    "name": "Santo Belto",
+    "details": "Αγίας Ζώνης 21 · all-day bistro",
+    "source": "https://embed-rech-01.dialog.cm/657494/docs/free_athens_summer_2026"
+  },
+  {
+    "id": "listing-0103",
+    "area": "Κυψέλη",
+    "sourceCategory": "Καφέ",
+    "name": "Cultivos Kypseli",
+    "details": "Zakinthou 4 · specialty coffee",
+    "source": "https://www.google.com/maps/search/?api=1&query=Cultivos+Kypseli"
+  },
+  {
+    "id": "listing-0104",
+    "area": "Κυψέλη",
+    "sourceCategory": "Brunch",
+    "name": "Santo Belto",
+    "details": "Brunch",
+    "source": "https://embed-rech-01.dialog.cm/657494/docs/free_athens_summer_2026"
+  },
+  {
+    "id": "listing-0105",
+    "area": "Κυψέλη",
+    "sourceCategory": "Brunch",
+    "name": "Cultivos Kypseli",
+    "details": "Zakinthou 4 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Cultivos+Kypseli"
+  },
+  {
+    "id": "listing-0106",
+    "area": "Κυψέλη",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Santo Belto",
+    "details": "Κρασί και cocktails",
+    "source": "https://embed-rech-01.dialog.cm/657494/docs/free_athens_summer_2026"
+  },
+  {
+    "id": "listing-0107",
+    "area": "Κυψέλη",
+    "sourceCategory": "Ψυχαγωγία",
+    "name": "Θεατρικές σκηνές Κυψέλης",
+    "details": "Περιοχή με θεατρική δραστηριότητα· χρειάζεται επιλογή συγκεκριμένου χώρου",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0108",
+    "area": "Κυψέλη",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Πεδίον του Άρεως",
+    "details": "Μεγάλος χώρος πρασίνου",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0109",
+    "area": "Ιλίσια",
+    "sourceCategory": "Καφέ",
+    "name": "The Roosters Ilisia",
+    "details": "Ι. Δραγούμη 58",
+    "source": "https://www.google.com/maps/search/?api=1&query=The+Roosters+Ilisia+Athens"
+  },
+  {
+    "id": "listing-0110",
+    "area": "Ιλίσια",
+    "sourceCategory": "Καφέ",
+    "name": "Lot51",
+    "details": "Specialty coffee",
+    "source": "https://re-athens.com/food/category/coffee"
+  },
+  {
+    "id": "listing-0111",
+    "area": "Ιλίσια",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Lot51",
+    "details": "Cocktail bar / DJ sets",
+    "source": "https://re-athens.com/food/category/coffee"
+  },
+  {
+    "id": "listing-0112",
+    "area": "Ιλίσια",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Iguazu Athens",
+    "details": "Brazil Square · cocktail / live music bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Iguazu+Athens"
+  },
+  {
+    "id": "listing-0113",
+    "area": "Μαρούσι",
+    "sourceCategory": "Αγορές",
+    "name": "The Mall Athens",
+    "details": "Ανδρέα Παπανδρέου 35",
+    "source": "https://www.google.com/maps/search/?api=1&query=The+Mall+Athens"
+  },
+  {
+    "id": "listing-0114",
+    "area": "Μαρούσι",
+    "sourceCategory": "Ψυχαγωγία",
+    "name": "The Mall Athens",
+    "details": "Κινηματογράφος και ψυχαγωγία",
+    "source": "https://www.google.com/maps/search/?api=1&query=The+Mall+Athens"
+  },
+  {
+    "id": "listing-0115",
+    "area": "Μαρούσι",
+    "sourceCategory": "Αθλητισμός",
+    "name": "ΟΑΚΑ",
+    "details": "Σπύρου Λούη · αθλητικές εγκαταστάσεις",
+    "source": "https://www.google.com/maps/search/?api=1&query=OAKA+Athens"
+  },
+  {
+    "id": "listing-0116",
+    "area": "Γαλάτσι",
+    "sourceCategory": "Καφέ",
+    "name": "48 Espresso Wine Bar",
+    "details": "Λεωφ. Βεΐκου 48",
+    "source": "https://www.google.com/maps/search/?api=1&query=48+Espresso+Wine+Bar+Galatsi"
+  },
+  {
+    "id": "listing-0117",
+    "area": "Γαλάτσι",
+    "sourceCategory": "Καφέ",
+    "name": "Nobell Cafe Restaurant",
+    "details": "Leof. Veikou 101 · all-day café",
+    "source": "https://www.google.com/maps/search/?api=1&query=Nobell+Galatsi"
+  },
+  {
+    "id": "listing-0118",
+    "area": "Γαλάτσι",
+    "sourceCategory": "Brunch",
+    "name": "48 Espresso Wine Bar",
+    "details": "Brunch επιλογές",
+    "source": "https://www.google.com/maps/search/?api=1&query=48+Espresso+Wine+Bar+Galatsi"
+  },
+  {
+    "id": "listing-0119",
+    "area": "Γαλάτσι",
+    "sourceCategory": "Brunch",
+    "name": "Nobell Cafe Restaurant",
+    "details": "Leof. Veikou 101 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Nobell+Galatsi"
+  },
+  {
+    "id": "listing-0120",
+    "area": "Γαλάτσι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "48 Espresso Wine Bar",
+    "details": "Cocktails και κρασί",
+    "source": "https://www.google.com/maps/search/?api=1&query=48+Espresso+Wine+Bar+Galatsi"
+  },
+  {
+    "id": "listing-0121",
+    "area": "Γαλάτσι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Nobell Cafe Restaurant",
+    "details": "Leof. Veikou 101 · cocktail bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Nobell+Galatsi"
+  },
+  {
+    "id": "listing-0122",
+    "area": "Γαλάτσι",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Άλσος Βεΐκου",
+    "details": "Δημοτικός χώρος πρασίνου και άθλησης",
+    "source": "https://www.google.com/maps/search/?api=1&query=Alsos+Veikou+Galatsi"
+  },
+  {
+    "id": "listing-0123",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "IT Restaurant",
+    "details": "Skoufa 29 · all-day restaurant",
+    "source": "https://www.thisisathens.org/cafes-bakeries/brunch-breakfast"
+  },
+  {
+    "id": "listing-0124",
+    "area": "Γκάζι / Κεραμεικός",
+    "sourceCategory": "Εστιατόρια",
+    "name": "The Place by COCO-MAT.bike",
+    "details": "Triptolemou 26 · vegetarian restaurant",
+    "source": "https://www.google.com/maps/search/?api=1&query=The+Place+by+Coco+Mat+Bike+Athens"
+  },
+  {
+    "id": "listing-0125",
+    "area": "Θησείο",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Sin Athina",
+    "details": "Iraklidon 2 · restaurant / rooftop",
+    "source": "https://www.google.com/maps/search/?api=1&query=Sin+Athina+Iraklidon+2"
+  },
+  {
+    "id": "listing-0126",
+    "area": "Θησείο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Sin Athina",
+    "details": "Iraklidon 2 · cocktails / wine",
+    "source": "https://www.google.com/maps/search/?api=1&query=Sin+Athina+Iraklidon+2"
+  },
+  {
+    "id": "listing-0127",
+    "area": "Πετράλωνα",
+    "sourceCategory": "Καφέ",
+    "name": "Upupa Epops",
+    "details": "Alkminis 7 · café / breakfast",
+    "source": "https://www.google.com/maps/search/?api=1&query=Upupa+Epops+Athens"
+  },
+  {
+    "id": "listing-0128",
+    "area": "Πετράλωνα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Upupa Epops",
+    "details": "Alkminis 7 · cocktail bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Upupa+Epops+Athens"
+  },
+  {
+    "id": "listing-0129",
+    "area": "Ιλίσια",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Iguazu Athens",
+    "details": "Laodikias 16 / Nimfeou 1 · all-day restaurant",
+    "source": "https://www.google.com/maps/search/?api=1&query=Iguazu+Athens"
+  },
+  {
+    "id": "listing-0130",
+    "area": "Ιλίσια",
+    "sourceCategory": "Brunch",
+    "name": "Iguazu Athens",
+    "details": "Brazil Square · breakfast / brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Iguazu+Athens"
+  },
+  {
+    "id": "listing-0131",
+    "area": "Μαρούσι",
+    "sourceCategory": "Καφέ",
+    "name": "Seasons Cafe Bar Restaurant",
+    "details": "Aristidou 1 · café / all-day",
+    "source": "https://www.google.com/maps/search/?api=1&query=Seasons+Cafe+Bar+Restaurant+Marousi"
+  },
+  {
+    "id": "listing-0132",
+    "area": "Μαρούσι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Seasons Cafe Bar Restaurant",
+    "details": "Aristidou 1 · bar / restaurant",
+    "source": "https://www.google.com/maps/search/?api=1&query=Seasons+Cafe+Bar+Restaurant+Marousi"
+  },
+  {
+    "id": "listing-0133",
+    "area": "Γαλάτσι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Nobell Cafe Restaurant",
+    "details": "Leof. Veikou 101 · restaurant",
+    "source": "https://www.google.com/maps/search/?api=1&query=Nobell+Galatsi"
+  },
+  {
+    "id": "listing-0134",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Καφέ",
+    "name": "Peggy Sue",
+    "details": "Spathari 2 · café / coffee shop",
+    "source": "https://www.google.com/maps/search/?api=1&query=Peggy+Sue+Nea+Smyrni"
+  },
+  {
+    "id": "listing-0135",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Καφέ",
+    "name": "Bathrellos",
+    "details": "Στρατηγού Νίδερ 35 · bakery",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0136",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Brunch",
+    "name": "Peggy Sue",
+    "details": "Spathari 2 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Peggy+Sue+Nea+Smyrni"
+  },
+  {
+    "id": "listing-0137",
+    "area": "Πλάκα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Thea Terrace Bar & Restaurant",
+    "details": "Πλάκα · rooftop restaurant",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0138",
+    "area": "Πλάκα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Thea Terrace Bar & Restaurant",
+    "details": "Πλάκα · rooftop drinks",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0139",
+    "area": "Πλάκα",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Αναφιώτικα",
+    "details": "Παραδοσιακή συνοικία κάτω από την Ακρόπολη",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0140",
+    "area": "Πλάκα",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Μουσείο Ελληνικής Λαϊκής Τέχνης",
+    "details": "Πλάκα / Μοναστηράκι · πολιτιστικός χώρος",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0141",
+    "area": "Μέτς",
+    "sourceCategory": "Brunch",
+    "name": "Joshua Tree",
+    "details": "Μέτς · brunch spot",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0142",
+    "area": "Μέτς",
+    "sourceCategory": "Καφέ",
+    "name": "Joshua Tree",
+    "details": "Μέτς · café / brunch",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0143",
+    "area": "Ομόνοια",
+    "sourceCategory": "Brunch",
+    "name": "Benedict Athens",
+    "details": "Κέντρο / Ομόνοια · brunch",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0144",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Μέγαρο Μουσικής Αθηνών",
+    "details": "Βασ. Σοφίας & Κόκκαλη · συναυλίες / πολιτισμός",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0145",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Αθλητισμός",
+    "name": "Στάδιο Απόστολος Νικολαΐδης",
+    "details": "Λεωφ. Αλεξάνδρας · αθλητισμός",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0146",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Brunch",
+    "name": "Lalos",
+    "details": "Νέος Κόσμος · brunch spot",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0147",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Καφέ",
+    "name": "Naif",
+    "details": "Λεοντίου 10 & Ευρυδάμαντος · all-day café",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0148",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Naif",
+    "details": "Λεοντίου 10 & Ευρυδάμαντος · pizza / food",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0149",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Fita",
+    "details": "Δούρμ 1 & Κασομούλη 6–8 · ταβέρνα / μεζέδες",
+    "source": "https://en.athinorama.gr/restaurants/3078039/neos-kosmos-estiatoria-kai-mpar-2026/"
+  },
+  {
+    "id": "listing-0150",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Strouga Taverna",
+    "details": "Ηλία Ηλιού 28 · ταβέρνα",
+    "source": "https://en.athinorama.gr/restaurants/3078039/neos-kosmos-estiatoria-kai-mpar-2026/"
+  },
+  {
+    "id": "listing-0151",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Mango",
+    "details": "Ηρακλέους 22 · ethnic cuisine",
+    "source": "https://en.athinorama.gr/restaurants/3078039/neos-kosmos-estiatoria-kai-mpar-2026/"
+  },
+  {
+    "id": "listing-0152",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Naif",
+    "details": "Λεοντίου 10 & Ευρυδάμαντος · wine / cocktails",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0153",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Amore",
+    "details": "Μεναιχμου 1–3 · cocktail bar",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0154",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Seven Witnesses",
+    "details": "Μεναιχμου 3Β · wine bar",
+    "source": "https://en.athinorama.gr/restaurants/3078039/neos-kosmos-estiatoria-kai-mpar-2026/"
+  },
+  {
+    "id": "listing-0155",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Batman",
+    "details": "Βρεσθένης 40 · bar",
+    "source": "https://en.athinorama.gr/restaurants/3078039/neos-kosmos-estiatoria-kai-mpar-2026/"
+  },
+  {
+    "id": "listing-0156",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Στέγη Ιδρύματος Ωνάση",
+    "details": "Λεωφ. Συγγρού 107 · παραστάσεις / εκθέσεις",
+    "source": "https://en.athinorama.gr/restaurants/3078039/neos-kosmos-estiatoria-kai-mpar-2026/"
+  },
+  {
+    "id": "listing-0157",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Ψυχαγωγία",
+    "name": "Στέγη Ιδρύματος Ωνάση",
+    "details": "Λεωφ. Συγγρού 107 · παραστάσεις / εκδηλώσεις",
+    "source": "https://en.athinorama.gr/restaurants/3078039/neos-kosmos-estiatoria-kai-mpar-2026/"
+  },
+  {
+    "id": "listing-0158",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Premiera",
+    "details": "Δοϊράνης 29 · εστιατόριο",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0159",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Kyr Giannis",
+    "details": "Ελ. Βενιζέλου 95 · ψητοπωλείο",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0160",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Alevron Erga",
+    "details": "Δημοσθένους 45 · παραδοσιακές πίτες / φαγητό",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0161",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Mitos",
+    "details": "Αριστείδου 62 · κρητικό καφενείο / μεζέδες",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0162",
+    "area": "Παλαιό Φάληρο",
+    "sourceCategory": "Εστιατόρια",
+    "name": "To Bakaliaraki",
+    "details": "Ναιάδων 49 · ψαροταβέρνα",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0163",
+    "area": "Παλαιό Φάληρο",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Maltagliati",
+    "details": "Τερψιθέας 16 · pasta / trattoria",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0164",
+    "area": "Παλαιό Φάληρο",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Palia Fava",
+    "details": "Αχαΐων 38 · ταβέρνα",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0165",
+    "area": "Παλαιό Φάληρο",
+    "sourceCategory": "Καφέ",
+    "name": "Riviera",
+    "details": "Τρίτωνος 119 · ζαχαροπλαστείο / καφέ",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0166",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "Prince Peter",
+    "details": "Πρίγκιπος Πέτρου 41 · specialty coffee",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0167",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "Tasos",
+    "details": "Μαράγκου 6 · bakery / cheese pie",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0168",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "Dimos 1969",
+    "details": "Βασ. Γεωργίου Β΄ 3 · bakery",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0169",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "Magginas",
+    "details": "Ανδρέα Παπανδρέου 22 · γαλακτοπωλείο / παγωτό",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0170",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "Katsaros",
+    "details": "Ξενοφώντος 16 · bakery / γλυκά",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0171",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Delfinia",
+    "details": "Διαδόχου Παύλου 5 · seafood restaurant",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0172",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Roumeliotis",
+    "details": "Χειμάρρας 10 · ψητοπωλείο / κρεατικά",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0173",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Queen",
+    "details": "Γιαννιτσοπούλου 3 · casual food / night-out spot",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0174",
+    "area": "Άνω Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "Ourse",
+    "details": "Μύστρα 39 · patisserie",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0175",
+    "area": "Άλιμος",
+    "sourceCategory": "Καφέ",
+    "name": "Prince Peter",
+    "details": "Καλαμακίου 65 · specialty coffee",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0176",
+    "area": "Άλιμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Paris",
+    "details": "Θουκυδίδου 38 · ψητοπωλείο",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0177",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Ta Kanaria",
+    "details": "Κανάρη 119 · ψαροταβέρνα",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0178",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Koutras",
+    "details": "Ελ. Βενιζέλου 165 · γλυκά / γαλακτομπούρεκο",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0179",
+    "area": "Ηλιούπολη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Kiria Ourania",
+    "details": "Ηρώων Πολυτεχνείου 85 · family restaurant",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0180",
+    "area": "Ηλιούπολη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Skopa",
+    "details": "Σκόπα 11 · μεζεδοπωλείο",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0181",
+    "area": "Βούλα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Antonis",
+    "details": "Βασ. Παύλου 74 · ταβέρνα / κρεατικά",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0182",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Louizidis",
+    "details": "Ερμού 2 · παραδοσιακή ελληνική κουζίνα",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0183",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Καφέ",
+    "name": "Waffle House",
+    "details": "Αγ. Παντελεήμονος & Ορφέως · waffles / παγωτό",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0184",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Botrini's",
+    "details": "Βασ. Γεωργίου Β΄ 24Β · modern cuisine",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxalandri"
+  },
+  {
+    "id": "listing-0185",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Psomi & Alati",
+    "details": "Χαλάνδρι · δημιουργική μεσογειακή κουζίνα",
+    "source": "https://www.atticagastronomy.com/restaurants"
+  },
+  {
+    "id": "listing-0186",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Peri Ousias",
+    "details": "Χαλάνδρι · μεζεδοπωλείο",
+    "source": "https://www.atticagastronomy.com/restaurants"
+  },
+  {
+    "id": "listing-0187",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "El Taco Bueno",
+    "details": "Χαλάνδρι · μεξικάνικη κουζίνα / cocktails",
+    "source": "https://www.atticagastronomy.com/all-entries"
+  },
+  {
+    "id": "listing-0188",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Καφέ",
+    "name": "Bored C'mon hub",
+    "details": "Πεντέλης 15 · specialty coffee / brunch",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxalandri"
+  },
+  {
+    "id": "listing-0189",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Brunch",
+    "name": "Bored C'mon hub",
+    "details": "Πεντέλης 15 · brunch",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxalandri"
+  },
+  {
+    "id": "listing-0190",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Beer Academy",
+    "details": "Ν. Καρέλλα 45 & Κηφισίας 336 · beer bar",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxalandri"
+  },
+  {
+    "id": "listing-0191",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "La Bottega Da Marco",
+    "details": "Ηρακλείου 5 · wine bar / restaurant",
+    "source": "https://www.atticagastronomy.com/restaurants"
+  },
+  {
+    "id": "listing-0192",
+    "area": "Νέο Ψυχικό",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Hachikō Sushi Tales & Cocktails",
+    "details": "Νέο Ψυχικό · sushi / cocktails",
+    "source": "https://www.atticagastronomy.com/restaurants"
+  },
+  {
+    "id": "listing-0193",
+    "area": "Νέο Ψυχικό",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Hachikō Sushi Tales & Cocktails",
+    "details": "Νέο Ψυχικό · cocktails",
+    "source": "https://www.atticagastronomy.com/restaurants"
+  },
+  {
+    "id": "listing-0194",
+    "area": "Νέο Ψυχικό",
+    "sourceCategory": "Καφέ",
+    "name": "The Albion",
+    "details": "Νέο Ψυχικό · all-day café / late drinks",
+    "source": "https://www.atticagastronomy.com/all-entries"
+  },
+  {
+    "id": "listing-0195",
+    "area": "Φιλοθέη",
+    "sourceCategory": "Καφέ",
+    "name": "Palia Agora",
+    "details": "Φιλοθέη · all-day café-bar-restaurant",
+    "source": "https://www.atticagastronomy.com/all-entries"
+  },
+  {
+    "id": "listing-0196",
+    "area": "Φιλοθέη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Palia Agora",
+    "details": "Φιλοθέη · all-day restaurant",
+    "source": "https://www.atticagastronomy.com/all-entries"
+  },
+  {
+    "id": "listing-0197",
+    "area": "Φιλοθέη",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Palia Agora",
+    "details": "Φιλοθέη · café-bar",
+    "source": "https://www.atticagastronomy.com/all-entries"
+  },
+  {
+    "id": "listing-0198",
+    "area": "Περιστέρι",
+    "sourceCategory": "Καφέ",
+    "name": "Mind the Cup",
+    "details": "Τρώων 9 · specialty coffee / brunch",
+    "source": "https://en.athinorama.gr/restaurants/3070830/peristeri-pou-na-fas-stekia-exodos/"
+  },
+  {
+    "id": "listing-0199",
+    "area": "Περιστέρι",
+    "sourceCategory": "Καφέ",
+    "name": "Easy Peasy",
+    "details": "Αιμιλίου Βεάκη 12 · all-day café",
+    "source": "https://en.athinorama.gr/restaurants/3070830/peristeri-pou-na-fas-stekia-exodos/"
+  },
+  {
+    "id": "listing-0200",
+    "area": "Περιστέρι",
+    "sourceCategory": "Καφέ",
+    "name": "Zero Eight",
+    "details": "Ρούζβελτ Φραγκλίνου 8 · all-day / aperitivo",
+    "source": "https://en.athinorama.gr/restaurants/3070830/peristeri-pou-na-fas-stekia-exodos/"
+  },
+  {
+    "id": "listing-0201",
+    "area": "Περιστέρι",
+    "sourceCategory": "Καφέ",
+    "name": "Farin Mua",
+    "details": "Ερυθραίας 2 · bakery / café",
+    "source": "https://en.athinorama.gr/restaurants/3070830/peristeri-pou-na-fas-stekia-exodos/"
+  },
+  {
+    "id": "listing-0202",
+    "area": "Περιστέρι",
+    "sourceCategory": "Brunch",
+    "name": "Mind the Cup",
+    "details": "Τρώων 9 · brunch",
+    "source": "https://en.athinorama.gr/restaurants/3070830/peristeri-pou-na-fas-stekia-exodos/"
+  },
+  {
+    "id": "listing-0203",
+    "area": "Περιστέρι",
+    "sourceCategory": "Brunch",
+    "name": "Easy Peasy",
+    "details": "Αιμιλίου Βεάκη 12 · brunch",
+    "source": "https://en.athinorama.gr/restaurants/3070830/peristeri-pou-na-fas-stekia-exodos/"
+  },
+  {
+    "id": "listing-0204",
+    "area": "Περιστέρι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Easy Peasy",
+    "details": "Αιμιλίου Βεάκη 12 · cocktails",
+    "source": "https://en.athinorama.gr/restaurants/3070830/peristeri-pou-na-fas-stekia-exodos/"
+  },
+  {
+    "id": "listing-0205",
+    "area": "Περιστέρι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Zero Eight",
+    "details": "Ρούζβελτ Φραγκλίνου 8 · spritz / aperitivo",
+    "source": "https://en.athinorama.gr/restaurants/3070830/peristeri-pou-na-fas-stekia-exodos/"
+  },
+  {
+    "id": "listing-0206",
+    "area": "Περιστέρι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Zero Eight",
+    "details": "Ρούζβελτ Φραγκλίνου 8 · pizza / pasta",
+    "source": "https://en.athinorama.gr/restaurants/3070830/peristeri-pou-na-fas-stekia-exodos/"
+  },
+  {
+    "id": "listing-0207",
+    "area": "Πειραιάς",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Varoulko Seaside",
+    "details": "Μικρολίμανο · seafood restaurant",
+    "source": "https://www.thisisathens.org/neighbourhoods/piraeus-guide"
+  },
+  {
+    "id": "listing-0208",
+    "area": "Πειραιάς",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Arlekinos",
+    "details": "Κέντρο Πειραιά · ελληνική κουζίνα / craft beer",
+    "source": "https://www.thisisathens.org/neighbourhoods/piraeus-guide"
+  },
+  {
+    "id": "listing-0209",
+    "area": "Πειραιάς",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Zea Marina bars",
+    "details": "Μαρίνα Ζέας · καφέ και bars κατά μήκος της μαρίνας",
+    "source": "https://www.destinationpiraeus.com/en/basiki-selida/in-2-days"
+  },
+  {
+    "id": "listing-0210",
+    "area": "Πειραιάς",
+    "sourceCategory": "Καφέ",
+    "name": "Pasalimani cafés",
+    "details": "Πασαλιμάνι · καφέ κατά μήκος της μαρίνας",
+    "source": "https://www.destinationpiraeus.com/en/basiki-selida/in-2-days"
+  },
+  {
+    "id": "listing-0211",
+    "area": "Πειραιάς",
+    "sourceCategory": "Αγορές",
+    "name": "Εμπορικό κέντρο Πειραιά",
+    "details": "Πεζοδρομημένη εμπορική περιοχή γύρω από Κοραή",
+    "source": "https://www.thisisathens.org/neighbourhoods/piraeus-guide"
+  },
+  {
+    "id": "listing-0212",
+    "area": "Πειραιάς",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Δημοτική Πινακοθήκη Πειραιά",
+    "details": "Πειραιάς · τέχνη / εκθέσεις",
+    "source": "https://www.thisisathens.org/neighbourhoods/piraeus-guide"
+  },
+  {
+    "id": "listing-0213",
+    "area": "Πειραιάς",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Ναυτικό Μουσείο Ελλάδος",
+    "details": "Μαρίνα Ζέας",
+    "source": "https://www.destinationpiraeus.com/en/basiki-selida/in-2-days"
+  },
+  {
+    "id": "listing-0214",
+    "area": "Πειραιάς",
+    "sourceCategory": "Ψυχαγωγία",
+    "name": "Βεάκειο Θέατρο",
+    "details": "Καστέλλα · υπαίθριο θέατρο",
+    "source": "https://www.discovergreece.com/travel-ideas/best-of/10-best-things-do-piraeus"
+  },
+  {
+    "id": "listing-0215",
+    "area": "Πειραιάς",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Λόφος Προφήτη Ηλία",
+    "details": "Καστέλλα · θέα / περίπατος",
+    "source": "https://www.thisisathens.org/neighbourhoods/piraeus-guide"
+  },
+  {
+    "id": "listing-0216",
+    "area": "Πειραιάς",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Μικρολίμανο",
+    "details": "Λιμάνι / παραλιακός περίπατος",
+    "source": "https://www.discovergreece.com/travel-ideas/best-of/10-best-things-do-piraeus"
+  },
+  {
+    "id": "listing-0217",
+    "area": "Πειραιάς",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Μαρίνα Ζέας",
+    "details": "Μαρίνα / παραλιακή περιοχή",
+    "source": "https://www.discovergreece.com/travel-ideas/best-of/10-best-things-do-piraeus"
+  },
+  {
+    "id": "listing-0218",
+    "area": "Παγκράτι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Akra",
+    "details": "Αμύντα 12 · σύγχρονη ελληνική κουζίνα",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0219",
+    "area": "Παγκράτι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Ex Machina",
+    "details": "Παγκράτι · fusion cuisine",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0220",
+    "area": "Παγκράτι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Soil",
+    "details": "Φερεκύδου 5 · farm-to-table tasting menu",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0221",
+    "area": "Παγκράτι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Vyrinis",
+    "details": "Αρχιμήδους 11 · παραδοσιακή ταβέρνα",
+    "source": "https://www.travel.gr/en/experiences-ee/a-hidden-portrait-of-athens-hotspots-in-kolonaki-pangrati-syntagma/"
+  },
+  {
+    "id": "listing-0222",
+    "area": "Παγκράτι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Mavro Provato",
+    "details": "Αρχελάου เซ · μεζεδοπωλείο",
+    "source": "https://www.thisisathens.org/neighbourhoods/pangrati-locals-guide"
+  },
+  {
+    "id": "listing-0223",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Heteroclito",
+    "details": "Φωκίωνος 2 · wine bar",
+    "source": "https://www.noupou.gr/en/food-drink/where-to-eat-and-drink-in-syntagma-top-spots-in-the-heart-of-athens/"
+  },
+  {
+    "id": "listing-0224",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Blue Bird",
+    "details": "Ιpitou 4 · cocktail bar / DJ sets",
+    "source": "https://www.noupou.gr/en/food-drink/where-to-eat-and-drink-in-syntagma-top-spots-in-the-heart-of-athens/"
+  },
+  {
+    "id": "listing-0225",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Barreldier",
+    "details": "Βουλής 7 · cocktail bar",
+    "source": "https://www.noupou.gr/en/food-drink/where-to-eat-and-drink-in-syntagma-top-spots-in-the-heart-of-athens/"
+  },
+  {
+    "id": "listing-0226",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "7 Jokers",
+    "details": "Βουλής / κέντρο · bar",
+    "source": "https://www.noupou.gr/en/food-drink/where-to-eat-and-drink-in-syntagma-top-spots-in-the-heart-of-athens/"
+  },
+  {
+    "id": "listing-0227",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "The Bar in Front of the Bar",
+    "details": "Πετράκη 1 · street cocktail bar",
+    "source": "https://www.noupou.gr/en/food-drink/where-to-eat-and-drink-in-syntagma-top-spots-in-the-heart-of-athens/"
+  },
+  {
+    "id": "listing-0228",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Barro Negro",
+    "details": "Ιωάννου Παπαρρηγοπούλου 15 · agave cocktail bar",
+    "source": "https://www.ultimateathenscityguide.com/neighbourhood-syntagma.html"
+  },
+  {
+    "id": "listing-0229",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "The Clumsies",
+    "details": "Πραξιτέλους 30 · cocktail bar",
+    "source": "https://www.ultimateathenscityguide.com/neighbourhood-syntagma.html"
+  },
+  {
+    "id": "listing-0230",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Baba Au Rum",
+    "details": "Κλειτίου 6 · rum cocktail bar",
+    "source": "https://www.ultimateathenscityguide.com/neighbourhood-syntagma.html"
+  },
+  {
+    "id": "listing-0231",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Alexander’s Bar",
+    "details": "Μεγάλη Βρεταννία, Πλατεία Συντάγματος · hotel bar",
+    "source": "https://www.ultimateathenscityguide.com/neighbourhood-syntagma.html"
+  },
+  {
+    "id": "listing-0232",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Psyche",
+    "details": "Κορνάρου 4 · wine bar",
+    "source": "https://www.heartathens.com/food/bars/"
+  },
+  {
+    "id": "listing-0233",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Νομισματικό Μουσείο",
+    "details": "Πανεπιστημίου 12 · Ιλίου Μέλαθρον",
+    "source": "https://www.athens24.com/directory/syntagma/cafe-bar"
+  },
+  {
+    "id": "listing-0234",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Μουσείο Μπενάκη Ελληνικού Πολιτισμού",
+    "details": "Κουμπάρη 1 · κοντά στο Σύνταγμα",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0235",
+    "area": "Ομόνοια",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Air Lounge",
+    "details": "Σοφοκλέους 26, Fresh Hotel · rooftop bar",
+    "source": "https://www.athens24.com/directory/bars-nightlife/omonoia%2Csyntagma"
+  },
+  {
+    "id": "listing-0236",
+    "area": "Ομόνοια",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Zed Athens",
+    "details": "Πλατεία Θεάτρου 10 · club / DJ sets",
+    "source": "https://www.athens24.com/directory/bars-nightlife/omonoia%2Csyntagma"
+  },
+  {
+    "id": "listing-0237",
+    "area": "Ομόνοια",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "The Sidebar",
+    "details": "Σανταρόζα 3 · all-day café bar",
+    "source": "https://www.heartathens.com/food/bars/"
+  },
+  {
+    "id": "listing-0238",
+    "area": "Ομόνοια",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "B Side Athens",
+    "details": "Μαυροκορδάτου 6 · underground music bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=B+Side+Athens+Mavrokordatou+6"
+  },
+  {
+    "id": "listing-0239",
+    "area": "Ομόνοια",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Πλατεία Ομονοίας",
+    "details": "Ιστορική κεντρική πλατεία",
+    "source": "https://www.travel.gr/en/uncategorized-en/hanging-out-in-athens-central-squares/"
+  },
+  {
+    "id": "listing-0240",
+    "area": "Ομόνοια",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Ξενοδοχείο Μπάγκειον",
+    "details": "Πλατεία Ομονοίας · νεοκλασικό κτίριο",
+    "source": "https://www.travel.gr/en/uncategorized-en/hanging-out-in-athens-central-squares/"
+  },
+  {
+    "id": "listing-0241",
+    "area": "Ομόνοια",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Ξενοδοχείο Μέγας Αλέξανδρος",
+    "details": "Πλατεία Ομονοίας · ιστορικό κτίριο",
+    "source": "https://www.travel.gr/en/uncategorized-en/hanging-out-in-athens-central-squares/"
+  },
+  {
+    "id": "listing-0242",
+    "area": "Ομόνοια",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Εθνικό Θέατρο",
+    "details": "Αγίου Κωνσταντίνου 22 · θέατρο",
+    "source": "https://www.travel.gr/en/uncategorized-en/hanging-out-in-athens-central-squares/"
+  },
+  {
+    "id": "listing-0243",
+    "area": "Ομόνοια",
+    "sourceCategory": "Αγορές",
+    "name": "Κεντρική Αγορά Αθηνών / Βαρβάκειος",
+    "details": "Αθηνάς 42 · αγορά τροφίμων",
+    "source": "https://www.travel.gr/en/uncategorized-en/hanging-out-in-athens-central-squares/"
+  },
+  {
+    "id": "listing-0244",
+    "area": "Ομόνοια",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Λευτέρης ο Πολίτης",
+    "details": "Σατωβριάνδου 20 · σουβλάκι",
+    "source": "https://www.travel.gr/en/uncategorized-en/hanging-out-in-athens-central-squares/"
+  },
+  {
+    "id": "listing-0245",
+    "area": "Ομόνοια",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Δωδώνη",
+    "details": "Ομόνοια · τυρόπιτες / bakery café",
+    "source": "https://www.travel.gr/en/uncategorized-en/hanging-out-in-athens-central-squares/"
+  },
+  {
+    "id": "listing-0246",
+    "area": "Παγκράτι",
+    "sourceCategory": "Brunch",
+    "name": "OHH BOY",
+    "details": "Αρχελάου ех · brunch / all-day café",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0247",
+    "area": "Παγκράτι",
+    "sourceCategory": "Brunch",
+    "name": "PAF",
+    "details": "Παγκράτι · brunch café",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0248",
+    "area": "Κουκάκι",
+    "sourceCategory": "Brunch",
+    "name": "Morning Bar",
+    "details": "Οδυσσέα Ανδρούτσου 36 · coffee / bakery / brunch",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0249",
+    "area": "Κουκάκι",
+    "sourceCategory": "Brunch",
+    "name": "Hippy3",
+    "details": "Κουκάκι · brunch / café",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0250",
+    "area": "Κουκάκι",
+    "sourceCategory": "Καφέ",
+    "name": "Caffeine Dealer",
+    "details": "Κουκάκι · specialty coffee",
+    "source": "https://www.ultimateathenscityguide.com/cafes.html"
+  },
+  {
+    "id": "listing-0251",
+    "area": "Κουκάκι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Feelings",
+    "details": "Αναστασίου Ζίννη 34 · βραδινό gastro-taverna concept",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0252",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Brunch",
+    "name": "Linou, Soumbasis & Sia",
+    "details": "Μελανθίου 2, Ψυρρή · brunch / bakery",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0253",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Brunch",
+    "name": "Usurum Brunch & Cocktails",
+    "details": "Λεπενιώτου 19, Ψυρρή · brunch / cocktails",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0254",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Brunch",
+    "name": "Nudie Foodie",
+    "details": "Ψυρρή · brunch / café",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0255",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Brunch",
+    "name": "Minu",
+    "details": "Σαρρή 50, Ψυρρή · café-bar / brunch",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0256",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Brunch",
+    "name": "Picky",
+    "details": "Χριστοκοπίδου 14 · brunch / specialty coffee",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0257",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Καφέ",
+    "name": "Happy Blender",
+    "details": "Ηφαίστου, Μοναστηράκι · café / vegan food",
+    "source": "https://www.cafeography.com/greece/athens/brunch"
+  },
+  {
+    "id": "listing-0258",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Kalimeres",
+    "details": "Τάκη 14, Ψυρρή · all-day bistro / restaurant",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0259",
+    "area": "Πετράλωνα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Rudu",
+    "details": "Ηρακλειδών 70 · café-bar / cocktails / DJ sets",
+    "source": "https://www.thisisathens.org/nightlife/bars/editors-picks-favourite-bars"
+  },
+  {
+    "id": "listing-0260",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Tsin Tsin",
+    "details": "Κιάφας 6 · bar",
+    "source": "https://www.thisisathens.org/nightlife/bars/editors-picks-favourite-bars"
+  },
+  {
+    "id": "listing-0261",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Falaina",
+    "details": "Ασκληπιού 26–28 · bar / DJ sets",
+    "source": "https://www.thisisathens.org/nightlife/bars/editors-picks-favourite-bars"
+  },
+  {
+    "id": "listing-0262",
+    "area": "Ιλίσια",
+    "sourceCategory": "Brunch",
+    "name": "L’Arrêt du Temps",
+    "details": "Βασ. Αλεξάνδρου · brunch café",
+    "source": "https://www.cafeography.com/greece/athens/brunch"
+  },
+  {
+    "id": "listing-0263",
+    "area": "Ιλίσια",
+    "sourceCategory": "Καφέ",
+    "name": "L’Arrêt du Temps",
+    "details": "Βασ. Αλεξάνδρου · café / brunch",
+    "source": "https://www.cafeography.com/greece/athens/brunch"
+  },
+  {
+    "id": "listing-0264",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Brunch",
+    "name": "Samba Coffee Roasters",
+    "details": "Λασκαρίδου 7 · coffee roastery / bakery",
+    "source": "https://www.cafeography.com/greece/athens/brunch"
+  },
+  {
+    "id": "listing-0265",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Καφέ",
+    "name": "Samba Coffee Roasters",
+    "details": "Λασκαρίδου 7 · specialty coffee / bakery",
+    "source": "https://www.cafeography.com/greece/athens/brunch"
+  },
+  {
+    "id": "listing-0266",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Brunch",
+    "name": "Teras",
+    "details": "Θεοδωρήτου Βρεσθένης 45 · brunch / café / cocktails",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0267",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Καφέ",
+    "name": "Toucan",
+    "details": "Καρπού 64 · café / brunch",
+    "source": "https://www.cafeography.com/greece/athens/brunch"
+  },
+  {
+    "id": "listing-0268",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Brunch",
+    "name": "Toucan",
+    "details": "Καρπού 64 · brunch café",
+    "source": "https://www.cafeography.com/greece/athens/brunch"
+  },
+  {
+    "id": "listing-0269",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Trio",
+    "details": "Νέος Κόσμος · cocktail bar",
+    "source": "https://en.athinorama.gr/restaurants/3078039/neos-kosmos-estiatoria-kai-mpar-2026/"
+  },
+  {
+    "id": "listing-0270",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Achilleas",
+    "details": "Νέος Κόσμος · σουβλάκι",
+    "source": "https://en.athinorama.gr/restaurants/3078039/neos-kosmos-estiatoria-kai-mpar-2026/"
+  },
+  {
+    "id": "listing-0271",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Thomas Kebab",
+    "details": "Νέος Κόσμος · kebab",
+    "source": "https://en.athinorama.gr/restaurants/3078039/neos-kosmos-estiatoria-kai-mpar-2026/"
+  },
+  {
+    "id": "listing-0272",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Καφέ",
+    "name": "Neropistolo",
+    "details": "Βουλής 35 · bakery café / coffee",
+    "source": "https://www.seascapecollection.co.il/en/the-good-life/best-restaurants-in-athens"
+  },
+  {
+    "id": "listing-0273",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Καφέ",
+    "name": "Nudibranch Athens",
+    "details": "Πραξιτέλους 5Α · brunch / café",
+    "source": "https://www.seascapecollection.co.il/en/the-good-life/best-restaurants-in-athens"
+  },
+  {
+    "id": "listing-0274",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Παλαιά Ανάκτορα / Βουλή των Ελλήνων",
+    "details": "Πλατεία Συντάγματος · ιστορικό κτίριο",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0275",
+    "area": "Σύνταγμα / Κέντρο",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Παναθηναϊκό Στάδιο (Καλλιμάρμαρο)",
+    "details": "Βασ. Κωνσταντίνου · ιστορικό στάδιο, κοντινή ευρύτερη ζώνη",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0276",
+    "area": "Ομόνοια",
+    "sourceCategory": "Καφέ",
+    "name": "Benedict Athens",
+    "details": "Ομόνοια · brunch / café",
+    "source": "https://www.travel.gr/en/best-of-en/best-brunch-spots-athens-2027/"
+  },
+  {
+    "id": "listing-0277",
+    "area": "Ομόνοια",
+    "sourceCategory": "Καφέ",
+    "name": "Greener Cafe Brunch",
+    "details": "Τζαβέλλα 25 · café / brunch",
+    "source": "https://www.cafeography.com/greece/athens/brunch"
+  },
+  {
+    "id": "listing-0278",
+    "area": "Ομόνοια",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Εθνικό Αρχαιολογικό Μουσείο",
+    "details": "Πατησίων 44 · αρχαιολογικό μουσείο, βόρεια της Ομόνοιας",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0279",
+    "area": "Ομόνοια",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Πλατεία Κοτζιά",
+    "details": "Αθηνάς · ιστορική πλατεία / Δημαρχείο",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0280",
+    "area": "Ομόνοια",
+    "sourceCategory": "Αγορές",
+    "name": "Βαρβάκειος Αγορά",
+    "details": "Αθηνάς 42 · κεντρική αγορά τροφίμων",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0281",
+    "area": "Πλάκα",
+    "sourceCategory": "Καφέ",
+    "name": "Klepsydra Café",
+    "details": "Πλάκα · café κοντά στη Ρωμαϊκή Αγορά",
+    "source": "https://www.ultimateathenscityguide.com/cafes.html"
+  },
+  {
+    "id": "listing-0282",
+    "area": "Πλάκα",
+    "sourceCategory": "Καφέ",
+    "name": "Plakaki Cafe",
+    "details": "Πλατεία Φιλομούσου Εταιρείας 2 · café / brunch",
+    "source": "https://www.ultimateathenscityguide.com/cafes.html"
+  },
+  {
+    "id": "listing-0283",
+    "area": "Πλάκα",
+    "sourceCategory": "Brunch",
+    "name": "Acron Café & Bistro",
+    "details": "Αθανασίου Διάκου · brunch café-bistro",
+    "source": "https://www.cafeography.com/greece/athens/brunch"
+  },
+  {
+    "id": "listing-0284",
+    "area": "Πλάκα",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Μνημείο Λυσικράτους",
+    "details": "Πλάκα · αρχαίο μνημείο",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0285",
+    "area": "Πλάκα",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Ρωμαϊκή Αγορά",
+    "details": "Πλάκα · αρχαιολογικός χώρος",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0286",
+    "area": "Πλάκα",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Βιβλιοθήκη Αδριανού",
+    "details": "Μοναστηράκι / βόρεια Πλάκα · αρχαιολογικός χώρος",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0287",
+    "area": "Πλάκα",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Μουσείο Ελληνικών Λαϊκών Μουσικών Οργάνων",
+    "details": "Διογένους 1–3 · μουσείο",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0288",
+    "area": "Μέτς",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Α΄ Νεκροταφείο Αθηνών",
+    "details": "Λογγίνου 3 · υπαίθριο γλυπτικό και ιστορικό μνημείο",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0289",
+    "area": "Μέτς",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Λόφος Αρδηττού",
+    "details": "Πίσω από το Καλλιμάρμαρο · περίπατος / θέα",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0290",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Βυζαντινό και Χριστιανικό Μουσείο",
+    "details": "Βασ. Σοφίας 22 · μουσείο",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0291",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Πολεμικό Μουσείο",
+    "details": "Ριζάρη 2 · μουσείο",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0292",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Εθνική Πινακοθήκη",
+    "details": "Βασ. Κωνσταντίνου 50 · μουσείο τέχνης",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0293",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Grain",
+    "details": "Ομήρου 33 · café / bar",
+    "source": "https://www.thisisathens.org/nightlife/bars/editors-picks-favourite-bars"
+  },
+  {
+    "id": "listing-0294",
+    "area": "Κολωνάκι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Jazz in Jazz",
+    "details": "Δεινοκράτους 4 · jazz bar",
+    "source": "https://www.thisisathens.org/nightlife/bars/editors-picks-favourite-bars"
+  },
+  {
+    "id": "listing-0295",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Ama Lachei",
+    "details": "Καλλιδρομίου 69 · εστιατόριο / αυλή",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0296",
+    "area": "Εξάρχεια",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Λόφος Στρέφη",
+    "details": "Εξάρχεια · λόφος / περίπατος",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0297",
+    "area": "Κυψέλη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Fokionos Negri cafés & tavernas",
+    "details": "Φωκίωνος Νέγρη · εστιατόρια / μεζεδοπωλεία (περιοχή, όχι μία επιχείρηση)",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0298",
+    "area": "Κυψέλη",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Πλατεία Αγίου Γεωργίου",
+    "details": "Κυψέλη · κεντρική πλατεία γειτονιάς",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/how-walk-athens-guide-city-wanderers"
+  },
+  {
+    "id": "listing-0299",
+    "area": "Γκάζι / Κεραμεικός",
+    "sourceCategory": "Ψυχαγωγία",
+    "name": "Τεχνόπολη – συναυλίες και εκδηλώσεις",
+    "details": "Πειραιώς 100 · εκδηλώσεις / συναυλίες",
+    "source": "https://www.visitgreece.gr/en/inspirations/neighbourhoods-in-athens"
+  },
+  {
+    "id": "listing-0300",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Κέντρο Πολιτισμού Ίδρυμα Σταύρος Νιάρχος",
+    "details": "Λεωφ. Συγγρού 364 · πολιτισμός / εκδηλώσεις",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0301",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Πάρκο ΚΠΙΣΝ",
+    "details": "Λεωφ. Συγγρού 364 · πάρκο / περίπατος",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0302",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Ναυτικό Μουσείο Πλωτού Μουσείου Θωρηκτό Αβέρωφ",
+    "details": "Μαρίνα Φλοίσβου, κοντινή παράκτια ζώνη",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0303",
+    "area": "Παλαιό Φάληρο",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Πλωτό Ναυτικό Μουσείο Γ. Αβέρωφ",
+    "details": "Μαρίνα Φλοίσβου · πλωτό μουσείο",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0304",
+    "area": "Παλαιό Φάληρο",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Μουσείο Παιχνιδιών Μπενάκη",
+    "details": "Ποσειδώνος 14 & Τρίτωνος 1 · μουσείο παιχνιδιών",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0305",
+    "area": "Παλαιό Φάληρο",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Πάρκο Φλοίσβου",
+    "details": "Παραλιακή ζώνη Φλοίσβου · περίπατος / πάρκο",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0306",
+    "area": "Παλαιό Φάληρο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Μαρίνα Φλοίσβου – café bars",
+    "details": "Μαρίνα Φλοίσβου · συγκέντρωση café-bars (περιοχή)",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0307",
+    "area": "Άλιμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Beach bars Αλίμου",
+    "details": "Παραλία Αλίμου · beach bars (περιοχή, όχι μία επιχείρηση)",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0308",
+    "area": "Άλιμος",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Μαρίνα Αλίμου",
+    "details": "Παραλιακή ζώνη Αλίμου · περίπατος / θαλάσσιες δραστηριότητες",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0309",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Glyfada waterfront bars",
+    "details": "Παραλιακή ζώνη Γλυφάδας · bars / cocktails (περιοχή)",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0310",
+    "area": "Βούλα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Faidon’s Athens",
+    "details": "Βούλα · wine bar",
+    "source": "https://www.thisisathens.org/neighbourhoods/voula-locals-guide"
+  },
+  {
+    "id": "listing-0311",
+    "area": "Βούλα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Dentro All Day Bar",
+    "details": "Βασ. Παύλου 84 · all-day bar",
+    "source": "https://www.thisisathens.org/nightlife/bars/editors-picks-favourite-bars"
+  },
+  {
+    "id": "listing-0312",
+    "area": "Βούλα",
+    "sourceCategory": "Καφέ",
+    "name": "Dio Mio",
+    "details": "Βούλα · café",
+    "source": "https://www.thisisathens.org/neighbourhoods/voula-locals-guide"
+  },
+  {
+    "id": "listing-0313",
+    "area": "Βούλα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Fontanina Brasserie",
+    "details": "Βούλα · brasserie",
+    "source": "https://www.thisisathens.org/neighbourhoods/voula-locals-guide"
+  },
+  {
+    "id": "listing-0314",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Λίμνη Βουλιαγμένης",
+    "details": "Βουλιαγμένη · φυσικό αξιοθέατο / κολύμβηση",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0315",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Λίμνη Βουλιαγμένης",
+    "details": "Βουλιαγμένη · φυσικό αξιοθέατο",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0316",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Παραλία Βουλιαγμένης",
+    "details": "Βουλιαγμένη · παραλία / κολύμβηση",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0317",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Άλσος Νέας Σμύρνης",
+    "details": "Νέα Σμύρνη · αστικό άλσος",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0318",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Πάρκο Ηλεκτρικού Σιδηροδρόμου / παραλιακή ζώνη",
+    "details": "Μοσχάτο · περίπατος / αστικός δημόσιος χώρος",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0319",
+    "area": "Νέο Ψυχικό",
+    "sourceCategory": "Εστιατόρια",
+    "name": "El Jiron",
+    "details": "Νέο Ψυχικό · περουβιανή κουζίνα",
+    "source": "https://www.atticagastronomy.com/all-entries"
+  },
+  {
+    "id": "listing-0320",
+    "area": "Πειραιάς",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Αρχαιολογικό Μουσείο Πειραιά",
+    "details": "Χαριλάου Τρικούπη 31 · μουσείο",
+    "source": "https://www.thisisathens.org/neighbourhoods"
+  },
+  {
+    "id": "listing-0321",
+    "area": "Πειραιάς",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Μαρίνα Ζέας",
+    "details": "Πειραιάς · παραλιακός περίπατος",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0322",
+    "area": "Πειραιάς",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Πασαλιμάνι / Μαρίνα Ζέας",
+    "details": "Πειραιάς · μαρίνα / περίπατος",
+    "source": "https://www.discovergreece.com/travel-ideas/cover-story/best-things-do-athens-riviera"
+  },
+  {
+    "id": "listing-0323",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Brunch",
+    "name": "Oh Mama",
+    "details": "Κύπρου 48 · brunch / all-day café και cocktails",
+    "source": "https://plotx.gr/en/blog/glyfada-neighbourhood-guide"
+  },
+  {
+    "id": "listing-0324",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Brunch",
+    "name": "Francez Bulldog",
+    "details": "Πλ. Κατράκη 4 · καφές και brunch",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0325",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Brunch",
+    "name": "Oven Manufactory",
+    "details": "Αρτέμιδος 9 · bakery / specialty coffee / brunch",
+    "source": "https://livingtheta.com/"
+  },
+  {
+    "id": "listing-0326",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "Routina",
+    "details": "Δουσμάνη 8 · patisserie / all-day café",
+    "source": "https://livingtheta.com/"
+  },
+  {
+    "id": "listing-0327",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "Carpo Glyfada",
+    "details": "Γλυφάδα · delicatessen / coffee",
+    "source": "https://www.abcathens.com/copy-of-k-eat-and-drink"
+  },
+  {
+    "id": "listing-0328",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "Oven Manufactory",
+    "details": "Αρτέμιδος 9 · bakery café",
+    "source": "https://livingtheta.com/"
+  },
+  {
+    "id": "listing-0329",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Pere Ubu",
+    "details": "Γλυφάδα · all-day restaurant και bar",
+    "source": "https://www.abcathens.com/copy-of-k-eat-and-drink"
+  },
+  {
+    "id": "listing-0330",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Mosaiko",
+    "details": "Γλυφάδα · cocktail / indie bar",
+    "source": "https://www.abcathens.com/copy-of-k-eat-and-drink"
+  },
+  {
+    "id": "listing-0331",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "VIBO Bistrot",
+    "details": "Γρηγορίου Λαμπράκη 16 · bistrot, wine και cocktails",
+    "source": "https://www.abcathens.com/copy-of-k-eat-and-drink"
+  },
+  {
+    "id": "listing-0332",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Molly Malone's",
+    "details": "Γλυφάδα · Irish pub",
+    "source": "https://www.abcathens.com/copy-of-k-eat-and-drink"
+  },
+  {
+    "id": "listing-0333",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Ark",
+    "details": "Παραλιακή Γλυφάδας · all-day café / bar / restaurant",
+    "source": "https://katie-and-tom.com/the-location/"
+  },
+  {
+    "id": "listing-0334",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Koita",
+    "details": "Λαοδίκης 38 · microbakery by day, dining bar by night",
+    "source": "https://livingtheta.com/"
+  },
+  {
+    "id": "listing-0335",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Tsi Tsi",
+    "details": "Γλυφάδα · casual Mediterranean restaurant",
+    "source": "https://www.abcathens.com/copy-of-k-eat-and-drink"
+  },
+  {
+    "id": "listing-0336",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Barbounaki",
+    "details": "Γλυφάδα · seafood restaurant",
+    "source": "https://www.abcathens.com/copy-of-k-eat-and-drink"
+  },
+  {
+    "id": "listing-0337",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Feedel Asador",
+    "details": "Γλυφάδα · steakhouse",
+    "source": "https://www.abcathens.com/copy-of-k-eat-and-drink"
+  },
+  {
+    "id": "listing-0338",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Pecatti de Goya",
+    "details": "Γλυφάδα · Italian bistro",
+    "source": "https://www.abcathens.com/copy-of-k-eat-and-drink"
+  },
+  {
+    "id": "listing-0339",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Pyrnari",
+    "details": "Ανθέων 33 · ψητοπωλείο / ταβέρνα",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0340",
+    "area": "Γλυφάδα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Livadia",
+    "details": "Ανδρέα Παπανδρέου 126 · σουβλάκι",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0341",
+    "area": "Άνω Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "High Hope Specialty Coffee",
+    "details": "Γεωργίου Γεννηματά 29 · specialty coffee",
+    "source": "https://livingtheta.com/"
+  },
+  {
+    "id": "listing-0342",
+    "area": "Άνω Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "KUMA",
+    "details": "Αρχιπελάγους 37 · all-day coffee / brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=KUMA+Archipelagous+37+Glyfada"
+  },
+  {
+    "id": "listing-0343",
+    "area": "Άνω Γλυφάδα",
+    "sourceCategory": "Brunch",
+    "name": "KUMA",
+    "details": "Αρχιπελάγους 37 · brunch / all-day",
+    "source": "https://www.google.com/maps/search/?api=1&query=KUMA+Archipelagous+37+Glyfada"
+  },
+  {
+    "id": "listing-0344",
+    "area": "Άνω Γλυφάδα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "KUMA",
+    "details": "Αρχιπελάγους 37 · cocktails / wine",
+    "source": "https://www.google.com/maps/search/?api=1&query=KUMA+Archipelagous+37+Glyfada"
+  },
+  {
+    "id": "listing-0345",
+    "area": "Άνω Γλυφάδα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Ourse",
+    "details": "Μύστρα 39 · patisserie / γλυκά",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0346",
+    "area": "Άλιμος",
+    "sourceCategory": "Καφέ",
+    "name": "Méra All Day",
+    "details": "Θουκυδίδου 47 · brunch / coffee / cocktails",
+    "source": "https://www.google.com/maps/search/?api=1&query=Mera+All+Day+Thoukididou+47+Alimos"
+  },
+  {
+    "id": "listing-0347",
+    "area": "Άλιμος",
+    "sourceCategory": "Brunch",
+    "name": "Méra All Day",
+    "details": "Θουκυδίδου 47 · brunch / all-day",
+    "source": "https://www.google.com/maps/search/?api=1&query=Mera+All+Day+Thoukididou+47+Alimos"
+  },
+  {
+    "id": "listing-0348",
+    "area": "Άλιμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Méra All Day",
+    "details": "Θουκυδίδου 47 · cocktails",
+    "source": "https://www.google.com/maps/search/?api=1&query=Mera+All+Day+Thoukididou+47+Alimos"
+  },
+  {
+    "id": "listing-0349",
+    "area": "Άλιμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Moshi Moshi",
+    "details": "Αυξεντίου 13 · Japanese fusion restaurant και bar",
+    "source": "https://www.heartathens.com/food/restaurants/"
+  },
+  {
+    "id": "listing-0350",
+    "area": "Άλιμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Aloe Cafe Trattoria",
+    "details": "Ποσειδώνος & Καλαμακίου · Italian café / trattoria",
+    "source": "https://www.heartathens.com/food/restaurants/"
+  },
+  {
+    "id": "listing-0351",
+    "area": "Άλιμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Moshi Moshi",
+    "details": "Αυξεντίου 13 · Japanese fusion και cocktails",
+    "source": "https://www.heartathens.com/food/restaurants/"
+  },
+  {
+    "id": "listing-0352",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Καφέ",
+    "name": "Menta Café",
+    "details": "Μοσχάτο · café / all-day",
+    "source": "https://www.google.com/maps/search/?api=1&query=cafes+Moschato+Athens"
+  },
+  {
+    "id": "listing-0353",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Καφέ",
+    "name": "Coffee Lab Μοσχάτο",
+    "details": "Μοσχάτο · coffee shop",
+    "source": "https://www.google.com/maps/search/?api=1&query=Coffee+Lab+Moschato+Athens"
+  },
+  {
+    "id": "listing-0354",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Το Στέκι του Ηλία",
+    "details": "Μοσχάτο · ψητοπωλείο / ταβέρνα",
+    "source": "https://www.google.com/maps/search/?api=1&query=restaurants+Moschato+Athens"
+  },
+  {
+    "id": "listing-0355",
+    "area": "Ηλιούπολη",
+    "sourceCategory": "Καφέ",
+    "name": "Umama",
+    "details": "Ανδρέα Παπανδρέου 7 & Αχιλλέως 12 · all-day café / brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Umama+Ilioupoli"
+  },
+  {
+    "id": "listing-0356",
+    "area": "Ηλιούπολη",
+    "sourceCategory": "Καφέ",
+    "name": "Indigo Drinks and More",
+    "details": "Βύρωνος 3 · all-day café-bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Indigo+Drinks+and+More+Ilioupoli"
+  },
+  {
+    "id": "listing-0357",
+    "area": "Ηλιούπολη",
+    "sourceCategory": "Brunch",
+    "name": "Umama",
+    "details": "Ανδρέα Παπανδρέου 7 & Αχιλλέως 12 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Umama+Ilioupoli"
+  },
+  {
+    "id": "listing-0358",
+    "area": "Ηλιούπολη",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Anima",
+    "details": "Ελ. Βενιζέλου 159 · αυλή, καφές και βραδινό ποτό",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0359",
+    "area": "Ηλιούπολη",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Indigo Drinks and More",
+    "details": "Βύρωνος 3 · all-day drinks",
+    "source": "https://www.google.com/maps/search/?api=1&query=Indigo+Drinks+and+More+Ilioupoli"
+  },
+  {
+    "id": "listing-0360",
+    "area": "Ηλιούπολη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Ether",
+    "details": "Πριάμου 2 · εστιατόριο",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0361",
+    "area": "Ηλιούπολη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Anima",
+    "details": "Ελ. Βενιζέλου 159 · εστίαση / αυλή",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0362",
+    "area": "Βούλα",
+    "sourceCategory": "Καφέ",
+    "name": "Oven",
+    "details": "Βασ. Παύλου 104 · bakery / brunch",
+    "source": "https://livingtheta.com/"
+  },
+  {
+    "id": "listing-0363",
+    "area": "Βούλα",
+    "sourceCategory": "Καφέ",
+    "name": "Family",
+    "details": "Βούλα · café / afternoon tea",
+    "source": "https://www.thisisathens.org/neighbourhoods/voula-locals-guide"
+  },
+  {
+    "id": "listing-0364",
+    "area": "Βούλα",
+    "sourceCategory": "Brunch",
+    "name": "Rey Pablo",
+    "details": "Βούλα · all-day brunch spot",
+    "source": "https://www.thisisathens.org/neighbourhoods/voula-locals-guide"
+  },
+  {
+    "id": "listing-0365",
+    "area": "Βούλα",
+    "sourceCategory": "Brunch",
+    "name": "Oven",
+    "details": "Βασ. Παύλου 104 · bakery / breakfast",
+    "source": "https://livingtheta.com/"
+  },
+  {
+    "id": "listing-0366",
+    "area": "Βούλα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Rey Pablo",
+    "details": "Βούλα · all-day drinks",
+    "source": "https://www.thisisathens.org/neighbourhoods/voula-locals-guide"
+  },
+  {
+    "id": "listing-0367",
+    "area": "Βούλα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Barbarossa Athens",
+    "details": "Αλκυονίδων 4 · restaurant / party bar",
+    "source": "https://livingtheta.com/the-table/"
+  },
+  {
+    "id": "listing-0368",
+    "area": "Βούλα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "To Gnision",
+    "details": "Βούλα · ελληνική κουζίνα / κλασικό φαγητό",
+    "source": "https://www.thisisathens.org/neighbourhoods/voula-locals-guide"
+  },
+  {
+    "id": "listing-0369",
+    "area": "Βούλα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Castello Pizzeria",
+    "details": "Βασ. Παύλου 78–80 · pizzeria",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0370",
+    "area": "Βούλα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Barbarossa Athens",
+    "details": "Αλκυονίδων 4 · restaurant",
+    "source": "https://livingtheta.com/the-table/"
+  },
+  {
+    "id": "listing-0371",
+    "area": "Βούλα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Delfinia",
+    "details": "Βασ. Παύλου 74 · seafood restaurant",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0372",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Καφέ",
+    "name": "Sofi's Eatery",
+    "details": "Αγίου Παντελεήμονος 7 · café / brunch",
+    "source": "https://livingtheta.com/"
+  },
+  {
+    "id": "listing-0373",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Καφέ",
+    "name": "Aqua Marina",
+    "details": "Αγίου Παντελεήμονος 15 · café / patisserie",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0374",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Brunch",
+    "name": "Sofi's Eatery",
+    "details": "Αγίου Παντελεήμονος 7 · breakfast / brunch",
+    "source": "https://livingtheta.com/"
+  },
+  {
+    "id": "listing-0375",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Rumors",
+    "details": "Αγίου Παντελεήμονος · café-bar / cocktails",
+    "source": "https://www.google.com/maps/search/?api=1&query=Rumors+Vouliagmeni"
+  },
+  {
+    "id": "listing-0376",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Matsuhisa Athens – Bar",
+    "details": "Astir Palace · bar / drinks",
+    "source": "https://katie-and-tom.com/the-location/"
+  },
+  {
+    "id": "listing-0377",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Labros",
+    "details": "Βουλιαγμένη · ψαρο restaurant",
+    "source": "https://katie-and-tom.com/the-location/"
+  },
+  {
+    "id": "listing-0378",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Takis",
+    "details": "Αγίου Παντελεήμονος 17 · ψητοπωλείο / kebab",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0379",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Zachos",
+    "details": "Ερμού 1 · σουβλάκι",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0380",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Matsuhisa Athens",
+    "details": "Astir Palace · Japanese restaurant",
+    "source": "https://katie-and-tom.com/the-location/"
+  },
+  {
+    "id": "listing-0381",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Καφέ",
+    "name": "The Blind Spot / Area 51 Coffee Roasters",
+    "details": "Χαλάνδρι · specialty coffee",
+    "source": "https://www.insightsgreece.com/our-neighbourhood-guide-to-chalandri/"
+  },
+  {
+    "id": "listing-0382",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Καφέ",
+    "name": "Mr Peacock",
+    "details": "Χαλάνδρι · brunch café / cocktail bar",
+    "source": "https://www.insightsgreece.com/our-neighbourhood-guide-to-chalandri/"
+  },
+  {
+    "id": "listing-0383",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Καφέ",
+    "name": "Penny Lane",
+    "details": "Θουκυδίδου 12 · café / comfort food",
+    "source": "https://www.insightsgreece.com/our-neighbourhood-guide-to-chalandri/"
+  },
+  {
+    "id": "listing-0384",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Καφέ",
+    "name": "Sixteen",
+    "details": "Χαλάνδρι · café / brunch",
+    "source": "https://www.insightsgreece.com/our-neighbourhood-guide-to-chalandri/"
+  },
+  {
+    "id": "listing-0385",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Καφέ",
+    "name": "Petite Fleur",
+    "details": "Χαλάνδρι · café / γλυκά",
+    "source": "https://www.insightsgreece.com/our-neighbourhood-guide-to-chalandri/"
+  },
+  {
+    "id": "listing-0386",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Brunch",
+    "name": "Bored",
+    "details": "Χαλάνδρι · brunch / all-day café",
+    "source": "https://www.insightsgreece.com/our-neighbourhood-guide-to-chalandri/"
+  },
+  {
+    "id": "listing-0387",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Brunch",
+    "name": "Mr Peacock",
+    "details": "Χαλάνδρι · brunch / cocktails",
+    "source": "https://www.insightsgreece.com/our-neighbourhood-guide-to-chalandri/"
+  },
+  {
+    "id": "listing-0388",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Brunch",
+    "name": "Penny Lane",
+    "details": "Θουκυδίδου 12 · brunch restaurant",
+    "source": "https://www.insightsgreece.com/our-neighbourhood-guide-to-chalandri/"
+  },
+  {
+    "id": "listing-0389",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Brunch",
+    "name": "Sixteen",
+    "details": "Χαλάνδρι · brunch café",
+    "source": "https://www.insightsgreece.com/our-neighbourhood-guide-to-chalandri/"
+  },
+  {
+    "id": "listing-0390",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Mr Peacock",
+    "details": "Χαλάνδρι · cocktail bar",
+    "source": "https://www.insightsgreece.com/our-neighbourhood-guide-to-chalandri/"
+  },
+  {
+    "id": "listing-0391",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Penny Lane",
+    "details": "Θουκυδίδου 12 · American comfort food",
+    "source": "https://www.google.com/maps/search/?api=1&query=Penny+Lane+Chalandri"
+  },
+  {
+    "id": "listing-0392",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Tocororo Cuban Café",
+    "details": "Κολοκοτρώνη 15 & Γυφτοπούλου 10 · Cuban café / food",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0393",
+    "area": "Χαλάνδρι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Mr Peacock",
+    "details": "Χαλάνδρι · all-day food",
+    "source": "https://www.insightsgreece.com/our-neighbourhood-guide-to-chalandri/"
+  },
+  {
+    "id": "listing-0394",
+    "area": "Νέο Ψυχικό",
+    "sourceCategory": "Καφέ",
+    "name": "Papillon Bistrot",
+    "details": "Ολυμπιονικών 242 & Σολωμού 1 · café / brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Papillon+Bistrot+Neo+Psychiko"
+  },
+  {
+    "id": "listing-0395",
+    "area": "Νέο Ψυχικό",
+    "sourceCategory": "Brunch",
+    "name": "Papillon Bistrot",
+    "details": "Ολυμπιονικών 242 & Σολωμού 1 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Papillon+Bistrot+Neo+Psychiko"
+  },
+  {
+    "id": "listing-0396",
+    "area": "Νέο Ψυχικό",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Papillon Bistrot",
+    "details": "Ολυμπιονικών 242 & Σολωμού 1 · cocktail bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Papillon+Bistrot+Neo+Psychiko"
+  },
+  {
+    "id": "listing-0397",
+    "area": "Νέο Ψυχικό",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Papillon Bistrot",
+    "details": "Ολυμπιονικών 242 & Σολωμού 1 · bistro",
+    "source": "https://www.google.com/maps/search/?api=1&query=Papillon+Bistrot+Neo+Psychiko"
+  },
+  {
+    "id": "listing-0398",
+    "area": "Περιστέρι",
+    "sourceCategory": "Καφέ",
+    "name": "Sempre Coffee & Cocktail Bar",
+    "details": "Σαρανταπόρου 51 · all-day café / brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Sempre+Peristeri"
+  },
+  {
+    "id": "listing-0399",
+    "area": "Περιστέρι",
+    "sourceCategory": "Brunch",
+    "name": "Sempre Coffee & Cocktail Bar",
+    "details": "Σαρανταπόρου 51 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Sempre+Peristeri"
+  },
+  {
+    "id": "listing-0400",
+    "area": "Περιστέρι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Sempre Coffee & Cocktail Bar",
+    "details": "Σαρανταπόρου 51 · cocktails",
+    "source": "https://www.google.com/maps/search/?api=1&query=Sempre+Peristeri"
+  },
+  {
+    "id": "listing-0401",
+    "area": "Περιστέρι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Sempre Coffee & Cocktail Bar",
+    "details": "Σαρανταπόρου 51 · all-day food",
+    "source": "https://www.google.com/maps/search/?api=1&query=Sempre+Peristeri"
+  },
+  {
+    "id": "listing-0402",
+    "area": "Περιστέρι",
+    "sourceCategory": "Καφέ",
+    "name": "Angelopoulos Cafe",
+    "details": "Εθνικής Αντιστάσεως 9 · ιστορικό café",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0403",
+    "area": "Πειραιάς",
+    "sourceCategory": "Καφέ",
+    "name": "Mardi Brunch, Coffee & Wine Bar",
+    "details": "Πλάτωνος 3 · brunch / coffee / wine",
+    "source": "https://www.google.com/maps/search/?api=1&query=Mardi+Brunch+Coffee+Wine+Bar+Piraeus"
+  },
+  {
+    "id": "listing-0404",
+    "area": "Πειραιάς",
+    "sourceCategory": "Καφέ",
+    "name": "Sonder Project",
+    "details": "Μπουμπουλίνας 30 · specialty coffee / brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Sonder+Project+Piraeus"
+  },
+  {
+    "id": "listing-0405",
+    "area": "Πειραιάς",
+    "sourceCategory": "Brunch",
+    "name": "Mardi Brunch, Coffee & Wine Bar",
+    "details": "Πλάτωνος 3 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Mardi+Brunch+Coffee+Wine+Bar+Piraeus"
+  },
+  {
+    "id": "listing-0406",
+    "area": "Πειραιάς",
+    "sourceCategory": "Brunch",
+    "name": "Sonder Project",
+    "details": "Μπουμπουλίνας 30 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Sonder+Project+Piraeus"
+  },
+  {
+    "id": "listing-0407",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Καφέ",
+    "name": "Bell Square",
+    "details": "Πλ. Αγίου Δημητρίου 2 · specialty coffee και brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Bell+Square+Athens+Ampelokipoi"
+  },
+  {
+    "id": "listing-0408",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Καφέ",
+    "name": "Add to Cart",
+    "details": "Αλεξάνδρας 31 & Βουρνάζου · all-day café / food",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxrusoi_skoufoi_2024/"
+  },
+  {
+    "id": "listing-0409",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Καφέ",
+    "name": "Avenue Bistro",
+    "details": "Λ. Κηφισίας 43, President Hotel · all-day coffee και snacks",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxrusoi_skoufoi_2024/"
+  },
+  {
+    "id": "listing-0410",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "48 Urban Garden",
+    "details": "Αρματολών & Κλεφτών 48 · bar-restaurant με κήπο",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxrusoi_skoufoi_2024/"
+  },
+  {
+    "id": "listing-0411",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Balthazar",
+    "details": "Τσόχα 27 · restaurant και bar",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxrusoi_skoufoi_2024/"
+  },
+  {
+    "id": "listing-0412",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "deodorants",
+    "details": "Λουίζης Ριανκούρ 64, Πύργος Απόλλων · rooftop restaurant/bar",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxrusoi_skoufoi_2024/"
+  },
+  {
+    "id": "listing-0413",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Moderni Kairi",
+    "details": "Νικ. Γεννηματά 19 · παραδοσιακό μαγειρείο / ψητά",
+    "source": "https://www.thisisathens.org/restaurants/greek-food/local-insider-restaurants"
+  },
+  {
+    "id": "listing-0414",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Add to Cart",
+    "details": "Αλεξάνδρας 31 & Βουρνάζου · διεθνής κουζίνα",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxrusoi_skoufoi_2024/"
+  },
+  {
+    "id": "listing-0415",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Avenue Bistro",
+    "details": "Λ. Κηφισίας 43 · all-day εστιατόριο",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxrusoi_skoufoi_2024/"
+  },
+  {
+    "id": "listing-0416",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Balthazar",
+    "details": "Τσόχα 27 · σύγχρονη κουζίνα",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxrusoi_skoufoi_2024/"
+  },
+  {
+    "id": "listing-0417",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "deodorants",
+    "details": "Λουίζης Ριανκούρ 64 · σύγχρονη ελληνική κουζίνα",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxrusoi_skoufoi_2024/"
+  },
+  {
+    "id": "listing-0418",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Olive Tree in Mavili",
+    "details": "Δημ. Σούτσου 8 & Τιμ. Βάσσου · ελληνική κουζίνα",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxrusoi_skoufoi_2024/"
+  },
+  {
+    "id": "listing-0419",
+    "area": "Αμπελόκηποι",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Hytra",
+    "details": "Πέτρου Κόκκαλη 1 · εστιατόριο στο Ωδείο Αθηνών",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Cxrusoi_skoufoi_2024/"
+  },
+  {
+    "id": "listing-0420",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Καφέ",
+    "name": "Healthix",
+    "details": "Κοντά στη στάση τραμ Ευαγγελική Σχολή · healthy café / bowls",
+    "source": "https://www.noupou.gr/en/food-drink/a-locals-food-and-drink-guide-to-nea-smyrni-brunch-pizza-meze-and-more/"
+  },
+  {
+    "id": "listing-0421",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Καφέ",
+    "name": "Nikos",
+    "details": "Νέα Σμύρνη · φούρνος / καφέ και χειροποίητη τυρόπιτα",
+    "source": "https://www.noupou.gr/en/food-drink/a-locals-food-and-drink-guide-to-nea-smyrni-brunch-pizza-meze-and-more/"
+  },
+  {
+    "id": "listing-0422",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Καφέ",
+    "name": "Popolo",
+    "details": "Πλατεία Άνοιξης · all-day café / brunch",
+    "source": "https://www.noupou.gr/en/food-drink/a-locals-food-and-drink-guide-to-nea-smyrni-brunch-pizza-meze-and-more/"
+  },
+  {
+    "id": "listing-0423",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Καφέ",
+    "name": "Gaston",
+    "details": "Πλατεία Νέας Σμύρνης · all-day café / φαγητό",
+    "source": "https://www.noupou.gr/en/food-drink/a-locals-food-and-drink-guide-to-nea-smyrni-brunch-pizza-meze-and-more/"
+  },
+  {
+    "id": "listing-0424",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Καφέ",
+    "name": "Fred",
+    "details": "Κων. Παλαιολόγου 24 · all-day café / restaurant",
+    "source": "https://www.noupou.gr/en/food-drink/a-locals-food-and-drink-guide-to-nea-smyrni-brunch-pizza-meze-and-more/"
+  },
+  {
+    "id": "listing-0425",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Καφέ",
+    "name": "Tessera",
+    "details": "25ης Μαρτίου 25 · all-day café-bar",
+    "source": "https://www.heartathens.com/food/bars/"
+  },
+  {
+    "id": "listing-0426",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Καφέ",
+    "name": "Άρωμα Πλατείας",
+    "details": "25ης Μαρτίου 19 · all-day café",
+    "source": "https://www.google.com/maps/search/?api=1&query=Άρωμα+Πλατείας+Νέα+Σμύρνη"
+  },
+  {
+    "id": "listing-0427",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Brunch",
+    "name": "Plateia Anixis",
+    "details": "Πλατεία Άνοιξης · brunch επιλογές",
+    "source": "https://www.noupou.gr/en/food-drink/a-locals-food-and-drink-guide-to-nea-smyrni-brunch-pizza-meze-and-more/"
+  },
+  {
+    "id": "listing-0428",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Brunch",
+    "name": "Popolo",
+    "details": "Πλατεία Άνοιξης · brunch / all-day",
+    "source": "https://www.noupou.gr/en/food-drink/a-locals-food-and-drink-guide-to-nea-smyrni-brunch-pizza-meze-and-more/"
+  },
+  {
+    "id": "listing-0429",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Brunch",
+    "name": "Gaston",
+    "details": "Πλατεία Νέας Σμύρνης · all-day brunch",
+    "source": "https://www.noupou.gr/en/food-drink/a-locals-food-and-drink-guide-to-nea-smyrni-brunch-pizza-meze-and-more/"
+  },
+  {
+    "id": "listing-0430",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Brunch",
+    "name": "Fred",
+    "details": "Κων. Παλαιολόγου 24 · brunch",
+    "source": "https://www.athensvoice.gr/files/2024-02-14/av_904.pdf#page=32"
+  },
+  {
+    "id": "listing-0431",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Brunch",
+    "name": "Tessera",
+    "details": "25ης Μαρτίου 25 · brunch",
+    "source": "https://www.heartathens.com/food/bars/"
+  },
+  {
+    "id": "listing-0432",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Fred",
+    "details": "Κων. Παλαιολόγου 24 · rock bar / all-day",
+    "source": "https://www.athensvoice.gr/files/2024-02-14/av_904.pdf#page=32"
+  },
+  {
+    "id": "listing-0433",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Tessera",
+    "details": "25ης Μαρτίου 25 · cocktails και DJ sets",
+    "source": "https://www.heartathens.com/food/bars/"
+  },
+  {
+    "id": "listing-0434",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Karolos",
+    "details": "Ομήρου 41–43 · wine bar",
+    "source": "https://www.heartathens.com/food/bars/"
+  },
+  {
+    "id": "listing-0435",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Άρωμα Πλατείας",
+    "details": "25ης Μαρτίου 19 · cocktails και live events",
+    "source": "https://www.google.com/maps/search/?api=1&query=Άρωμα+Πλατείας+Νέα+Σμύρνη"
+  },
+  {
+    "id": "listing-0436",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Fistikies",
+    "details": "Νέα Σμύρνη · ναπολιτάνικη pizza",
+    "source": "https://www.noupou.gr/en/food-drink/a-locals-food-and-drink-guide-to-nea-smyrni-brunch-pizza-meze-and-more/"
+  },
+  {
+    "id": "listing-0437",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Le Pizze di San Gennaro",
+    "details": "Ευξείνου Πόντου 172 · ναπολιτάνικη pizza",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0438",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Kyr Giannis",
+    "details": "Ελ. Βενιζέλου 95 · kebab / σουβλάκι",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0439",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Bathrellos",
+    "details": "Στρατηγού Νίδερ 35 · παραδοσιακός φούρνος",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0440",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Αγορές",
+    "name": "Record House",
+    "details": "Ομήρου · δισκοπωλείο με νέους και μεταχειρισμένους δίσκους",
+    "source": "https://www.thisisathens.org/sites/default/files/2022-10/itineraries_TRAM.pdf#page=3"
+  },
+  {
+    "id": "listing-0441",
+    "area": "Νέα Σμύρνη",
+    "sourceCategory": "Αξιοθέατα",
+    "name": "Πλατεία Νέας Σμύρνης",
+    "details": "Κεντρική πλατεία με σιντριβάνια και δημόσιους χώρους",
+    "source": "https://www.noupou.gr/en/food-drink/a-locals-food-and-drink-guide-to-nea-smyrni-brunch-pizza-meze-and-more/"
+  },
+  {
+    "id": "listing-0442",
+    "area": "Μέτς",
+    "sourceCategory": "Καφέ",
+    "name": "Bruncho",
+    "details": "Αναπαύσεως 18 · brunch και specialty coffee",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0443",
+    "area": "Μέτς",
+    "sourceCategory": "Καφέ",
+    "name": "Hillside",
+    "details": "Μάρκου Μουσούρου 55 · all-day café-bar",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0444",
+    "area": "Μέτς",
+    "sourceCategory": "Καφέ",
+    "name": "Odeon",
+    "details": "Μάρκου Μουσούρου 19 · café / jazz bar",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0445",
+    "area": "Μέτς",
+    "sourceCategory": "Brunch",
+    "name": "Bruncho",
+    "details": "Αναπαύσεως 18 · brunch",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0446",
+    "area": "Μέτς",
+    "sourceCategory": "Brunch",
+    "name": "Hillside",
+    "details": "Μάρκου Μουσούρου 55 · brunch",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0447",
+    "area": "Μέτς",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Odeon",
+    "details": "Μάρκου Μουσούρου 19 · jazz bar",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0448",
+    "area": "Μέτς",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Hillside",
+    "details": "Μάρκου Μουσούρου 55 · cocktails",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0449",
+    "area": "Μέτς",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Hillside",
+    "details": "Μάρκου Μουσούρου 55 · pinsa / bowls / all-day food",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0450",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Καφέ",
+    "name": "MOMO",
+    "details": "Σαπφούς 95 · café με αυλή, brunch και cocktails",
+    "source": "https://www.thisisathens.org/restaurants/greek-food/local-insider-restaurants"
+  },
+  {
+    "id": "listing-0451",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Καφέ",
+    "name": "ITΛLUS",
+    "details": "Λ. Ελ. Βενιζέλου 104 · all-day café",
+    "source": "https://www.google.com/maps/search/?api=1&query=ITALUS+Kallithea+Athens"
+  },
+  {
+    "id": "listing-0452",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Καφέ",
+    "name": "Mr Dion Cafe",
+    "details": "Αιγαίου 27 · café",
+    "source": "https://www.cafeography.com/greece/athens"
+  },
+  {
+    "id": "listing-0453",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Καφέ",
+    "name": "Mitos",
+    "details": "Αριστείδου 62 · παραδοσιακό καφενείο / κρητικοί μεζέδες",
+    "source": "https://www.thisisathens.org/restaurants/greek-food/local-insider-restaurants"
+  },
+  {
+    "id": "listing-0454",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Brunch",
+    "name": "MOMO",
+    "details": "Σαπφούς 95 · breakfast / brunch",
+    "source": "https://www.thisisathens.org/restaurants/greek-food/local-insider-restaurants"
+  },
+  {
+    "id": "listing-0455",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Brunch",
+    "name": "ITΛLUS",
+    "details": "Λ. Ελ. Βενιζέλου 104 · brunch / all-day",
+    "source": "https://www.google.com/maps/search/?api=1&query=ITALUS+Kallithea+Athens"
+  },
+  {
+    "id": "listing-0456",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "MOMO",
+    "details": "Σαπφούς 95 · cocktails και βραδινό ποτό",
+    "source": "https://www.thisisathens.org/restaurants/greek-food/local-insider-restaurants"
+  },
+  {
+    "id": "listing-0457",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "ITΛLUS",
+    "details": "Λ. Ελ. Βενιζέλου 104 · cocktail bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=ITALUS+Kallithea+Athens"
+  },
+  {
+    "id": "listing-0458",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Mitos",
+    "details": "Αριστείδου 62 · κρητικοί μεζέδες",
+    "source": "https://www.thisisathens.org/restaurants/greek-food/local-insider-restaurants"
+  },
+  {
+    "id": "listing-0459",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Alevron erga",
+    "details": "Δημοσθένους 45 · πίτες και ελληνικές γεύσεις",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0460",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Ramona Tavern",
+    "details": "Καλλιθέα · παραδοσιακή ταβέρνα",
+    "source": "https://www.mikromilo.com/kallithea-athens-guide/"
+  },
+  {
+    "id": "listing-0461",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Motosako",
+    "details": "Καλλιθέα · μεζέδες / ελληνική κουζίνα",
+    "source": "https://www.mikromilo.com/kallithea-athens-guide/"
+  },
+  {
+    "id": "listing-0462",
+    "area": "Καλλιθέα",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Moschos",
+    "details": "Ταύρος, κοντινή ζώνη · ψαροταβέρνα",
+    "source": "https://www.thisisathens.org/restaurants/greek-food/local-insider-restaurants"
+  },
+  {
+    "id": "listing-0463",
+    "area": "Άνω Γλυφάδα",
+    "sourceCategory": "Καφέ",
+    "name": "Magginas",
+    "details": "Ανδρέα Παπανδρέου 22 · γαλακτοπωλείο / γλυκά",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0464",
+    "area": "Άνω Γλυφάδα",
+    "sourceCategory": "Brunch",
+    "name": "Oh Mama",
+    "details": "Κύπρου 48 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Oh+Mama+Glyfada"
+  },
+  {
+    "id": "listing-0465",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Καφέ",
+    "name": "Oraia Ellas",
+    "details": "Μητροπόλεως 59 & Πανδρόσου 36 · ιστορικό καφενείο",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0466",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Καφέ",
+    "name": "Sync",
+    "details": "Βύσσης 25 · all-day café / comfort food",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0467",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Καφέ",
+    "name": "Divina Cafe",
+    "details": "Μητροπόλεως 44 · café στο Μουσείο Μαρία Κάλλας",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Call_day_food/?page=5"
+  },
+  {
+    "id": "listing-0468",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Καφέ",
+    "name": "Hard Rock Cafe Athens",
+    "details": "Αδριανού 52 · café / restaurant",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Call_day_food/?page=5"
+  },
+  {
+    "id": "listing-0469",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Sync",
+    "details": "Βύσσης 25 · cocktails και wine cellar",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0470",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Hard Rock Cafe Athens",
+    "details": "Αδριανού 52 · bar / drinks",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Call_day_food/?page=5"
+  },
+  {
+    "id": "listing-0471",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "ELLYZ Cafe",
+    "details": "Αγίου Φιλίππου 11 · café-bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Ellyz+Cafe+Athens"
+  },
+  {
+    "id": "listing-0472",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Brunch",
+    "name": "Palmie Bistro",
+    "details": "Αδριανού 27 · καθημερινό brunch",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Call_day_food/?page=5"
+  },
+  {
+    "id": "listing-0473",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Brunch",
+    "name": "ELLYZ Cafe",
+    "details": "Αγίου Φιλίππου 11 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Ellyz+Cafe+Athens"
+  },
+  {
+    "id": "listing-0474",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Sync",
+    "details": "Βύσσης 25 · comfort food / Josper",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0475",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Hard Rock Cafe Athens",
+    "details": "Αδριανού 52 · restaurant",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Call_day_food/?page=5"
+  },
+  {
+    "id": "listing-0476",
+    "area": "Μοναστηράκι / Ψυρρή",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Anapsiktirio",
+    "details": "Σαρρή 22, Ψυρρή · ελληνικό μαγειρευτό",
+    "source": "https://www.thisisathens.org/restaurants/greek-food/local-insider-restaurants"
+  },
+  {
+    "id": "listing-0477",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Καφέ",
+    "name": "Roasting Warehouse",
+    "details": "Ντελακρούα 2 · specialty coffee roastery / brunch",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0478",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Καφέ",
+    "name": "Pelops",
+    "details": "Χελντράιχ 7 · παραδοσιακό καφενείο",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0479",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Καφέ",
+    "name": "Dourgouti Kafe",
+    "details": "Πάρκο Χελντράιχ · café / φαγητό",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0480",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Καφέ",
+    "name": "Astiko",
+    "details": "Μήτρου Σαρκουδίνου 55 · all-day café",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0481",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Καφέ",
+    "name": "MADAME",
+    "details": "Μήτρου Σαρκουδίνου 74 · café",
+    "source": "https://www.cafeography.com/greece/athens"
+  },
+  {
+    "id": "listing-0482",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Καφέ",
+    "name": "Di Frans Cafe Bar",
+    "details": "Κασομούλη 56 · all-day café-bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Di+Frans+Cafe+Bar+Athens"
+  },
+  {
+    "id": "listing-0483",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Brunch",
+    "name": "Roasting Warehouse",
+    "details": "Ντελακρούα 2 · brunch",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0484",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Brunch",
+    "name": "Naif",
+    "details": "Λεοντίου 10 & Ευρυδάμαντος · brunch",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0485",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Amore Spritzeria",
+    "details": "Μενεχμού 1–3 · spritz / cocktails",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0486",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Pelops",
+    "details": "Χελντράιχ 7 · μπύρα, τσίπουρο και μεζέδες",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0487",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Astiko",
+    "details": "Μήτρου Σαρκουδίνου 55 · ποτό / cocktails",
+    "source": "https://www.heartathens.com/food/cafes/"
+  },
+  {
+    "id": "listing-0488",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "barazz",
+    "details": "Θεοδωρήτου Βρεσθένης 61 · bar / club",
+    "source": "https://www.belokal.co/explore/guide/d5b8c35e-a95a-44c7-9eba-bf0c288ce8ce"
+  },
+  {
+    "id": "listing-0489",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Σταυρός του Νότου Plus",
+    "details": "Φραντζή 14 · live music venue / bar",
+    "source": "https://www.belokal.co/explore/guide/d5b8c35e-a95a-44c7-9eba-bf0c288ce8ce"
+  },
+  {
+    "id": "listing-0490",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "To Koutouki tou Thoma",
+    "details": "Πιθέου 106 · μαγειρευτά / ελληνική ταβέρνα",
+    "source": "https://www.thisisathens.org/restaurants/greek-food/local-insider-restaurants"
+  },
+  {
+    "id": "listing-0491",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Amore",
+    "details": "Μενεχμού 1–3 · spritzeria με φαγητό",
+    "source": "https://cookout.skai.gr/articles/athens-outdoor-dining-best-spots-for-coffee-food-and-drinks"
+  },
+  {
+    "id": "listing-0492",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Bilbao Athens",
+    "details": "Σφίγγος 13Α · all-day food",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Call_day_food/?page=5"
+  },
+  {
+    "id": "listing-0493",
+    "area": "Νέος Κόσμος",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Groovy Mango",
+    "details": "Ηρακλέους 22 / Φωτομάρα 29 · Thai food",
+    "source": "https://www.belokal.co/explore/guide/d5b8c35e-a95a-44c7-9eba-bf0c288ce8ce"
+  },
+  {
+    "id": "listing-0494",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Καφέ",
+    "name": "El Greek",
+    "details": "Χρυσοστόμου Σμύρνης 115 · coffee / snacks",
+    "source": "https://en.athinorama.gr/restaurants/guide/estiatoria%2Call_day_food/?page=5"
+  },
+  {
+    "id": "listing-0495",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Καφέ",
+    "name": "Manito",
+    "details": "Στρατηγού Μακρυγιάννη 113 · coffee / brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Manito+Moschato"
+  },
+  {
+    "id": "listing-0496",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Καφέ",
+    "name": "Bread Factory",
+    "details": "Πειραιώς 40 · bakery / café / casual food",
+    "source": "https://www.google.com/maps/search/?api=1&query=Bread+Factory+Moschato"
+  },
+  {
+    "id": "listing-0497",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Brunch",
+    "name": "Manito",
+    "details": "Στρατηγού Μακρυγιάννη 113 · brunch",
+    "source": "https://www.google.com/maps/search/?api=1&query=Manito+Moschato"
+  },
+  {
+    "id": "listing-0498",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Bread Factory",
+    "details": "Πειραιώς 40 · bakery / casual dining",
+    "source": "https://www.google.com/maps/search/?api=1&query=Bread+Factory+Moschato"
+  },
+  {
+    "id": "listing-0499",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Moschos",
+    "details": "Ταύρος, κοντινή περιοχή · ψαροταβέρνα",
+    "source": "https://www.thisisathens.org/restaurants/greek-food/local-insider-restaurants"
+  },
+  {
+    "id": "listing-0500",
+    "area": "Ηλιούπολη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Rachati",
+    "details": "Μαρίνου Αντύπα 93 · κρητικό μεζεδοπωλείο",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0501",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Καφέ",
+    "name": "Rumors",
+    "details": "Αγίου Παντελεήμονος · all-day café-bar",
+    "source": "https://www.athens24.com/directory/cafes%2Cpiano-bars/beer-bars"
+  },
+  {
+    "id": "listing-0502",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Brunch",
+    "name": "Rumors",
+    "details": "Αγίου Παντελεήμονος · breakfast / brunch",
+    "source": "https://www.athens24.com/directory/cafes%2Cpiano-bars/beer-bars"
+  },
+  {
+    "id": "listing-0503",
+    "area": "Βουλιαγμένη",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Waffle House",
+    "details": "Αγίου Παντελεήμονος & Ορφέως · waffles / desserts",
+    "source": "https://www.noupou.gr/en/the-table-en/eat-like-a-local-50-spots-in-the-south-that-southerners-love/"
+  },
+  {
+    "id": "listing-0504",
+    "area": "Πειραιάς",
+    "sourceCategory": "Καφέ",
+    "name": "Angelopoulos Cafe",
+    "details": "Εθνικής Αντιστάσεως 9 · café",
+    "source": "https://www.google.com/maps/search/?api=1&query=Angelopoulos+Cafe+Piraeus"
+  },
+  {
+    "id": "listing-0505",
+    "area": "Πειραιάς",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Mardi Brunch, Coffee & Wine Bar",
+    "details": "Πλάτωνος 3 · wine bar / drinks",
+    "source": "https://www.google.com/maps/search/?api=1&query=Mardi+Piraeus"
+  },
+  {
+    "id": "listing-0506",
+    "area": "Πειραιάς",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Beluga Art",
+    "details": "Μαρίνα Ζέας · restaurant / bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Beluga+Art+Piraeus"
+  },
+  {
+    "id": "listing-0507",
+    "area": "Πειραιάς",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Yacht Club of Greece",
+    "details": "Μικρολίμανο · dining / bar venue",
+    "source": "https://www.google.com/maps/search/?api=1&query=Yacht+Club+Greece+Mikrolimano"
+  },
+  {
+    "id": "listing-0508",
+    "area": "Πειραιάς",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Papaioannou",
+    "details": "Μικρολίμανο · seafood restaurant",
+    "source": "https://www.google.com/maps/search/?api=1&query=Papaioannou+Mikrolimano"
+  },
+  {
+    "id": "listing-0509",
+    "area": "Πειραιάς",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Margaro",
+    "details": "Χαριλάου Τρικούπη  marina area · seafood tavern",
+    "source": "https://www.google.com/maps/search/?api=1&query=Margaro+Piraeus"
+  },
+  {
+    "id": "listing-0510",
+    "area": "Πειραιάς",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Jimmy and the Fish",
+    "details": "Μικρολίμανο · seafood restaurant",
+    "source": "https://www.google.com/maps/search/?api=1&query=Jimmy+and+the+Fish+Piraeus"
+  },
+  {
+    "id": "listing-0511",
+    "area": "Πειραιάς",
+    "sourceCategory": "Εστιατόρια",
+    "name": "Mardi",
+    "details": "Πλάτωνος 3 · all-day café / food",
+    "source": "https://www.google.com/maps/search/?api=1&query=Mardi+Piraeus"
+  },
+  {
+    "id": "listing-0512",
+    "area": "Πειραιάς",
+    "sourceCategory": "Μουσεία / πολιτισμός",
+    "name": "Δημοτικό Θέατρο Πειραιά",
+    "details": "Ηρώων Πολυτεχνείου 32 · θέατρο",
+    "source": "https://www.google.com/maps/search/?api=1&query=Municipal+Theatre+of+Piraeus"
+  },
+  {
+    "id": "listing-0513",
+    "area": "Πειραιάς",
+    "sourceCategory": "Πάρκα / υπαίθριες δραστηριότητες",
+    "name": "Πειραϊκή",
+    "details": "Πειραιάς · παραλιακός περίπατος",
+    "source": "https://www.google.com/maps/search/?api=1&query=Piraiki+Piraeus"
+  },
+  {
+    "id": "listing-0514",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "L.Draft Beer Street",
+    "details": "Χρυσοστόμου Σμύρνης 124 · μπυραρία / gastro pub",
+    "source": "https://www.google.com/maps/search/?api=1&query=L.Draft+Beer+Street+Moschato"
+  },
+  {
+    "id": "listing-0515",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "L'Ovelha Negra",
+    "details": "Επιδαύρου 8 · all-day bar-restaurant / cocktails",
+    "source": "https://www.google.com/maps/search/?api=1&query=L%27Ovelha+Negra+Moschato"
+  },
+  {
+    "id": "listing-0516",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Το Δένδρο – The Tree",
+    "details": "Στρατηγού Μακρυγιάννη 145–147 · espresso και cocktail bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=The+Tree+Moschato"
+  },
+  {
+    "id": "listing-0517",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "CatDog Urban Bar",
+    "details": "Καραολή και Δημητρίου 105 · urban bar / cocktails",
+    "source": "https://www.google.com/maps/search/?api=1&query=CatDog+Urban+Bar+Moschato"
+  },
+  {
+    "id": "listing-0518",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Moschato D'asti",
+    "details": "Θερμοπυλών 49 · all-day café-bar / ποτό",
+    "source": "https://www.google.com/maps/search/?api=1&query=Moschato+Dasti"
+  },
+  {
+    "id": "listing-0519",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "9Grams Cafe Bar",
+    "details": "Καποδιστρίου 121 · café-bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=9Grams+Cafe+Bar+Moschato"
+  },
+  {
+    "id": "listing-0520",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Medieval Cocktails",
+    "details": "Λάμπρου Κατσώνη 34 · cocktail bar",
+    "source": "https://www.google.com/maps/search/?api=1&query=Medieval+Cocktails+Moschato"
+  },
+  {
+    "id": "listing-0521",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Εν Μοσχάτω",
+    "details": "Θερμοπυλών 49 · χώρος φαγητού, ποτού και live μουσικής",
+    "source": "https://www.google.com/maps/search/?api=1&query=En+Moschato+Thermopylon+49"
+  },
+  {
+    "id": "listing-0522",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Menta Café",
+    "details": "Μεταμορφώσεως 78 · café / ποτό",
+    "source": "https://www.google.com/maps/search/?api=1&query=Menta+Cafe+Moschato"
+  },
+  {
+    "id": "listing-0523",
+    "area": "Μοσχάτο",
+    "sourceCategory": "Μπαρ / ποτό",
+    "name": "Seven Station Coffee",
+    "details": "Κεφαλληνίας 6Α · coffee-bar / ποτό",
+    "source": "https://www.google.com/maps/search/?api=1&query=Seven+Station+Coffee+Moschato"
+  }
+]

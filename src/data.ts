@@ -33,6 +33,7 @@ export type PlaceCategory =
   | 'sport'
   | 'entertainment'
   | 'park'
+  | 'brunch'
   | 'activity';
 
 export const placeCategories: { id: PlaceCategory; label: string }[] = [
@@ -45,6 +46,7 @@ export const placeCategories: { id: PlaceCategory; label: string }[] = [
   { id: 'sport', label: 'Sports' },
   { id: 'entertainment', label: 'Entertainment' },
   { id: 'park', label: 'Parks & outdoors' },
+  { id: 'brunch', label: 'Brunch' },
 ];
 
 export const preferenceGroups: PreferenceGroup[] = [
@@ -95,6 +97,7 @@ export const preferenceGroups: PreferenceGroup[] = [
       { label: 'Sports', icon: Activity, color: 'peach' },
       { label: 'Entertainment', icon: Music2, color: 'peach' },
       { label: 'Parks & outdoors', icon: Compass, color: 'purple' },
+      { label: 'Brunch', icon: Coffee, color: 'peach' },
     ],
   },
 ];

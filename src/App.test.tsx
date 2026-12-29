@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
+import { businessListings } from './recommendations';
 
 beforeEach(() => {
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -22,129 +23,125 @@ async function createGroup(user: ReturnType<typeof userEvent.setup>) {
   await user.clear(screen.getByLabelText(/what should we call your group/i));
   await user.type(screen.getByLabelText(/what should we call your group/i), 'Friday crew');
   await user.selectOptions(screen.getByLabelText(/how many people are planning/i), '2');
+  await user.click(screen.getByRole('button', { name: 'Birthday' }));
   await user.click(screen.getByRole('button', { name: /^create group$/i }));
 }
 
-async function submitPreferences(user: ReturnType<typeof userEvent.setup>, budget: string, time: string, mood: string, category: string) {
-  const answers = [budget, time, mood, category];
+async function chooseArea(user: ReturnType<typeof userEvent.setup>, area: string, continueLabel: RegExp) {
+  const areas = screen.getByRole('combobox', { name: /areas in the business dataset/i });
+  await user.selectOptions(areas, area);
+  await user.click(screen.getByRole('button', { name: continueLabel }));
+}
+
+async function submitPreferences(user: ReturnType<typeof userEvent.setup>, name: string, budget: string, time: string, mood: string) {
+  await user.type(screen.getByLabelText(/^your name$/i), name);
+  await user.click(screen.getByRole('button', { name: /start my preferences/i }));
+  const answers = [budget, time, mood, 'Bars & nightlife'];
   for (const [index, answer] of answers.entries()) {
     await user.click(screen.getByRole('button', { name: answer }));
-    await user.click(screen.getByRole('button', { name: index === answers.length - 1 ? /finish my turn|ολοκλήρωση/i : /^next$|^επόμενο$/i }));
+    await user.click(screen.getByRole('button', { name: index === answers.length - 1 ? /finish my turn/i : /^next$/i }));
   }
 }
 
-async function completeGroup(user: ReturnType<typeof userEvent.setup>) {
-  await createGroup(user);
-  await user.type(screen.getByLabelText(/^your name$/i), 'Alex');
-  await user.click(screen.getByRole('button', { name: /start my preferences/i }));
-  await submitPreferences(user, '€10–20', '1 hour', 'Chill', 'Cafés');
-
-  await user.type(screen.getByLabelText(/^your name$/i), 'Riley');
-  await user.click(screen.getByRole('button', { name: /start my preferences/i }));
-  await submitPreferences(user, 'Free', '30 minutes', 'Adventurous', 'Restaurants');
+function expectVisibleListingsBelongTo(area: string) {
+  const expectedRecords = businessListings.filter((record) => record.area === area && record.sourceCategory === 'Μπαρ / ποτό');
+  const cards = screen.getAllByRole('article');
+  expect(cards.length).toBeGreaterThan(0);
+  for (const card of cards) {
+    const record = expectedRecords.find((candidate) => card.textContent?.includes(candidate.name));
+    expect(record).toBeDefined();
+    expect(card.textContent).toContain(area);
+    expect(card.textContent).toContain(record!.details);
+    expect(card.textContent).toContain('Bars & nightlife');
+  }
 }
 
-describe('Plan B group planning journey', () => {
-  it('collects preferences, accepts a typed area, and generates group recommendations', async () => {
+describe('Plan B dataset-backed planning journey', () => {
+  it('collects occasion, selects an area before preferences, and shows real listings from three chosen areas', async () => {
     const user = userEvent.setup();
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'Plan B – Find your next plan in Athens.' })).toBeTruthy();
-    await completeGroup(user);
+    await createGroup(user);
 
-    expect(screen.getByRole('heading', { name: /which area of athens would you prefer/i })).toBeTruthy();
-    expect(screen.getByText('Which area of Athens would you prefer for your outing?')).toBeTruthy();
-    expect(screen.getByRole('textbox', { name: /type an athens area/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Pangrati' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Syntagma' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Kolonaki' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Koukaki' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Exarchia' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Gazi' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Monastiraki' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Marousi' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Nea Smyrni' })).toBeTruthy();
-    expect((screen.getByRole('button', { name: /review your group/i }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getByRole('heading', { name: 'Which area of Athens would you like to go out in?' })).toBeTruthy();
+    const areas = screen.getByRole('combobox', { name: /areas in the business dataset/i }) as HTMLSelectElement;
+    expect(areas.options).toHaveLength(34);
+    expect(areas.value).toBe('');
+    expect([...areas.options].some((option) => option.value === 'Κουκάκι')).toBe(true);
+    expect(screen.queryByText(/travel distance|kilometres|χιλιόμετρα/i)).toBeNull();
+    const progress = screen.getByLabelText('Your planning progress');
+    expect([...progress.querySelectorAll('.step-item')].map((step) => step.textContent?.replace(/\s/g, ''))).toEqual([
+      'Yourgroup',
+      '02Yourarea',
+      '03Thevibe',
+      '04Review',
+      '05Theplan',
+    ]);
 
-    const areaInput = screen.getByRole('textbox', { name: /type an athens area/i });
-    await user.type(areaInput, '  Petralona  ');
-    await user.click(screen.getByRole('button', { name: /use this area/i }));
-    expect(screen.getByText('Petralona')).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: /review your group/i }));
+    await user.selectOptions(areas, 'Μοσχάτο');
+    await user.click(screen.getByRole('button', { name: /continue to participant preferences/i }));
 
+    expect(screen.getByRole('heading', { name: /it’s your turn/i })).toBeTruthy();
+    await submitPreferences(user, 'Alex', '€10–20', '1 hour', 'Social');
+    await submitPreferences(user, 'Riley', 'Free', '2 hours', 'Adventurous');
     expect(screen.getByRole('heading', { name: /friday crew lineup/i })).toBeTruthy();
-    expect(screen.getByText(/Preferred outing area: Petralona/)).toBeTruthy();
-    expect(screen.queryByText(/km|distance/i)).toBeNull();
+    expect(JSON.parse(window.localStorage.getItem('planb-session-v2') ?? '{}').occasion).toBe('Birthday');
+    expect(JSON.parse(window.localStorage.getItem('planb-session-v2') ?? '{}').selectedDistanceKm).toBeUndefined();
+
     await user.click(screen.getByRole('button', { name: /find our perfect plan/i }));
-
-    expect(screen.getByRole('heading', { name: /your kind of outing/i })).toBeTruthy();
-    expect(screen.getByText('Activity ideas for Petralona.')).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'Café catch-up' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'Share a neighborhood meal' })).toBeTruthy();
-    expect(screen.getAllByText(/2 of 2 participants have matching preferences/).length).toBeGreaterThan(0);
-    expect(screen.queryByRole('region', { name: /map/i })).toBeNull();
-    expect(screen.queryByRole('link')).toBeNull();
-    expect(fetchMock).not.toHaveBeenCalled();
-
-    await user.click(screen.getByRole('button', { name: 'Restaurants' }));
+    expect(screen.getByRole('heading', { name: 'L.Draft Beer Street' })).toBeTruthy();
+    expectVisibleListingsBelongTo('Μοσχάτο');
+    expect(screen.getByText(/budget cannot be applied as a reliable filter/i)).toBeTruthy();
+    expect(screen.queryByText(/travel distance|kilometres|χιλιόμετρα/i)).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Café catch-up' })).toBeNull();
-    expect(screen.getByRole('heading', { name: 'Share a neighborhood meal' })).toBeTruthy();
+    expect(screen.queryByRole('region', { name: /map/i })).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(screen.getAllByRole('article')[0].classList.contains('is-featured')).toBe(true);
 
-    await user.click(screen.getByRole('button', { name: /add share a neighborhood meal to shortlist/i }));
-    expect(screen.getByRole('status').textContent).toContain('Share a neighborhood meal added to your shortlist');
+    const listingCard = screen.getAllByRole('article')
+      .find((card) => card.textContent?.includes('L.Draft Beer Street'));
+    expect(listingCard).toBeDefined();
+    expect(listingCard?.querySelector('details.editorial-details')).not.toBeNull();
+    await user.click(within(listingCard!).getByText('Explore dataset details'));
+    expect(listingCard?.textContent).toContain(
+      businessListings.find((record) => record.name === 'L.Draft Beer Street')?.details,
+    );
+
+    await user.click(screen.getByRole('button', { name: /your area/i }));
+    await chooseArea(user, 'Παγκράτι', /review your group/i);
+    await user.click(screen.getByRole('button', { name: /find our perfect plan/i }));
+    expect(screen.getByRole('heading', { name: 'Magdalena Aperitivo' })).toBeTruthy();
+    expectVisibleListingsBelongTo('Παγκράτι');
+
+    await user.click(screen.getByRole('button', { name: /your area/i }));
+    await chooseArea(user, 'Κουκάκι', /review your group/i);
+    await user.click(screen.getByRole('button', { name: /find our perfect plan/i }));
+    expect(screen.getByRole('heading', { name: 'Tiki Bar Athens' })).toBeTruthy();
+    expectVisibleListingsBelongTo('Κουκάκι');
+
+    await user.click(screen.getByRole('button', { name: /add tiki bar athens to shortlist/i }));
     expect(JSON.parse(window.localStorage.getItem('planb-shortlist-v2') ?? '[]')).toHaveLength(1);
     await user.click(screen.getByRole('button', { name: /shortlist \(1\)/i }));
-    expect(screen.getByRole('heading', { name: 'Share a neighborhood meal' })).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: /remove share a neighborhood meal from shortlist/i }));
-    expect(JSON.parse(window.localStorage.getItem('planb-shortlist-v2') ?? '[]')).toHaveLength(0);
-    expect(screen.getByText(/No saved ideas yet/i)).toBeTruthy();
+    expectVisibleListingsBelongTo('Κουκάκι');
   });
 
-  it('allows selecting one of the suggested areas and preserves Greek language', async () => {
+  it('continues from Greek area selection directly to participant input without a distance step', async () => {
     const user = userEvent.setup();
     render(<App />);
     await user.selectOptions(screen.getByRole('combobox', { name: 'Language' }), 'el');
     await user.click(screen.getByRole('button', { name: 'Φτιάξτε ένα σχέδιο' }));
-    await user.clear(screen.getByLabelText('ΠΩΣ ΘΑ ΟΝΟΜΑΣΟΥΜΕ ΤΗΝ ΠΑΡΕΑ;'));
-    await user.type(screen.getByLabelText('ΠΩΣ ΘΑ ΟΝΟΜΑΣΟΥΜΕ ΤΗΝ ΠΑΡΕΑ;'), 'Παρέα');
-    await user.selectOptions(screen.getByLabelText('ΠΟΣΑ ΑΤΟΜΑ ΘΑ ΣΧΕΔΙΑΣΟΥΝ;'), '2');
     await user.click(screen.getByRole('button', { name: 'Δημιουργία παρέας' }));
 
-    await user.type(screen.getByLabelText('ΤΟ ΟΝΟΜΑ ΣΟΥ'), 'Νίκη');
+    expect(screen.getByRole('heading', { name: 'Σε ποια περιοχή της Αθήνας θέλετε να βγείτε;' })).toBeTruthy();
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Περιοχές στο αρχείο επιχειρήσεων' }), 'Μοσχάτο');
+    expect(screen.queryByText(/χιλιόμετρα|distance|km/i)).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Συνέχεια στις προτιμήσεις συμμετεχόντων' }));
+    expect(screen.getByRole('heading', { name: /είναι η σειρά σου/i })).toBeTruthy();
+    await user.type(screen.getByLabelText('ΤΟ ΟΝΟΜΑ ΣΟΥ'), 'Alex');
     await user.click(screen.getByRole('button', { name: 'Έναρξη προτιμήσεων' }));
     expect(screen.getByRole('heading', { name: 'Πόσα θέλουμε να ξοδέψουμε;' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /χλμ|distance/i })).toBeNull();
-    await submitPreferences(user, '€10–20', '1 ώρα', 'Χαλαρά', 'Καφέ');
-
-    await user.type(screen.getByLabelText('ΤΟ ΟΝΟΜΑ ΣΟΥ'), 'Γιώργος');
-    await user.click(screen.getByRole('button', { name: 'Έναρξη προτιμήσεων' }));
-    await submitPreferences(user, 'Δωρεάν', '30 λεπτά', 'Περιπέτεια', 'Εστιατόρια');
-    expect(screen.getByText('Επιλέξτε ή πληκτρολογήστε την περιοχή της Αθήνας όπου θα ήθελε να βγει η παρέα σας.')).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Pangrati' }));
-    expect(screen.getByText('ΕΠΙΛΕΓΜΕΝΗ ΠΕΡΙΟΧΗ ΕΞΟΔΟΥ')).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Έλεγχος παρέας' }));
-    await user.click(screen.getByRole('button', { name: 'Βρείτε την ιδανική πρόταση' }));
-
-    expect(screen.getByRole('heading', { name: 'Η έξοδος που σας ταιριάζει.' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'Καφές και κουβέντα' })).toBeTruthy();
-    expect(screen.getByText('Βρείτε ένα χαλαρό καφέ για καφέ και κουβέντα.')).toBeTruthy();
-    expect(document.documentElement.lang).toBe('el');
-  });
-
-  it('keeps recommendations tied to the selected category and group preference data', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await completeGroup(user);
-    await user.click(screen.getByRole('button', { name: 'Kolonaki' }));
-    await user.click(screen.getByRole('button', { name: /review your group/i }));
-    expect(within(screen.getByRole('status')).getByText(/preferences are in/i)).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: /find our perfect plan/i }));
-
-    expect(screen.getByText('Activity ideas for Kolonaki.')).toBeTruthy();
-    const session = JSON.parse(window.localStorage.getItem('planb-session-v2') ?? '{}');
-    expect(session.selectedArea).toBe('Kolonaki');
-    expect(session.members[0].picks).not.toHaveProperty('distance');
   });
 });

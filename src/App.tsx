@@ -14,7 +14,6 @@ import {
   Heart,
   Landmark,
   MapPin,
-  Plus,
   ShoppingBag,
   Sparkles,
   Ticket,
@@ -30,7 +29,14 @@ import {
   type PreferenceGroup,
   type PlaceCategory,
 } from './data';
-import { generateRecommendations, type ActivitySuggestion } from './recommendations';
+import {
+  areasMatch,
+  athensAreas,
+  businessListingIds,
+  canonicalizeArea,
+  generateRecommendations,
+  type ActivitySuggestion,
+} from './recommendations';
 import { translate, type Language } from './i18n';
 
 type Screen = 'welcome' | 'group' | 'turn' | 'preferences' | 'area' | 'overview' | 'recommendations';
@@ -64,8 +70,8 @@ const memberColors = ['purple', 'pink', 'lime', 'peach'];
 const emptyPicks: Picks = { budget: [], time: [], mood: [], categories: [] };
 const steps: { id: Screen; label: string; number: string }[] = [
   { id: 'group', label: 'Your group', number: '01' },
-  { id: 'preferences', label: 'The vibe', number: '02' },
-  { id: 'area', label: 'Your area', number: '03' },
+  { id: 'area', label: 'Your area', number: '02' },
+  { id: 'preferences', label: 'The vibe', number: '03' },
   { id: 'overview', label: 'Review', number: '04' },
   { id: 'recommendations', label: 'The plan', number: '05' },
 ];
@@ -84,9 +90,11 @@ function readSavedSuggestions(): ActivitySuggestion[] {
     return parsed.filter((suggestion): suggestion is ActivitySuggestion => {
       if (typeof suggestion !== 'object' || suggestion === null) return false;
       return 'id' in suggestion && typeof suggestion.id === 'string' &&
+        businessListingIds.has(suggestion.id) &&
         'title' in suggestion && typeof suggestion.title === 'string' &&
         'description' in suggestion && typeof suggestion.description === 'string' &&
         'area' in suggestion && typeof suggestion.area === 'string' &&
+        'source' in suggestion && typeof suggestion.source === 'string' &&
         'category' in suggestion && placeCategories.some((category) => category.id === suggestion.category) &&
         'matchedParticipants' in suggestion && typeof suggestion.matchedParticipants === 'number' &&
         'participantCount' in suggestion && typeof suggestion.participantCount === 'number';
@@ -133,7 +141,7 @@ function readSavedSession(): GroupSession | null {
         name: saved.name,
         participantCount: saved.participantCount,
         occasion: typeof saved.occasion === 'string' ? saved.occasion : '',
-        selectedArea: typeof saved.selectedArea === 'string' ? saved.selectedArea : legacyArea,
+        selectedArea: canonicalizeArea(typeof saved.selectedArea === 'string' ? saved.selectedArea : legacyArea),
         members: saved.members.map((member) => ({
           ...member,
           picks: {
@@ -155,10 +163,10 @@ function readSavedSession(): GroupSession | null {
 
 function getInitialScreen(session: GroupSession | null): Screen {
   if (!session) return 'welcome';
+  if (!session.selectedArea.trim()) return 'area';
   if (session.members.some((member) => !member.preferencesSubmitted)) return 'preferences';
-  if (session.members.length >= session.participantCount) return session.selectedArea.trim() ? 'overview' : 'area';
-  if (session.members.length) return 'turn';
-  return 'group';
+  if (session.members.length >= session.participantCount) return 'overview';
+  return 'turn';
 }
 
 function createMember(name: string, index: number): GroupMember {
@@ -208,7 +216,6 @@ function AppContent() {
     return initialSession?.members.find((member) => !member.preferencesSubmitted)?.picks ?? { ...emptyPicks };
   });
   const [selectedArea, setSelectedArea] = useState(() => initialSession?.selectedArea ?? '');
-  const [areaQuery, setAreaQuery] = useState(() => initialSession?.selectedArea ?? '');
   const [placeCategoryFilter, setPlaceCategoryFilter] = useState<PlaceCategory | 'all'>('all');
   const [savedSuggestions, setSavedSuggestions] = useState<ActivitySuggestion[]>(readSavedSuggestions);
   const [shortlistMode, setShortlistMode] = useState(false);
@@ -241,7 +248,10 @@ function AppContent() {
       selectedArea,
     )
     : [];
-  const visibleRecommendations = shortlistMode ? savedSuggestions : groupRecommendations;
+  const areaScopedSavedSuggestions = selectedArea.trim()
+    ? savedSuggestions.filter((suggestion) => areasMatch(suggestion.area, selectedArea))
+    : [];
+  const visibleRecommendations = shortlistMode ? areaScopedSavedSuggestions : groupRecommendations;
   const filteredRecommendations = placeCategoryFilter === 'all'
     ? visibleRecommendations
     : visibleRecommendations.filter((suggestion) => suggestion.category === placeCategoryFilter);
@@ -259,7 +269,6 @@ function AppContent() {
     setActiveMemberId('');
     setEditingMemberId('');
     setSelectedArea('');
-    setAreaQuery('');
     setPlaceCategoryFilter('all');
     setScreenNotice('');
     changeScreen('group');
@@ -268,7 +277,8 @@ function AppContent() {
   function createGroup(name: string, participantCount: number, occasion: string) {
     setSession({ name: name.trim(), participantCount, occasion, selectedArea: '', members: [] });
     setParticipantName('');
-    changeScreen('turn');
+    setSelectedArea('');
+    changeScreen('area');
   }
 
   function startParticipant() {
@@ -336,22 +346,15 @@ function AppContent() {
       changeScreen('turn');
       return;
     }
-    setScreenNotice('Everyone’s preferences are in. Choose an area, then review the group before finding your plan.');
-    changeScreen('area');
+    setScreenNotice('Everyone’s preferences are in. Review the group before finding your plan.');
+    changeScreen('overview');
   }
 
   function chooseArea(area: string) {
-    const cleanArea = area.trim();
-    if (!cleanArea) return;
-    setSelectedArea(cleanArea);
-    setAreaQuery(cleanArea);
-    setSession((current) => current ? { ...current, selectedArea: cleanArea } : current);
-  }
-
-  function updateAreaQuery(query: string) {
-    setAreaQuery(query);
-    setSelectedArea('');
-    setSession((current) => current ? { ...current, selectedArea: '' } : current);
+    const canonicalArea = canonicalizeArea(area);
+    if (!canonicalArea) return;
+    setSelectedArea(canonicalArea);
+    setSession((current) => current ? { ...current, selectedArea: canonicalArea } : current);
   }
 
   function toggleSaved(suggestion: ActivitySuggestion) {
@@ -370,6 +373,24 @@ function AppContent() {
     changeScreen('recommendations');
   }
 
+  function continueAfterAreaSelection() {
+    if (!session || !athensAreas.includes(selectedArea)) return;
+    const pendingMember = session.members.find((member) => !member.preferencesSubmitted);
+    if (pendingMember) {
+      if (activeMemberId !== pendingMember.id) {
+        setPicks({ ...pendingMember.picks });
+        setPreferenceIndex(0);
+      }
+      setActiveMemberId(pendingMember.id);
+      setEditingMemberId('');
+      changeScreen('preferences');
+      return;
+    }
+    const allPreferencesSubmitted = session.members.length >= session.participantCount &&
+      session.members.every((member) => member.preferencesSubmitted);
+    changeScreen(allPreferencesSubmitted ? 'overview' : 'turn');
+  }
+
   function goBack() {
     if (screen === 'preferences' && preferenceIndex > 0) {
       setPreferenceIndex((index) => index - 1);
@@ -381,19 +402,12 @@ function AppContent() {
       changeScreen('turn');
       return;
     }
-    if (screen === 'area' && session) {
-      const lastMember = [...session.members].reverse().find((member) => member.preferencesSubmitted);
-      if (lastMember) {
-        editMember(lastMember);
-        return;
-      }
-    }
     const previous: Partial<Record<Screen, Screen>> = {
       group: 'welcome',
-      turn: 'group',
-      preferences: editingMemberId ? 'overview' : session?.members.length === 1 ? 'turn' : 'turn',
-      area: 'preferences',
-      overview: 'area',
+      turn: 'area',
+      preferences: editingMemberId ? 'overview' : 'turn',
+      area: session?.members.length ? 'overview' : 'group',
+      overview: 'preferences',
       recommendations: 'overview',
     };
     if (previous[screen]) changeScreen(previous[screen]!);
@@ -464,11 +478,13 @@ function AppContent() {
         {screen === 'area' && (
           <AreaSelectionScreen
             selectedArea={selectedArea}
-            areaQuery={areaQuery}
             notice={screenNotice}
-            onQueryChange={updateAreaQuery}
+            continueLabel={session && session.members.length >= session.participantCount &&
+              session.members.every((member) => member.preferencesSubmitted)
+              ? 'Review your group'
+              : 'Continue to participant preferences'}
             onSelectArea={chooseArea}
-            onContinue={() => changeScreen('overview')}
+            onContinue={continueAfterAreaSelection}
           />
         )}
         {screen === 'overview' && session && (
@@ -622,34 +638,27 @@ function PreferencesScreen({ preference, index, picks, participantName, particip
   );
 }
 
-function AreaSelectionScreen({ selectedArea, areaQuery, notice, onQueryChange, onSelectArea, onContinue }: {
+function AreaSelectionScreen({ selectedArea, notice, continueLabel, onSelectArea, onContinue }: {
   selectedArea: string;
-  areaQuery: string;
   notice: string;
-  onQueryChange: (query: string) => void;
+  continueLabel: string;
   onSelectArea: (area: string) => void;
   onContinue: () => void;
 }) {
   const t = useT();
-  const suggestedAreas = ['Pangrati', 'Syntagma', 'Kolonaki', 'Koukaki', 'Exarchia', 'Gazi', 'Monastiraki', 'Marousi', 'Nea Smyrni'];
   return (
     <section className="content-page area-page">
-      <ScreenHeading eyebrow="ATHENS, GREECE" accent="purple" title={<>{t('Which area of Athens')} <span className="purple-text">{t('would you prefer?')}</span></>} description={t('Choose or type the Athens area where your group would like to go out.')} />
+      <ScreenHeading eyebrow="ATHENS, GREECE" accent="purple" title={t('Which area of Athens would you like to go out in?')} description={t('Select one of the Athens areas listed in the business dataset.')} />
       {notice && <div className="flow-notice" role="status"><CheckCircle2 size={17} />{t(notice)}</div>}
       <div className="one-device-note area-device-note"><UsersRound size={15} /> {t('All participants use this device. No invites or cross-device syncing.')}</div>
       <div className="area-options">
         <article className={`area-option ${selectedArea ? 'is-selected' : ''}`}>
-          <div className="area-option-heading"><span className="area-option-icon icon-search"><MapPin size={19} /></span><div><h2>{t('Choose an Athens area')}</h2><p>{t('Which area of Athens would you prefer for your outing?')}</p></div></div>
-          <label className="area-search"><MapPin size={16} /><input value={areaQuery} onChange={(event) => onQueryChange(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && onSelectArea(areaQuery)} placeholder={t('e.g. Pangrati')} aria-label={t('Type an Athens area')} maxLength={100} /></label>
-          <p className="area-manual-help">{t('Choose a suggestion or enter any other area of your choice.')}</p>
-          <div className="athens-suggestions" aria-label={t('Suggested Athens neighbourhoods')}>
-            {suggestedAreas.map((area) => <button key={area} type="button" className={selectedArea === area ? 'is-selected' : ''} onClick={() => onSelectArea(area)} aria-pressed={selectedArea === area}>{t(area)}</button>)}
-          </div>
-          <button className="button button-secondary manual-area-button" onClick={() => onSelectArea(areaQuery)} disabled={!areaQuery.trim()}>{t('Use this area')} <ArrowRight size={15} /></button>
+          <div className="area-option-heading"><span className="area-option-icon icon-search"><MapPin size={19} /></span><div><h2>{t('Choose an Athens area')}</h2><p>{t('Your area choice controls which dataset listings can appear.')}</p></div></div>
+          <label className="dataset-area-picker"><span>{t('Areas in the business dataset')}</span><select aria-label={t('Areas in the business dataset')} value={selectedArea} onChange={(event) => onSelectArea(event.target.value)}><option value="">{t('Select an area')}</option>{athensAreas.map((area) => <option key={area} value={area}>{area}</option>)}</select></label>
         </article>
       </div>
       {selectedArea && <div className="selected-area-banner"><MapPin size={17} /><span><small>{t('Selected outing area')}</small><strong>{selectedArea}</strong></span><CheckCircle2 size={19} /></div>}
-      <div className="area-bottom"><span><MapPin size={15} />{selectedArea ? `${t('Selected')}: ${selectedArea}` : t('Choose or type an area to continue.')}</span><button className="button button-primary" onClick={onContinue} disabled={!selectedArea.trim()}>{t('Review your group')} <ArrowRight size={18} /></button></div>
+      <div className="area-bottom"><span><MapPin size={15} />{selectedArea ? `${t('Selected')}: ${selectedArea}` : t('Select an area to continue.')}</span><button className="button button-primary" onClick={onContinue} disabled={!athensAreas.includes(selectedArea)}>{t(continueLabel)} <ArrowRight size={18} /></button></div>
     </section>
   );
 }
@@ -690,20 +699,20 @@ function RecommendationsScreen({ area, suggestions, allSuggestionCount, category
   const categoryLabel = (label: string) => t(label);
   return (
     <section className="content-page recommendations-page">
-      <div className="recommendation-heading-row"><ScreenHeading eyebrow="DRUMROLL, PLEASE" accent="lime" title={<>{t('Your kind of')} <span className="lime-text">{t('outing.')}</span></>} description={`${t('Activity ideas for')} ${area}.`} /><div className="match-stamp"><MapPin size={16} /><span>{t('YOUR')}<br />{t('AREA')}</span></div></div>
-      <div className="idea-note"><span className="best-match-star">✳</span><div><strong>{t('How these recommendations work')}</strong><span>{t('Ideas are ranked using the group’s activity interests, mood, budget, and available time. They are suggestions for the selected area, not live venue listings.')}</span></div></div>
+      <div className="recommendation-heading-row"><ScreenHeading eyebrow="DRUMROLL, PLEASE" accent="lime" title={<>{t('Your kind of')} <span className="lime-text">{t('outing.')}</span></>} description={`${t('Businesses and activities in')} ${area}.`} /><div className="match-stamp"><MapPin size={16} /><span>{t('YOUR')}<br />{t('AREA')}</span></div></div>
+      <div className="editorial-intro"><span className="editorial-intro-mark" aria-hidden="true">✳</span><div><strong>{t('A considered edit of Athens')}</strong><p>{t('These are real business listings from the supplied Athens dataset, limited to the selected area and chosen interests. Mood and available time guide broad category ranking. The dataset has no pricing information, so budget cannot be applied as a reliable filter.')}</p></div><span className="editorial-intro-area">{area}</span></div>
       <div className="recommendation-tabs" role="group" aria-label={t('Recommendation views')}>
         <button className={!shortlistMode ? 'is-active' : ''} onClick={() => onShortlistModeChange(false)} aria-pressed={!shortlistMode}>{t('Recommendations')}</button>
         <button className={shortlistMode ? 'is-active' : ''} onClick={() => onShortlistModeChange(true)} aria-pressed={shortlistMode}><Bookmark size={14} />{t('Shortlist')} ({shortlistMode ? allSuggestionCount : saved.length})</button>
       </div>
-      <div className="category-filters" aria-label={t('Filter activity ideas by category')}>
-        <button className={categoryFilter === 'all' ? 'is-active' : ''} onClick={() => onCategoryFilterChange('all')} aria-pressed={categoryFilter === 'all'}>{t('All ideas')}</button>
+      <div className="category-filters" aria-label={t('Filter business listings by category')}>
+        <button className={categoryFilter === 'all' ? 'is-active' : ''} onClick={() => onCategoryFilterChange('all')} aria-pressed={categoryFilter === 'all'}>{t('All listings')}</button>
         {placeCategories.map(({ id, label }) => <button key={id} className={categoryFilter === id ? 'is-active' : ''} onClick={() => onCategoryFilterChange(id)} aria-pressed={categoryFilter === id}>{categoryLabel(label)}</button>)}
       </div>
-      {allSuggestionCount > 0 && suggestions.length === 0 && <div className="idea-feedback" role="status">{t('No activity ideas match this category. Choose another category to see more.')}</div>}
-      {allSuggestionCount === 0 && <div className="idea-feedback" role="status">{t(shortlistMode ? 'No saved ideas yet. Save a recommendation to see it here.' : 'No activity ideas are available for this group yet.')}</div>}
+      {allSuggestionCount > 0 && suggestions.length === 0 && <div className="idea-feedback" role="status">{t('No listings match this category. Choose another category to see more.')}</div>}
+      {allSuggestionCount === 0 && <div className="idea-feedback" role="status">{t(shortlistMode ? 'No saved listings for this area yet.' : 'No dataset listings match this area and the group’s selected interests.')}</div>}
       <div className="recommendation-list">{suggestions.map((suggestion, index) => <SuggestionCard key={suggestion.id} suggestion={suggestion} rank={index + 1} saved={saved.includes(suggestion.id)} onToggleSaved={onToggleSaved} />)}</div>
-      <div className="recommendation-footer"><span><span className="tiny-live-dot" /> {t('IDEAS FOR')} {area.toUpperCase()}</span><button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{t('Back to top')} <ArrowRight size={14} /></button></div>
+      <div className="recommendation-footer"><span><span className="tiny-live-dot" /> {t('LISTINGS FOR')} {area.toUpperCase()}</span><button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{t('Back to top')} <ArrowRight size={14} /></button></div>
     </section>
   );
 }
@@ -717,6 +726,7 @@ function activityCategoryIcon(category: PlaceCategory) {
   if (category === 'shopping') return <ShoppingBag size={16} />;
   if (category === 'sport') return <Dumbbell size={16} />;
   if (category === 'park') return <Trees size={16} />;
+  if (category === 'brunch') return <Coffee size={16} />;
   if (category === 'entertainment') return <Ticket size={16} />;
   return <Activity size={16} />;
 }
@@ -726,21 +736,35 @@ function SuggestionCard({ suggestion, rank, saved, onToggleSaved }: {
 }) {
   const t = useT();
   const categoryLabel = t(placeCategories.find((item) => item.id === suggestion.category)?.label ?? 'Activity');
+  const rankLabel = String(rank).padStart(2, '0');
   return (
-    <article className="activity-card idea-card">
-      <div className={`idea-art-wrap idea-art idea-art-${suggestion.category}`}>
-        <span className="idea-art-icon" aria-hidden="true">{activityCategoryIcon(suggestion.category)}</span>
-        <span className="activity-rank">0{rank}</span>
+    <article className={`activity-card idea-card ${rank === 1 ? 'is-featured' : ''}`}>
+      <div className={`idea-art-wrap idea-art idea-art-${suggestion.category}`} aria-hidden="true">
+        <span className="art-edition">PLAN B <i>·</i> ATHENS GUIDE</span>
+        <span className="idea-art-icon">{activityCategoryIcon(suggestion.category)}</span>
+        <span className="art-area-label">{suggestion.area}</span>
+        <span className="activity-rank">{rankLabel}</span>
       </div>
       <div className="activity-content">
-        <div className="activity-category">{activityCategoryIcon(suggestion.category)}{categoryLabel}</div>
-        <div className="activity-title-row"><h2>{t(suggestion.title)}</h2><button className={`save-button ${saved ? 'is-saved' : ''}`} onClick={() => onToggleSaved(suggestion)} aria-label={saved ? `${t('Remove')} ${t(suggestion.title)} ${t('from shortlist')}` : `${t('Add')} ${t(suggestion.title)} ${t('to shortlist')}`} aria-pressed={saved}>{saved ? <Check size={17} /> : <Plus size={18} />}</button></div>
-        <p className="activity-description">{t(suggestion.description)}</p>
-        <div className="activity-meta">
-          <span><MapPin size={15} />{t('Try this in')} {suggestion.area}</span>
+        <div className="editorial-card-kicker">
+          <div className="activity-category">{activityCategoryIcon(suggestion.category)}{categoryLabel}</div>
+          <span>{t('Athens')} · {rankLabel}</span>
         </div>
-        <div className="activity-reason"><span className="reason-spark">✳</span><p><strong>{t('Group match')}</strong>{t(`${suggestion.matchedParticipants} of ${suggestion.participantCount} participants have matching preferences.`)}</p></div>
-        <button className={`shortlist-action ${saved ? 'is-saved' : ''}`} onClick={() => onToggleSaved(suggestion)} aria-pressed={saved}>{saved ? <Check size={16} /> : <Bookmark size={16} />}{saved ? t('Saved to shortlist') : t('Add to shortlist')}</button>
+        <div className="activity-title-row">
+          <h2>{t(suggestion.title)}</h2>
+          <button className={`editorial-save ${saved ? 'is-saved' : ''}`} onClick={() => onToggleSaved(suggestion)} aria-label={saved ? `${t('Remove')} ${t(suggestion.title)} ${t('from shortlist')}` : `${t('Add')} ${t(suggestion.title)} ${t('to shortlist')}`} aria-pressed={saved}>
+            {saved ? <Check size={17} /> : <Bookmark size={17} />}
+            <span>{saved ? t('Saved') : t('Save')}</span>
+          </button>
+        </div>
+        <p className="activity-area"><MapPin size={15} />{suggestion.area}</p>
+        {suggestion.description.trim() && (
+          <details className="editorial-details">
+            <summary>{t('Explore dataset details')} <ChevronRight size={15} /></summary>
+            <p>{t(suggestion.description)}</p>
+          </details>
+        )}
+        <div className="activity-reason"><span className="reason-spark">✳</span><p><strong>{t('Interest match')}</strong>{t(`${suggestion.matchedParticipants} of ${suggestion.participantCount} participants have matching interests.`)}</p></div>
       </div>
     </article>
   );
