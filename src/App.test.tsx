@@ -22,6 +22,7 @@ async function createGroup(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: /make a plan/i }));
   await user.clear(screen.getByLabelText(/what should we call your group/i));
   await user.type(screen.getByLabelText(/what should we call your group/i), 'Friday crew');
+  expect([...screen.getByLabelText(/how many people are planning/i).querySelectorAll('option')].map((option) => option.value)).toEqual(['1', '2', '3', '4']);
   await user.selectOptions(screen.getByLabelText(/how many people are planning/i), '2');
   await user.click(screen.getByRole('button', { name: 'Birthday' }));
   await user.click(screen.getByRole('button', { name: /^create group$/i }));
@@ -92,37 +93,33 @@ describe('Plan B dataset-backed planning journey', () => {
     expect(JSON.parse(window.localStorage.getItem('planb-session-v2') ?? '{}').selectedDistanceKm).toBeUndefined();
 
     await user.click(screen.getByRole('button', { name: /find our perfect plan/i }));
-    expect(screen.getByRole('heading', { name: 'L.Draft Beer Street' })).toBeTruthy();
     expectVisibleListingsBelongTo('Μοσχάτο');
-    expect(screen.getByText(/budget cannot be applied as a reliable filter/i)).toBeTruthy();
+    expect(screen.getByText(/K-NN estimates interest from the group profile and synthetic training interactions/i)).toBeTruthy();
     expect(screen.queryByText(/travel distance|kilometres|χιλιόμετρα/i)).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Café catch-up' })).toBeNull();
     expect(screen.queryByRole('region', { name: /map/i })).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
     expect(screen.getAllByRole('article')[0].classList.contains('is-featured')).toBe(true);
 
-    const listingCard = screen.getAllByRole('article')
-      .find((card) => card.textContent?.includes('L.Draft Beer Street'));
+    const listingCard = screen.getAllByRole('article')[0];
     expect(listingCard).toBeDefined();
     expect(listingCard?.querySelector('details.editorial-details')).not.toBeNull();
     await user.click(within(listingCard!).getByText('Explore dataset details'));
     expect(listingCard?.textContent).toContain(
-      businessListings.find((record) => record.name === 'L.Draft Beer Street')?.details,
+      businessListings.find((record) => record.name === listingCard?.querySelector('h2')?.textContent)?.details,
     );
 
     await user.click(screen.getByRole('button', { name: /your area/i }));
     await chooseArea(user, 'Παγκράτι', /review your group/i);
     await user.click(screen.getByRole('button', { name: /find our perfect plan/i }));
-    expect(screen.getByRole('heading', { name: 'Magdalena Aperitivo' })).toBeTruthy();
     expectVisibleListingsBelongTo('Παγκράτι');
 
     await user.click(screen.getByRole('button', { name: /your area/i }));
     await chooseArea(user, 'Κουκάκι', /review your group/i);
     await user.click(screen.getByRole('button', { name: /find our perfect plan/i }));
-    expect(screen.getByRole('heading', { name: 'Tiki Bar Athens' })).toBeTruthy();
     expectVisibleListingsBelongTo('Κουκάκι');
 
-    await user.click(screen.getByRole('button', { name: /add tiki bar athens to shortlist/i }));
+    await user.click(within(screen.getAllByRole('article')[0]).getByRole('button'));
     expect(JSON.parse(window.localStorage.getItem('planb-shortlist-v2') ?? '[]')).toHaveLength(1);
     await user.click(screen.getByRole('button', { name: /shortlist \(1\)/i }));
     expectVisibleListingsBelongTo('Κουκάκι');

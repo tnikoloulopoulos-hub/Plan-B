@@ -511,6 +511,12 @@ button:disabled { cursor: not-allowed; }
 .editorial-details summary svg { color: var(--purple); transition: transform .18s ease; }
 .editorial-details[open] summary svg { transform: rotate(90deg); }
 .editorial-details > p { margin: 0 0 12px; color: #746b66; font-size: 11px; line-height: 1.55; }
+.model-likelihood { display: flex; flex-direction: column; gap: 7px; margin-top: 13px; }
+.model-likelihood > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.model-likelihood > div > span { color: #82786f; font: 700 8px var(--display); letter-spacing: .1em; text-transform: uppercase; }
+.model-likelihood > div > strong { color: #4c386c; font: 400 21px/1 Georgia, serif; }
+.model-likelihood-track { height: 3px; overflow: hidden; background: #e7dfd4; }
+.model-likelihood-track > span { height: 100%; display: block; background: linear-gradient(90deg, var(--purple), var(--pink)); transition: width .45s ease; }
 
 @media (max-width: 760px) {
   .area-options { grid-template-columns: 1fr; gap: 10px; margin-top: 23px; }

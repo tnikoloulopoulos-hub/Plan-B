@@ -97,7 +97,8 @@ function readSavedSuggestions(): ActivitySuggestion[] {
         'source' in suggestion && typeof suggestion.source === 'string' &&
         'category' in suggestion && placeCategories.some((category) => category.id === suggestion.category) &&
         'matchedParticipants' in suggestion && typeof suggestion.matchedParticipants === 'number' &&
-        'participantCount' in suggestion && typeof suggestion.participantCount === 'number';
+        'participantCount' in suggestion && typeof suggestion.participantCount === 'number' &&
+        (!('interestProbability' in suggestion) || typeof suggestion.interestProbability === 'number');
     });
   } catch (error) {
     console.error('Could not read the Plan B shortlist.', error);
@@ -244,7 +245,11 @@ function AppContent() {
   const currentPreference = preferenceGroups[preferenceIndex];
   const groupRecommendations = session && selectedArea.trim()
     ? generateRecommendations(
-      session.members.filter((member) => member.preferencesSubmitted).map((member) => member.picks),
+      {
+        groupSize: session.participantCount,
+        occasion: session.occasion,
+        members: session.members.filter((member) => member.preferencesSubmitted).map((member) => member.picks),
+      },
       selectedArea,
     )
     : [];
@@ -304,12 +309,15 @@ function AppContent() {
   function togglePick(group: PreferenceGroup, label: string) {
     setPicks((current) => {
       const selected = current[group.key] ?? [];
+      if (group.key === 'budget') {
+        const presets = selected.filter((item) => !item.startsWith('Custom €'));
+        const custom = selected.filter((item) => item.startsWith('Custom €'));
+        const updatedPresets = presets.includes(label) ? presets.filter((item) => item !== label) : [label];
+        return { ...current, budget: [...updatedPresets, ...custom] };
+      }
       const updated = selected.includes(label)
         ? selected.filter((item) => item !== label)
         : group.key === 'categories' ? [...selected, label] : [label];
-      if (group.key === 'budget') {
-        return { ...current, budget: updated.filter((item) => !item.startsWith('Custom €')) };
-      }
       return { ...current, [group.key]: updated };
     });
   }
@@ -318,7 +326,7 @@ function AppContent() {
     const amount = value.trim() ? Number(value) : NaN;
     setPicks((current) => ({
       ...current,
-      budget: current.budget.filter((item) => !item.startsWith('Custom €') && !['Free', '€1–10', '€10–20', '€20+'].includes(item))
+      budget: current.budget.filter((item) => !item.startsWith('Custom €'))
         .concat(Number.isFinite(amount) && amount >= 0 ? [`Custom €${amount}`] : []),
     }));
   }
@@ -565,7 +573,7 @@ function GroupCreationScreen({ onCreate }: { onCreate: (name: string, count: num
           </label>
           <label className="field-label participant-count-label" htmlFor="participant-count">{t('HOW MANY PEOPLE ARE PLANNING?')}
             <select id="participant-count" className="text-input participant-count-input" value={participantCount} onChange={(event) => setParticipantCount(Number(event.target.value))}>
-              {Array.from({ length: 7 }, (_, index) => index + 2).map((count) => <option key={count} value={count}>{count} {t('people')}</option>)}
+              {Array.from({ length: 4 }, (_, index) => index + 1).map((count) => <option key={count} value={count}>{count} {t('people')}</option>)}
             </select>
           </label>
           <fieldset className="occasion-fieldset">
@@ -629,7 +637,7 @@ function PreferencesScreen({ preference, index, picks, participantName, particip
           return <button key={label} className={`preference-option ${isSelected ? 'selected' : ''}`} onClick={() => onToggle(preference, label)} aria-pressed={isSelected} style={{ animationDelay: `${choiceIndex * 50}ms` }}><span className={`choice-icon choice-${color}`}>{Icon && <Icon size={21} strokeWidth={1.8} />}</span><span className="option-name">{t(label)}</span><span className="option-check">{isSelected && <Check size={13} strokeWidth={3} />}</span></button>;
         })}
       </div>
-      {preference.key === 'budget' && <label className="custom-budget-field">{t('Or set a custom maximum per person (€)')}
+      {preference.key === 'budget' && <label className="custom-budget-field">{t('Set a maximum per person (€)')}
         <input aria-label={t('Custom budget in euros')} type="number" min="0" max="1000" step="1" value={customBudget} onChange={(event) => onCustomBudget(event.target.value)} placeholder={t('e.g. 25')} />
       </label>}
       <div className="preferences-bottom"><span><span className="selection-dot" />{selected.length ? `${selected.length} ${t('picked')}` : t('Pick what feels right')}</span><button className="button button-primary" onClick={onNext}>{index === preferenceGroups.length - 1 ? editing ? t('Save changes') : t('Finish my turn') : t('Next')} <ArrowRight size={18} /></button></div>
@@ -700,7 +708,7 @@ function RecommendationsScreen({ area, suggestions, allSuggestionCount, category
   return (
     <section className="content-page recommendations-page">
       <div className="recommendation-heading-row"><ScreenHeading eyebrow="DRUMROLL, PLEASE" accent="lime" title={<>{t('Your kind of')} <span className="lime-text">{t('outing.')}</span></>} description={`${t('Businesses and activities in')} ${area}.`} /><div className="match-stamp"><MapPin size={16} /><span>{t('YOUR')}<br />{t('AREA')}</span></div></div>
-      <div className="editorial-intro"><span className="editorial-intro-mark" aria-hidden="true">✳</span><div><strong>{t('A considered edit of Athens')}</strong><p>{t('These are real business listings from the supplied Athens dataset, limited to the selected area and chosen interests. Mood and available time guide broad category ranking. The dataset has no pricing information, so budget cannot be applied as a reliable filter.')}</p></div><span className="editorial-intro-area">{area}</span></div>
+      <div className="editorial-intro"><span className="editorial-intro-mark" aria-hidden="true">✳</span><div><strong>{t('A considered edit of Athens')}</strong><p>{t('K-NN estimates interest from the group profile and synthetic training interactions. Only real businesses in the selected area and chosen categories are eligible. The venue dataset has no prices or schedules, so budget and time shape the estimate but cannot hard-filter individual listings.')}</p></div><span className="editorial-intro-area">{area}</span></div>
       <div className="recommendation-tabs" role="group" aria-label={t('Recommendation views')}>
         <button className={!shortlistMode ? 'is-active' : ''} onClick={() => onShortlistModeChange(false)} aria-pressed={!shortlistMode}>{t('Recommendations')}</button>
         <button className={shortlistMode ? 'is-active' : ''} onClick={() => onShortlistModeChange(true)} aria-pressed={shortlistMode}><Bookmark size={14} />{t('Shortlist')} ({shortlistMode ? allSuggestionCount : saved.length})</button>
@@ -740,7 +748,7 @@ function SuggestionCard({ suggestion, rank, saved, onToggleSaved }: {
   return (
     <article className={`activity-card idea-card ${rank === 1 ? 'is-featured' : ''}`}>
       <div className={`idea-art-wrap idea-art idea-art-${suggestion.category}`} aria-hidden="true">
-        <span className="art-edition">PLAN B <i>·</i> ATHENS GUIDE</span>
+        <span className="art-edition">PLAN B <i>·</i> {t('Athens guide').toUpperCase()}</span>
         <span className="idea-art-icon">{activityCategoryIcon(suggestion.category)}</span>
         <span className="art-area-label">{suggestion.area}</span>
         <span className="activity-rank">{rankLabel}</span>
@@ -763,6 +771,12 @@ function SuggestionCard({ suggestion, rank, saved, onToggleSaved }: {
             <summary>{t('Explore dataset details')} <ChevronRight size={15} /></summary>
             <p>{t(suggestion.description)}</p>
           </details>
+        )}
+        {typeof suggestion.interestProbability === 'number' && (
+          <div className="model-likelihood">
+            <div><span>{t('K-NN interest estimate')}</span><strong>{Math.round(suggestion.interestProbability * 100)}%</strong></div>
+            <span className="model-likelihood-track" aria-hidden="true"><span style={{ width: `${Math.round(suggestion.interestProbability * 100)}%` }} /></span>
+          </div>
         )}
         <div className="activity-reason"><span className="reason-spark">✳</span><p><strong>{t('Interest match')}</strong>{t(`${suggestion.matchedParticipants} of ${suggestion.participantCount} participants have matching interests.`)}</p></div>
       </div>
